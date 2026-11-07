@@ -57,7 +57,7 @@ def analyze(request):
     findings, rows = [], []
     for row in request["data"]["requests"]:
         gaps = []
-        profile = load_rail_profile(row["rail_profile_id"])
+        profile = load_rail_profile(row["rail_profile_id"], request["as_of"])
         if not profile or profile["jurisdiction"] != request["jurisdiction"] or row["currency"] not in profile["currencies"] or "credit" not in profile["directions"]:
             gaps.append("unsupported-collection-rail")
         elif not profile["reviewed_on"] <= request["as_of"] <= profile["review_due"]:

@@ -6,6 +6,40 @@ Phase 3 and then Phase 4 were each authorized on 2026-09-18 by “implement the 
 The phase definitions below are preserved from that review. Priority labels in the
 portfolio proposal are separate from delivery phases.
 
+## Current acceptance checkpoint — 2026-11-06
+
+All four implementation phases remain authored. The Payments-only acceptance
+follow-up corrects runtime handoff defects, refreshes public source profiles with
+historical date selection, and adds source-date and domain-boundary regression
+checks. See the [current review and evidence](acceptance-2026-11-06/README.md) and
+[external review requirements](acceptance-2026-11-06/EXTERNAL-REVIEW.md).
+Software validation and bounded independent model evaluations are recorded
+separately from qualified human acceptance and deployment approval. UPI public
+source retrieval remains incomplete and its profile stays overdue. No fifth
+implementation phase, release, merge or financial execution is implied.
+
+## Domain ownership — confirmed 2026-11-06
+
+Insurance owns its implementation and acceptance work. Payments owns payment
+workflows, payment-specific models and its own acceptance evidence. Insurance
+underwriting, policy administration, claims adjudication, actuarial methods and
+reinsurance do not belong in the Payments packages, catalog category, router or
+bundled runtime dependencies. An insurance firm's payment is still reviewed as a
+payment; Payments must not inherit the underlying insurance decision or authority.
+
+Shared architecture, data, automation and operations capabilities stay in their
+shared categories. Payments may use them only for a documented payment task with
+explicit native inputs, outputs, ownership and acceptance checks. A shared label
+does not justify copying insurance rules, schemas, examples or assumptions into a
+payment workflow. References to deposit insurance, safeguarding, merchant risk and
+credit underwriting retain their legitimate payment context and adjacent owners.
+
+`tools/check_payment_handoffs.py` checks catalog/directory ownership, explicit
+Insurance package routes and Insurance Python dependencies. New shared handoffs
+still require substantive scope review; passing a name/import check is not proof
+that their behavior is appropriate for payments. Historical cross-domain review
+reports are evidence records, not authorization to expand the Payments scope.
+
 ## 8. Prioritized implementation roadmap
 
 ### Phase 1 — Correctness, truthful scope, and shared foundations

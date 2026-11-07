@@ -153,7 +153,7 @@ def _disposition(case: dict, score: int, band: str, complete: bool):
     """Deterministic mapping to a RECOMMENDATION. Never a decision/closure/filing."""
     flags = case.get("flags") or {}
     if flags.get("sanctions_match") or flags.get("sanctions_adverse_media"):
-        return "route-specialist", "sanctions-match-adjudicator", (
+        return "route-specialist", "sanctions-match-investigator", (
             "Sanctions/adverse-media proximity present; route to the sanctions specialist for "
             "match adjudication. This skill does not adjudicate sanctions matches.")
     if flags.get("adverse_media") and not flags.get("sanctions_match"):

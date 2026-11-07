@@ -27,7 +27,7 @@ metadata:
 
 Explain merchant payout reports or reconcile settlement files to bank cash and ledger
 evidence. Select the mode explicitly. Preserve source discrepancies, incomplete evidence
-and duplicate ambiguity; issue investigation handoffs without accounting instructions.
+and duplicate ambiguity; request settlement-operations review without accounting instructions.
 
 ## Modes and routing
 
@@ -41,10 +41,11 @@ and duplicate ambiguity; issue investigation handoffs without accounting instruc
   Unsupported checks remain not evaluable.
 
 Individual transaction matching belongs to payment-transaction-reconciler. Use
-bank-payment-exception-investigator for chronology and cause investigation, merchant-payment-cost-analyzer
-for pricing advice, iso-20022-message-interpreter for message interpretation, and
+merchant-payment-cost-analyzer for pricing advice, iso-20022-message-interpreter for message interpretation, and
 gl-reconciler for accounting analysis requiring a chart of accounts and booking policy.
 This skill never generates balancing journals from unexplained differences.
+Merchant funding breaks stay with settlement operations. The bank exception package
+requires separate normalized ISO bank-payment evidence; it cannot consume these breaks.
 
 ## Workflow
 
@@ -62,7 +63,7 @@ This skill never generates balancing journals from unexplained differences.
 5. Run python3 -B `scripts/validate_output.py` OUTPUT.json --input INPUT.json.
    The validator recomputes the complete result. A discrepant payout is valid if the
    discrepancy and source figures are accurately represented.
-6. Explain the result or route an investigation via [handoffs](references/handoffs.md).
+6. Explain the result or prepare an owner review via [handoffs](references/handoffs.md).
    External delivery requires the reviewer's authorization.
 
 ## Outputs and boundaries
@@ -70,7 +71,8 @@ This skill never generates balancing journals from unexplained differences.
 Both modes retain an input snapshot and content hash for reproducibility; these do not
 prove authentication. Evidence defaults to supplied. Settlement mode emits partitioned
 source values and totals, per-check signed differences, pending items and read-only
-investigation handoffs. It does not sum overlapping gross/fee/cash/ledger break amounts
+`owner_review_requests`; the legacy `investigation_handoffs` array stays empty.
+It does not sum overlapping gross/fee/cash/ledger break amounts
 into a misleading total loss. Payout mode emits categories, observed subtotals,
 calculated/reported/funding figures, neutral fee metrics, checks and evidence gaps.
 

@@ -26,7 +26,7 @@ class CaseTests(unittest.TestCase):
         d=self.record(4);d['exceptions'][0]['sanctions_hold']=False;out=investigate(d)['investigations'][0]
         self.assertEqual(out['disposition'],'recommend-request-information');self.assertNotIn('route_specialist',out)
     def test_real_sanctions_flag_routes_specialist(self):
-        out=investigate(self.record(4))['investigations'][0];self.assertEqual(out['route_specialist'],'sanctions-match-adjudicator')
+        out=investigate(self.record(4))['investigations'][0];self.assertEqual(out['route_specialist'],'sanctions-match-investigator')
     def test_native_ach_and_merchant_scope_not_faked(self):
         d=self.record(0);d['exceptions'][0]['scheme']='ACH';self.assertTrue(input_errors(d)[0])
         d=self.record(0);d['scope']='merchant-funding';self.assertTrue(input_errors(d)[0])

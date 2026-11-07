@@ -31,6 +31,15 @@ class Regression(unittest.TestCase):
                 self.assertEqual(validate_evidence(ev), [])
         for h in out["investigation_handoffs"]:
             self.assertEqual(validate_handoff(h), [])
+        self.assertEqual(out["investigation_handoffs"], [])
+        reviews = out["owner_review_requests"]
+        self.assertEqual(len(reviews), sum(g["status"] != "matched" for g in out["groups"]))
+        self.assertTrue(reviews)
+        for review in reviews:
+            self.assertEqual(review["review_type"], "human-settlement-operations")
+            self.assertNotIn("target_skill", review)
+            self.assertFalse(review["authority_granted"])
+            self.assertTrue(review["source_refs"])
         types = {i["type"] for g in out["groups"] for i in g["issues"]}
         self.assertTrue({"FEE_VARIANCE", "GROSS_MISMATCH", "MISSING_IN_LEDGER", "NET_CASH_MISMATCH", "MISSING_IN_SETTLEMENT"} <= types)
         self.assertNotIn("total_break_impact", out["summary"])

@@ -1,5 +1,9 @@
 # [0.3.0] — 2026-09-18
 
+## Unreleased — 2026-11-06
+- Synchronize public-profile maintenance and dated historical revisions; reject noncanonical source dates. This is public orientation, not institution or professional acceptance.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
 Payments Phase 3: Design payment journey and threat control options, and replay baseline/proposed multi-rule portfolios over supplied transactions with mature-label, value, friction and rule-interaction analysis. Preserve the separate legacy single-predicate comparison. Draft decision support only; never deploy controls or decide a live payment.
 
 Adds source-bound portable domain CLIs, normalized synthetic fixtures, negative/action/tamper checks and adversarial regressions. Source research reviewed as orientation; specialist, legal/model-risk where applicable, source authentication, accessibility and production acceptance remain pending. No approvals are inferred from tests.

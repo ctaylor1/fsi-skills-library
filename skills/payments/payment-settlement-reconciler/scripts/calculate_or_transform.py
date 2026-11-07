@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal, localcontext, ROUND_HALF_UP
 from pathlib import Path
-from payment_contract import money, require_currency, stable_hash, VERSION
+from payment_contract import money, require_currency, stable_hash
 
 PARTITION = ("legal_entity_id", "account_id", "currency", "settlement_cycle")
 SOURCES = ("network", "processor", "bank_cash", "ledger")
@@ -312,20 +312,21 @@ def reconcile(doc):
                                              "known_subtotal": serial(subtotal), "known_groups": count,
                                              "missing_or_quarantined_groups": len(members) - count}
         totals.append({"partition": dict(zip(PARTITION, key)), "source_totals": scoped})
-    handoffs = []
+    owner_reviews = []
     for group in groups:
         if group["status"] == "matched":
             continue
         identity = {"partition": group["partition"], "match_key": group["match_key"]}
-        handoffs.append({"contract_version": VERSION, "handoff_id": stable_hash({"identity": identity, "issues": group["issues"], "checks": group["checks"]}),
-                         "source_skill": "payment-settlement-reconciler", "target_skill": "bank-payment-exception-investigator",
+        owner_reviews.append({"review_id": stable_hash({"identity": identity, "issues": group["issues"], "checks": group["checks"]}),
+                         "source_skill": "payment-settlement-reconciler", "review_type": "human-settlement-operations",
                          "case_id": group["group_id"], "lead_owner": "settlement-operations",
                          "requested_output": "Investigate evidence gaps and differences; no accounting instruction",
                          "action_mode": "read-only", "source_refs": [e["source_ref"] for e in group["evidence"]],
                          "unresolved_issues": group["issues"] + group["pending_items"] + [c for c in group["checks"] if c["status"] == "not_evaluable"],
-                         "target_input": identity, "target_validation": "required", "authority_granted": False})
+                         "scope": identity, "checks": group["checks"], "authority_granted": False,
+                         "next_step": "Obtain missing settlement, processor, bank or ledger evidence and rerun reconciliation; no compatible automatic investigation adapter is bundled."})
     return {"mode": "reconcile-settlement", "as_of": doc["as_of"], "period": doc["period"], "groups": groups,
-            "partition_totals": totals, "investigation_handoffs": handoffs,
+            "partition_totals": totals, "investigation_handoffs": [], "owner_review_requests": owner_reviews,
             "summary": {"group_count": len(groups), "issue_count": sum(len(g["issues"]) for g in groups),
                         "fully_evaluated_and_matched": bool(groups) and all(g["status"] == "matched" for g in groups)},
             "disclaimer": DISCLAIMER}

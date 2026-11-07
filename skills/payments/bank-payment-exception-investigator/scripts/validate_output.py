@@ -27,7 +27,7 @@ ALLOWED_DISPOSITIONS = {
     "route-specialist", "needs-data", "possible-duplicate",
 }
 ALLOWED_ROUTES = {
-    "sanctions-match-adjudicator", "payment-fraud-and-scam-investigator", "issuer-payment-dispute-reviewer",
+    "sanctions-match-investigator", "payment-fraud-and-scam-investigator", "issuer-payment-dispute-reviewer",
 }
 FORBIDDEN_STATUS = {"closed", "filed", "settled", "posted", "determined", "returned", "released", "repaired"}
 STANDING_NOTE = ("Investigation evidence and recommendations only; no case has been closed, "

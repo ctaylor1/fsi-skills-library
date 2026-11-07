@@ -1,6 +1,6 @@
 """Bounded local-method design; alias resolution never establishes payment authority."""
 from datetime import date
-from payment_foundation import dec, finding, load_resource
+from payment_foundation import select_profile, dec, finding, load_resource
 
 SKILL = "bank-payment-workflow-designer"
 SUPPORTED_JURISDICTIONS = {"BR", "IN", "CA"}
@@ -45,7 +45,7 @@ def analyze(request):
     profiles = load_resource("regional-profiles.json")["profiles"]
     rows, findings = [], []
     for row in request["data"]["proposals"]:
-        profile, gaps = profiles.get(row["profile_id"]), []
+        profile, gaps = select_profile(profiles.get(row["profile_id"]), request["as_of"]), []
         if not profile or profile["jurisdiction"] != request["jurisdiction"] or profile["currency"] != row["currency"]:
             gaps.append("unsupported-local-method-scope")
         elif row["use_case"] not in profile["supported_use_cases"]:

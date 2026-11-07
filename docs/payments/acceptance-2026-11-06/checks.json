@@ -1,0 +1,208 @@
+{
+  "commands": [
+    {
+      "name": "package-selftests",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/run_selftests.py",
+        "skills/payments",
+        "skills/cybersecurity-operational-resilience/pci-dss-evidence-assistant"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 16.26,
+      "stdout": "package-selftests.stdout",
+      "stderr": "package-selftests.stderr"
+    },
+    {
+      "name": "integration-tests",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_payment*.py"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 17.03,
+      "stdout": "integration-tests.stdout",
+      "stderr": "integration-tests.stderr"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/validate_skills.py",
+        "skills/payments",
+        "skills/cybersecurity-operational-resilience/pci-dss-evidence-assistant"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.08,
+      "stdout": "structure.stdout",
+      "stderr": "structure.stderr"
+    },
+    {
+      "name": "contract-bundles",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/sync_payment_contract.py",
+        "--check"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.033,
+      "stdout": "contract-bundles.stdout",
+      "stderr": "contract-bundles.stderr"
+    },
+    {
+      "name": "foundation-bundles",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/sync_payment_foundation.py",
+        "--check"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.036,
+      "stdout": "foundation-bundles.stdout",
+      "stderr": "foundation-bundles.stderr"
+    },
+    {
+      "name": "handoffs",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/check_payment_handoffs.py"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.706,
+      "stdout": "handoffs.stdout",
+      "stderr": "handoffs.stderr"
+    },
+    {
+      "name": "source-freshness",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/check_payment_sources.py",
+        "--as-of",
+        "2026-11-06"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.054,
+      "stdout": "source-freshness.stdout",
+      "stderr": "source-freshness.stderr"
+    },
+    {
+      "name": "strict-source-gap",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/check_payment_sources.py",
+        "--as-of",
+        "2026-11-06",
+        "--require-current"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 1,
+      "expected_exit": 1,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.053,
+      "stdout": "strict-source-gap.stdout",
+      "stderr": "strict-source-gap.stderr"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/ruff",
+        "check",
+        "--select",
+        "E9,F",
+        "shared/payments",
+        "skills/payments",
+        "skills/cybersecurity-operational-resilience/pci-dss-evidence-assistant",
+        "tools/check_payment_handoffs.py",
+        "tools/check_payment_sources.py",
+        "tools/test_payments_boundaries.py",
+        "tools/test_payments_source_history.py"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.058,
+      "stdout": "lint.stdout",
+      "stderr": "lint.stderr"
+    },
+    {
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "skills/payments",
+        "shared/payments",
+        "docs/payments",
+        "tools/check_payment_handoffs.py",
+        "tools/check_payment_sources.py",
+        "tools/test_payments_boundaries.py",
+        "tools/test_payments_source_history.py"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 0.07,
+      "stdout": "whitespace.stdout",
+      "stderr": "whitespace.stderr"
+    },
+    {
+      "name": "contributor-policy",
+      "command": [
+        "/tmp/payments-acceptance-venv/bin/python",
+        "-B",
+        "tools/check_contributor_policy.py",
+        "--tree"
+      ],
+      "cwd": "/Users/taylor/DevRepo/Skills/fsi-skills-library",
+      "exit": 0,
+      "expected_exit": 0,
+      "matched_expectation": true,
+      "elapsed_seconds": 6.742,
+      "stdout": "contributor-policy.stdout",
+      "stderr": "contributor-policy.stderr"
+    }
+  ],
+  "source_files": 1021,
+  "source_drift": [],
+  "all_expected_results": true,
+  "strict_source_acceptance": "not-passed: UPI reference overdue",
+  "scope": "Payments plus PCI only; no whole-repository professional or deployment acceptance"
+}

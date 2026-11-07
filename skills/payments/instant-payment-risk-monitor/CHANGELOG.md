@@ -1,5 +1,9 @@
 ## 0.2.0 — 2026-09-17
 
+## Unreleased — 2026-11-06
+- Align active evaluation references with the installed sanctions investigation package; no sanctions decision or execution authority added.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
 - Phase 1 ownership rename and truthful offline execution boundary.
 - Corrected evidence, rule-profile, case routing and time/scope semantics; refreshed fixtures and regression tests.
 

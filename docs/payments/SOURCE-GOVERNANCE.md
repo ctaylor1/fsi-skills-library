@@ -1,5 +1,51 @@
 # Payments source and rule governance
 
+## Current maintenance checkpoint — 2026-11-06
+
+[Source review](acceptance-2026-11-06/source-review.json) records 20 public-profile
+reviews and one incomplete retrieval across the 21 canonical rail, consumer,
+scheme-stage and regional profiles. These are bounded source-maintenance reviews,
+not approved institution rule packs or qualified professional sign-offs.
+
+- [FedNow procedures](https://www.frbservices.org/wp-content/uploads/101326-fednow-service-operating-procedures.pdf)
+  are now October 2026 v3.7, effective October 13. Master-account/correspondent
+  settlement remains distinct from RTP prefunding.
+- [TCH's library](https://www.theclearinghouse.org/payment-systems/rtp/document-library)
+  lists operating rules effective November 1 and participation rules effective
+  September 30. Previously announced September/October changes are not future work.
+- [EPC SCT Inst](https://www.europeanpaymentscouncil.eu/what-we-do/epc-payment-schemes/sepa-instant-credit-transfer/sepa-instant-credit-transfer-rulebook)
+  now identifies 2025 v1.2 and postpones the November 15 unstructured-address cutoff
+  without announcing a replacement date. No new cutoff is inferred.
+- The CHAPS landing page returned 404; the official
+  [June 30 reference manual](https://www.bankofengland.co.uk/-/media/boe/files/payments/chaps/chaps-reference-manual.pdf)
+  supports the bounded sterling/RTGS orientation. Pix uses the accessible
+  [BCB public regulation](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Pix_Regulation/Resolution_BCB_1.pdf);
+  current local-language rules and actual participant arrangements still need review.
+- NPCI FAQ, product and booklet pages returned JavaScript shells. Older search
+  copies do not close that gap: IN-UPI retains its September review and expired
+  October due date. No newer rule or supported international adapter is inferred.
+
+The registry `history` arrays retain complete prior snapshots. Runtime selection
+uses the latest revision observed by the request's `as_of`, with the earliest
+revision returned as not-yet-reviewed when no prior observation exists. Each
+consumer still checks its review interval. A later review cannot fill an earlier
+expiry gap. Review observation dates are not legal effective dates. Historical
+snapshots preserve reproducibility, not permission to use superseded law.
+Dates use `YYYY-MM-DD`; compact dates and blank source references are invalid.
+
+Run `python3 tools/check_payment_sources.py --as-of YYYY-MM-DD` for an explicit
+freshness inventory; add `--require-current` to fail when any reference is overdue
+or not yet reviewed. At this checkpoint that strict mode correctly fails on UPI.
+Newly reviewed profiles are due December 6, or earlier on a material change.
+Payments source maintenance owns the follow-up; named institution and professional
+reviewers remain unassigned in the external review record.
+
+## Historical source checkpoints
+
+The dated sections below preserve the original source basis. Their version and
+future-event wording are historical and are superseded by the checkpoint above
+for current use.
+
 Reviewed for Phase 1 on 2026-09-17. These are orientation/verification sources, not
 a redistributable or complete operating-rule pack. Record profile authority,
 participant, jurisdiction, version, effective interval, review owner and review due

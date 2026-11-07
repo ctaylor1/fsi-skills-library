@@ -1,7 +1,7 @@
 """Payment perimeter and obligation triage; not a legal opinion or permission check."""
 from datetime import date
 from payment_contract import stable_hash
-from payment_foundation import finding, load_resource
+from payment_foundation import select_profile, finding, load_resource
 
 SKILL = "payment-regulatory-applicability-reviewer"
 SERVICE_TYPES = {"credit-transfer", "direct-debit", "payment-initiation", "account-information", "money-remittance", "e-money-issuance", "acquiring", "card-issuing", "technical-processing"}
@@ -113,7 +113,10 @@ def analyze(request):
             obligation("ea-instant", "Instant euro transfer obligations", "Euro credit-transfer provider activity", "Map the Instant Payments Regulation by provider type, currency, location and phased effective date; a scheme participant listing alone does not establish all obligations or exceptions.", [refs[1]], ["provider type", "national/currency scope", "current effective-date and verification-of-payee assessment"])
 
     profiles = load_resource("consumer-error-profiles.json")["profiles"]
-    selected = [p for p in profiles.values() if jur in p["jurisdictions"] and activity.get("customer_product") in p["products"]]
+    selected = [select_profile(p, request["as_of"]) for p in profiles.values() if jur in p["jurisdictions"] and activity.get("customer_product") in p["products"]]
+    for profile in selected:
+        if not profile["reviewed_on"] <= request["as_of"] <= profile["review_due"]:
+            findings.append(finding("consumer-profile-review-overdue", "Refresh the public consumer profile before relying on it: " + profile["profile_id"], activity_sources))
     if customers in {"consumer", "mixed"} and not selected:
         findings.append(finding("consumer-product-profile-unresolved", "Supply the specific consumer product before choosing an error-resolution profile.", activity_sources))
     return {"result": {"entity": entity, "activity": activity, "funds_flow": flows, "applicability_matrix": matrix,
@@ -122,5 +125,5 @@ def analyze(request):
             "findings": findings, "handoffs": [
                 {"target_skill": "payment-initiation-control-reviewer", "reason": "Apply reviewed authority and control requirements to exact proposed instructions.", "required_inputs": ["entity/activity review", "exact instruction", "unresolved applicability issues"]},
                 {"target_skill": "issuer-payment-dispute-reviewer", "reason": "Review consumer-error cases under separately scoped legal and scheme profiles.", "required_inputs": ["customer product and claim", "reviewed legal profile", "trigger evidence and clocks"]},
-                {"target_skill": "sanctions-match-adjudicator", "reason": "Resolve sanctions matches through the shared specialist when present.", "required_inputs": ["match evidence", "payment parties", "current screening sources"]}],
+                {"target_skill": "sanctions-match-investigator", "reason": "Resolve sanctions matches through the shared specialist when present.", "required_inputs": ["match evidence", "payment parties", "current screening sources"]}],
             "limitations": ["FinCEN registration is not a state license; safeguarding is not deposit insurance; scheme recovery is not statutory redress."]}

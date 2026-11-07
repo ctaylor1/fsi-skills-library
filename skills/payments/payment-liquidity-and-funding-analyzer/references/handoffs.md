@@ -1,6 +1,6 @@
 # Handoff boundaries
 
-- `settlement-reconciliation-matcher`: receives the specific source records, findings, assumptions and exact native inputs described by the local output.
+- `payment-settlement-reconciler`: receives the specific source records, findings, assumptions and exact native inputs described by the local output.
 - `payment-initiation-control-reviewer`: receives the specific source records, findings, assumptions and exact native inputs described by the local output.
 - `payment-platform-architecture-reviewer`: receives the specific source records, findings, assumptions and exact native inputs described by the local output.
 

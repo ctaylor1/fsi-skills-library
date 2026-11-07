@@ -7,7 +7,8 @@ chart-of-accounts mapping, source investigation and an authorized downstream pro
 
 No bundled command posts journals, writes business systems, resubmits payments, sends
 messages or closes cases. External delivery requires the reviewer's authorization.
-Investigation handoffs have authority_granted=false and require independent target validation.
+Settlement owner-review requests have authority_granted=false and do not invoke a skill.
+Any separately assembled target input requires independent native validation.
 
 Input snapshots and hashes support reproducibility, not authentication. Citations remain
 supplied evidence. Use masked, minimized inputs; never include PAN, sensitive authentication

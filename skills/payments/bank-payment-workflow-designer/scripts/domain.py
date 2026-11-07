@@ -40,7 +40,7 @@ def analyze(request):
             findings.append(finding('duplicate-profile', f'{profile_id}: duplicate candidate profile.'))
             continue
         seen.add(profile_id)
-        profile = load_rail_profile(profile_id)
+        profile = load_rail_profile(profile_id, request["as_of"])
         if not profile:
             candidates.append({'profile_id': profile_id, 'review': 'unsupported-profile', 'decision_criteria': [], 'source_refs': []})
             findings.append(finding('unsupported-rail-profile', f'{profile_id}: no bundled native profile; no generic rail substitution.'))

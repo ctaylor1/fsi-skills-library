@@ -85,7 +85,7 @@ def profile_review(data, payment, request, action):
         dates = day(profile.get('reviewed_on')) and day(profile.get('review_due')) and day(profile['reviewed_on']) <= day(request['as_of']) <= day(profile['review_due'])
         valid = exact and profile.get('profile_id') == profile_id and active(profile, request['as_of']) and profile.get('jurisdiction') == request['jurisdiction'] and request['participant'] in profile.get('participants', []) and action in profile.get('actions', []) and profile.get('source_version') and dates and sources(profile)
         return [] if valid else [finding('card-profile-unresolved', 'Card scope requires a supplied versioned, currently reviewed network/product/participant/jurisdiction/action profile and matching policy.', profile)]
-    profile = load_rail_profile(profile_id)
+    profile = load_rail_profile(profile_id, request["as_of"])
     if not profile:
         return [finding('native-profile-unresolved', 'The bank rail profile does not resolve; a generic rail label cannot supply scheme rules.', payment)]
     dates = day(profile.get('reviewed_on')) and day(profile.get('review_due')) and day(profile['reviewed_on']) <= day(request['as_of']) <= day(profile['review_due'])

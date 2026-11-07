@@ -54,7 +54,7 @@ DEFAULT_PRIORITY = {
     "risk_override": 3, "p1_min": 6, "p2_min": 3,
 }
 
-ROUTE_SANCTIONS = "sanctions-match-adjudicator"
+ROUTE_SANCTIONS = "sanctions-match-investigator"
 ROUTE_FRAUD = "payment-fraud-and-scam-investigator"
 
 

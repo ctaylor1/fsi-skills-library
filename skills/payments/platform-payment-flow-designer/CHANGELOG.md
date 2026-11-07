@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-11-06
+- Synchronize public-profile maintenance and dated historical revisions; reject noncanonical source dates. This is public orientation, not institution or professional acceptance.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
 ## 0.2.0 — 2026-09-18
 
 Add optional Payments Phase 4 advanced-platform native review, separate CLI/schema/evaluations. Existing core mode unchanged. No execution or credential authority.

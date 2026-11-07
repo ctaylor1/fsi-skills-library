@@ -44,8 +44,36 @@ def load_resource(name):
     return json.loads((local if local.exists() else canonical).read_text())
 
 
-def load_rail_profile(profile_id):
-    return deepcopy(load_resource("rail-profiles.json")["profiles"].get(profile_id))
+def canonical_date(value):
+    parsed = date.fromisoformat(value)
+    if value != parsed.isoformat():
+        raise ValueError("date must use YYYY-MM-DD")
+    return parsed
+
+
+def select_profile(profile, as_of=None):
+    """Select an observed revision, without treating a later review as past evidence.
+
+    Review dates bound source availability, not legal effectiveness. Callers still
+    check review_due and case applicability. Expired revisions remain expired;
+    there is no fallback to a more convenient or future revision.
+    """
+    if profile is None:
+        return None
+    revisions = [profile] + profile.get("history", [])
+    if as_of is not None:
+        canonical_date(as_of)
+    for revision in revisions:
+        canonical_date(revision["reviewed_on"])
+        canonical_date(revision["review_due"])
+    eligible = [p for p in revisions if as_of is None or p["reviewed_on"] <= as_of]
+    selected = max(eligible, key=lambda p: p["reviewed_on"]) if eligible else min(
+        revisions, key=lambda p: p["reviewed_on"])
+    return deepcopy({k: v for k, v in selected.items() if k != "history"})
+
+
+def load_rail_profile(profile_id, as_of=None):
+    return select_profile(load_resource("rail-profiles.json")["profiles"].get(profile_id), as_of)
 
 
 def finding(code, message, source_ids=None, severity="gap"):
@@ -81,7 +109,7 @@ def validate_request(doc, domain):
         if not isinstance(doc.get(key), str) or not doc[key].strip():
             errors.append(key + " required")
     try:
-        current = date.fromisoformat(doc["as_of"])
+        current = canonical_date(doc["as_of"])
     except (KeyError, TypeError, ValueError):
         current = None
         errors.append("as_of must be an ISO date")
@@ -106,11 +134,11 @@ def validate_request(doc, domain):
         if not isinstance(source.get("reference"), str) or not source["reference"].strip():
             errors.append("source reference required")
         try:
-            observed = date.fromisoformat(source["as_of"])
+            observed = canonical_date(source["as_of"])
             if current is not None and observed > current:
                 errors.append("source date is after request as_of")
             if source.get("review_due"):
-                date.fromisoformat(source["review_due"])
+                canonical_date(source["review_due"])
         except (KeyError, TypeError, ValueError):
             errors.append("source requires valid as_of and optional review_due dates")
     upstream = doc.get("upstream_issues", [])

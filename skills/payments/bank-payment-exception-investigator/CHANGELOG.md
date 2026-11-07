@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-11-06
+- Correct the sanctions specialist destination to sanctions-match-investigator without granting adjudication authority.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
 ## 0.2.0 — 2026-09-17
 
 Phase 1: truthful offline capability boundaries, source-bound output validation, shared monetary contract, renamed entrypoints where applicable, and executable behavioral regressions. Current SKILL and references supersede earlier implementation claims.

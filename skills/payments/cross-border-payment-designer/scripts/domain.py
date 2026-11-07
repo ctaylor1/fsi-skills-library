@@ -1,6 +1,6 @@
 """Source-bound corridor economics and separate customer/nostro obligations."""
 from datetime import datetime, timezone
-from payment_foundation import dec, finding, load_resource
+from payment_foundation import select_profile, dec, finding, load_resource
 
 SKILL = "cross-border-payment-designer"
 SUPPORTED_JURISDICTIONS = {"US", "EA", "UK", "BR", "IN", "CA"}
@@ -218,7 +218,7 @@ def analyze(request):
                 gaps.append("unsupported-intermediary-jurisdiction")
             if leg["currency"] not in CURRENCIES.values():
                 gaps.append("unsupported-intermediary-currency")
-            profile = profiles.get(leg["method"])
+            profile = select_profile(profiles.get(leg["method"]), request["as_of"])
             if profile and (profile["jurisdiction"] != leg["jurisdiction"] or profile["currency"] != leg["currency"] or leg["purpose"] != "local-payout"):
                 gaps.append("local-method-leg-scope-mismatch")
             if profile and not profile["reviewed_on"] <= request["as_of"] <= profile["review_due"]:

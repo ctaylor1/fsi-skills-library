@@ -1,6 +1,7 @@
 # Agent-commerce source and deployment reference
 
-Reviewed 2026-09-18. These are public specification references, not copied protocol
+Reviewed 2026-11-06. AP2 still identifies v0.2; ACP still distinguishes the
+2026-04-17 snapshot from unreleased development. These are public specification references, not copied protocol
 implementations, installed integrations or a universal industry mandate.
 
 | Primary source | Version context and use |

@@ -1,5 +1,9 @@
 # Changelog — payment-settlement-reconciler
 
+## Unreleased — 2026-11-06
+- Replace unsupported merchant-to-bank investigation handoffs with explicit settlement-operations owner review requests. Preserve evidence, signed checks and no-action controls; update golden outputs and regressions.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
 ## [0.2.0] — 2026-09-17
 - Forward-test correction: index source row identities before grouping and quarantine all affected groups across references, currencies and cycles; preserve independent source namespaces.
 - Renamed from settlement-break-reconciler and merged settlement-report-summarizer into explicit explain-payout mode.

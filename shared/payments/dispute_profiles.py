@@ -7,7 +7,7 @@ from datetime import date
 import json
 from pathlib import Path
 
-from payment_foundation import load_resource
+from payment_foundation import load_resource, select_profile
 from payment_contract import stable_hash
 
 
@@ -16,7 +16,7 @@ def prepare(doc):
     if kind not in {"consumer-error", "scheme-stage"}:
         raise ValueError("kind must be consumer-error or scheme-stage")
     filename = "consumer-error-profiles.json" if kind == "consumer-error" else "scheme-stage-profiles.json"
-    reference = load_resource(filename)["profiles"].get(doc.get("profile_id"))
+    reference = select_profile(load_resource(filename)["profiles"].get(doc.get("profile_id")), doc["as_of"])
     if reference is None:
         return {"status": "unsupported-profile", "authority_granted": False, "issues": ["No matching source-backed reference profile."]}
     current = date.fromisoformat(doc["as_of"])
