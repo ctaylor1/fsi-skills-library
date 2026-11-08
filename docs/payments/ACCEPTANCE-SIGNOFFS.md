@@ -1,9 +1,15 @@
 # Payments acceptance sign-offs — current inputs needed
 
-Updated 2026-11-07. The UPI public-source refresh is complete; it no longer needs
+Updated 2026-11-08. The UPI public-source refresh is complete; it no longer needs
 user-supplied material to close that bounded maintenance task. Qualified human and
 institutional approvals have not been supplied. Software checks and public-source
 reviews do not substitute for those decisions. Insurance remains outside this task.
+
+The [recommended initial release](INITIAL-RELEASE-SCOPE.md) narrows the first review
+to US-dollar merchant payment tracing, payout explanation and settlement
+reconciliation using three existing packages. It maps named-role responsibilities
+to S0–S6 decisions and a separate P1 pilot approval. The scope is proposed, all
+reviewer names are unassigned and all sign-offs remain open.
 
 ## What the repository owner needs to provide
 

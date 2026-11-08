@@ -21,6 +21,15 @@ windows on November 7. Institution-specific sources and specialist/deployment
 approval remain separate. No fifth
 implementation phase, release, merge or financial execution is implied.
 
+## Initial release recommendation — 2026-11-08
+
+The [proposed release scope and reviewer map](INITIAL-RELEASE-SCOPE.md) selects
+three existing packages for US-dollar merchant payment tracing, payout explanation
+and settlement reconciliation in a controlled internal evaluation environment.
+It defines the required scope, data, professional, control, model/user, technical
+and release decisions, with institutional pilot approval separate. This is a
+planning recommendation; no release scope or human acceptance is yet approved.
+
 ## Domain ownership — confirmed 2026-11-06
 
 Insurance owns its implementation and acceptance work. Payments owns payment
