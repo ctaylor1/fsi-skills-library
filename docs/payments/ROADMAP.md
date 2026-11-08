@@ -6,16 +6,19 @@ Phase 3 and then Phase 4 were each authorized on 2026-09-18 by “implement the 
 The phase definitions below are preserved from that review. Priority labels in the
 portfolio proposal are separate from delivery phases.
 
-## Current acceptance checkpoint — 2026-11-06
+## Current acceptance checkpoint — 2026-11-07
 
 All four implementation phases remain authored. The Payments-only acceptance
 follow-up corrects runtime handoff defects, refreshes public source profiles with
 historical date selection, and adds source-date and domain-boundary regression
 checks. See the [current review and evidence](acceptance-2026-11-06/README.md) and
-[external review requirements](acceptance-2026-11-06/EXTERNAL-REVIEW.md).
+[current sign-off inputs](ACCEPTANCE-SIGNOFFS.md).
 Software validation and bounded independent model evaluations are recorded
-separately from qualified human acceptance and deployment approval. UPI public
-source retrieval remains incomplete and its profile stays overdue. No fifth
+separately from qualified human acceptance and deployment approval. The
+[UPI public-source refresh](upi-refresh-2026-11-07/README.md) is now complete using
+live rendered NPCI pages; all 21 canonical profiles are within their maintenance
+windows on November 7. Institution-specific sources and specialist/deployment
+approval remain separate. No fifth
 implementation phase, release, merge or financial execution is implied.
 
 ## Domain ownership — confirmed 2026-11-06

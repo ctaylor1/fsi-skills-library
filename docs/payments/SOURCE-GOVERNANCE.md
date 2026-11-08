@@ -1,6 +1,23 @@
 # Payments source and rule governance
 
-## Current maintenance checkpoint — 2026-11-06
+## Current maintenance checkpoint — 2026-11-07
+
+The [UPI follow-up](upi-refresh-2026-11-07/README.md) closes the public-source
+retrieval gap recorded below. NPCI's live [overview](https://www.npci.org.in/product/upi),
+[current FAQ](https://www.npci.org.in/faqs/upi) and
+[circular index](https://www.npci.org.in/circulars/upi) were rendered and read in a
+browser. The current FAQ is reached through the operator's product navigation;
+plain-text retrieval of current and legacy URLs still returned JavaScript shells.
+
+IN-UPI version `2026-11-07.1` preserves the September snapshot and all existing
+domestic credit-push scope and evidence boundaries. Its maintenance review is due
+December 7; the other 20 profiles retain their November 6 reviews and December 6
+due dates. The strict inventory now reports 21 within-review-window profiles.
+Observation dates do not establish publication dates, rule effectivity, participant
+access or professional approval. Bank-only circulars and institution rule packs
+remain separate acceptance evidence; no settlement timetable or new adapter was added.
+
+## Previous maintenance checkpoint — 2026-11-06
 
 [Source review](acceptance-2026-11-06/source-review.json) records 20 public-profile
 reviews and one incomplete retrieval across the 21 canonical rail, consumer,
