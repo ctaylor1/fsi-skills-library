@@ -37,6 +37,11 @@ REQUIRED_STREAMS = {
 
 
 def validate(doc: dict) -> tuple[list[str], list[str]]:
+    if isinstance(doc,dict) and "mode" in doc and doc["mode"] != "source_bound":
+        return ["unsupported explicit market mode"], []
+    if isinstance(doc, dict) and doc.get('mode') == 'source_bound':
+        from phase4_market import validate as source_validate
+        return source_validate(doc), []
     errors, warnings = [], []
     for k in REQUIRED_TOP:
         if k not in doc:
@@ -114,10 +119,15 @@ def main(argv):
         p = Path(__file__).resolve().parents[1] / "evals" / "files" / "case_example.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
     elif argv:
-        doc = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+        from foundation_contract import _read
+        doc = _read(argv[0])
     else:
-        doc = json.loads(sys.stdin.read())
-    errors, warnings = validate(doc)
+        from foundation_contract import _read
+        doc = _read(None)
+    try:
+        errors, warnings = validate(doc)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+        errors, warnings = [str(exc)], []
     for w in warnings:
         print("WARN ", w)
     for e in errors:
@@ -127,4 +137,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError, OSError) as exc:
+        print(json.dumps({"errors": [str(exc)]})); raise SystemExit(1)

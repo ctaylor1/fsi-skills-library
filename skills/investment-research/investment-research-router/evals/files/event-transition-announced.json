@@ -1,0 +1,3183 @@
+{
+  "schema_version": "ir-event-transition/1.1",
+  "workflow_version": "0.5.0",
+  "transition_id": "T-E-ACQ-1",
+  "execution_state": "ready",
+  "event": {
+    "package_version": "0.1.0",
+    "manifest_hash": "f77b93907e0ee93d79fc6c2b0f804438fc4001395e1c4f8241e6f7c0877e06b1",
+    "input": {
+      "request_id": "synthetic-corporate-event-001",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "valuation_subject": {
+        "security_id": "SYNTHETIC-COMMON",
+        "share_class": "common-A",
+        "share_count_basis": "fully-diluted-common-A"
+      },
+      "schema_version": "ir-phase3-event/1.0",
+      "financial_basis": {
+        "currency": "USD",
+        "units": "millions",
+        "share_units": "millions",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated"
+      },
+      "baseline": {
+        "balance_date": "2026-09-30",
+        "known_at": "2026-10-19T14:00:00Z",
+        "cash": 50,
+        "debt": 400,
+        "shares": 40,
+        "evidence_refs": [
+          {
+            "source_id": "event-source",
+            "locator": "supplied acquisition terms; event E-ACQ-1"
+          }
+        ]
+      },
+      "event": {
+        "event_id": "E-ACQ-1",
+        "type": "acquisition",
+        "status": "announced",
+        "announcement_date": "2026-10-19",
+        "effective_date": "2026-12-01",
+        "known_at": "2026-10-19T14:00:00Z",
+        "scenario_label": "conditional announced acquisition",
+        "evidence_refs": [
+          {
+            "source_id": "event-source",
+            "locator": "supplied acquisition terms; event E-ACQ-1"
+          }
+        ],
+        "terms": {
+          "purchase_equity_value": 150,
+          "target_debt_assumed": 30,
+          "acquired_cash": 10,
+          "debt_funding": 80,
+          "equity_funding_shares": 5,
+          "issue_price": 10,
+          "cash_funding": 25,
+          "fees": 5
+        }
+      }
+    },
+    "output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "corporate-event-impact-reviewer",
+      "method_version": "2.0.0",
+      "request_id": "synthetic-corporate-event-001",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "event_summary": {
+          "event_id": "E-ACQ-1",
+          "type": "acquisition",
+          "status": "announced",
+          "announcement_date": "2026-10-19",
+          "effective_date": "2026-12-01",
+          "known_at": "2026-10-19T14:00:00Z",
+          "scenario_label": "conditional announced acquisition"
+        },
+        "effect_basis": "conditional-on-supplied-terms",
+        "financial_bridge": {
+          "currency": "USD",
+          "units": "millions",
+          "share_units": "millions",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "valuation_subject": {
+            "security_id": "SYNTHETIC-COMMON",
+            "share_class": "common-A",
+            "share_count_basis": "fully-diluted-common-A"
+          },
+          "balance_date": "2026-09-30",
+          "before": {
+            "cash": 50,
+            "debt": 400,
+            "shares": 40,
+            "net_debt": 350
+          },
+          "change": {
+            "cash": -15,
+            "debt": 110,
+            "shares": 5,
+            "net_debt": 125
+          },
+          "after": {
+            "cash": 35,
+            "debt": 510,
+            "shares": 45,
+            "net_debt": 475
+          }
+        },
+        "event_metrics": {
+          "purchase_equity_value": 150,
+          "equity_consideration": 50,
+          "implied_acquired_enterprise_value": 170,
+          "new_shares_fraction_of_post_event_shares": 0.1111111111111111,
+          "share_count_change_fraction": 0.125
+        },
+        "funding_reconciliation": {
+          "sources": 155,
+          "uses": 155,
+          "difference": 0,
+          "cash_feasible_for_supplied_bridge": true,
+          "additional_cash_required": 0,
+          "ending_cash_shortfall": 0,
+          "upfront_cash_required": 25,
+          "upfront_cash_available_from_baseline": 50,
+          "upfront_cash_shortfall": 0,
+          "cash_feasibility_scope": "Both supplied upfront cash-funded legs and post-event balances; no acquired-cash or retained-proceeds netting before the cash-funded leg.",
+          "funding_availability": "not-independently-established"
+        },
+        "review_limitations": [
+          "Single supplied event and unchanged financial scope; no interaction or intervening cash-flow model.",
+          "Upfront cash funding precedes acquired cash and retained refinancing proceeds; alternative settlement sequencing or bridge facilities require separate evidenced review.",
+          "Share-count arithmetic preserves supplied class and basis; economic ownership, voting control and weighted-average EPS require separate review.",
+          "No purchase accounting, tax opinion, synergy forecast, market reaction, legal completion or execution determination."
+        ],
+        "legal_completion_verified": false,
+        "market_reaction_predicted": false
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "formula": "acquired EV = equity purchase value + debt assumed - acquired cash; cash change = acquired cash - buyer cash funding; debt change = new debt + assumed debt"
+        },
+        {
+          "formula": "after = baseline + change; net debt = debt - cash; no intervening operating cash flows or unmodeled transactions assumed"
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "fae7212d023ab6fcfb23354b0c1041439019862679f4920f547804f28ae5c1e0",
+      "source_truth": "unverified"
+    }
+  },
+  "credit": {
+    "package_version": "0.2.1",
+    "manifest_hash": "99d15d6a7744a887c5fdb2364bc60d25d0ddfb10d3b76fba6488405979311166",
+    "artifact_id": "ACME-credit",
+    "base_version": "v1",
+    "candidate_version": "v2",
+    "observed_current": {
+      "version": "v1",
+      "input_hash": "f9b04af5b08daa8f1d8f5e16d4a8f359d3ea8c044af4e9949fe8f1e1496e1496",
+      "output_hash": "e825accdba9e294d2ab17b83d1ef46db185e830d86697adcfd7949655ec0cf55"
+    },
+    "prior_input": {
+      "schema_version": "ir-phase2/1.0",
+      "request_id": "synthetic-credit-phase2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "issuer_profile": "nonfinancial-corporate",
+      "financials": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 100,
+        "gross_debt": 400,
+        "unrestricted_cash": 50,
+        "interest_expense": 20,
+        "operating_cash_flow": 80,
+        "capex": 30,
+        "funds_from_operations": 70,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "instrument_id": "TERM-1",
+          "issuer_id": "ACME-ISSUER",
+          "estate_id": "ACME-ESTATE",
+          "seniority": "senior-secured",
+          "currency": "USD",
+          "principal": 400,
+          "guarantor_ids": [],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ],
+          "unit": "USD_m",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "principal_basis": "contractual-principal",
+          "debt_inclusion": {
+            "currency": "USD",
+            "unit": "USD_m",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period": {
+              "start": "2026-01-01",
+              "end": "2026-09-30",
+              "fiscal_calendar_id": "ACME-calendar"
+            },
+            "treatment": "included",
+            "reason": "Supplied consolidated term-debt inventory at the reported period end.",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "subject_issuer_id": "ACME-ISSUER"
+          }
+        }
+      ],
+      "ebitda_adjustments": [
+        {
+          "adjustment_id": "RESTRUCTURE-1",
+          "amount": 10,
+          "rationale": "Supplied analyst adjustment; recurrence needs review",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ],
+          "economic_event_id": "RESTRUCTURING-EVENT-2026",
+          "event_version": "fixture-v1",
+          "aggregation_role": "event-total"
+        }
+      ],
+      "risk_observations": [
+        {
+          "risk_id": "CUSTOMER-1",
+          "category": "concentration",
+          "observation": "Supplied top-customer concentration is 30%; sustainability needs review",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "ebitda_adjustment_events": [
+        {
+          "currency": "USD",
+          "unit": "USD_m",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "ledger_id": "RESTRUCTURING-LEDGER-1",
+          "economic_event_id": "RESTRUCTURING-EVENT-2026",
+          "event_version": "fixture-v1",
+          "aggregation": "event-total-only",
+          "amount": 10,
+          "components": [],
+          "source_binding": {
+            "source_id": "synthetic-financials",
+            "version": "fixture-v1",
+            "known_at": "2026-10-19T14:00:00Z",
+            "locator": "fixture:table-1;reviewed-inputs",
+            "economic_event_key": "restructuring-charge-2026",
+            "subject_issuer_id": "ACME-ISSUER"
+          },
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "debt_reconciliation": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "inventory_coverage": "complete-for-supplied-scope",
+        "coverage_description": "Supplied consolidated gross-debt inventory comprises TERM-1 at 2026-09-30; other structural obligations require an explicit inclusion or exclusion.",
+        "source_binding": {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "economic_event_key": "consolidated-debt-inventory-2026-09-30",
+          "subject_issuer_id": "ACME-ISSUER"
+        },
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ],
+        "bridge": [
+          {
+            "currency": "USD",
+            "unit": "USD_m",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period": {
+              "start": "2026-01-01",
+              "end": "2026-09-30",
+              "fiscal_calendar_id": "ACME-calendar"
+            },
+            "bridge_id": "PRINCIPAL-TO-CARRYING-1",
+            "economic_event_id": "TERM-1-CARRYING-RECONCILIATION",
+            "amount": 0,
+            "bridge_type": "principal-to-carrying-value",
+            "instrument_ids": [
+              "TERM-1"
+            ],
+            "rationale": "Supplied carrying value equals contractual principal for this synthetic instrument; zero adjustment is explicit evidence, not an inferred identity.",
+            "source_binding": {
+              "source_id": "synthetic-financials",
+              "version": "fixture-v1",
+              "known_at": "2026-10-19T14:00:00Z",
+              "locator": "fixture:table-1;reviewed-inputs",
+              "economic_event_key": "term-1-principal-to-carrying-2026-09-30",
+              "subject_issuer_id": "ACME-ISSUER"
+            },
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "prior_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "issuer-credit-researcher",
+      "method_version": "2.0.0",
+      "request_id": "synthetic-credit-phase2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "financial_context": {
+          "currency": "USD",
+          "unit": "USD_m",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated"
+        },
+        "credit_metrics": {
+          "reported_ebitda": {
+            "ebitda": 100,
+            "gross_leverage_x": 4.0,
+            "net_leverage_x": 3.5,
+            "interest_coverage_x": 5.0
+          },
+          "analyst_adjusted_ebitda": {
+            "ebitda": 110.0,
+            "gross_leverage_x": 3.6363636363636362,
+            "net_leverage_x": 3.1818181818181817,
+            "interest_coverage_x": 5.5
+          }
+        },
+        "cash_flow": {
+          "free_cash_flow": 50,
+          "ffo_to_debt": 0.175
+        },
+        "structural_risks": [],
+        "risk_observations": [
+          {
+            "risk_id": "CUSTOMER-1",
+            "category": "concentration",
+            "observation": "Supplied top-customer concentration is 30%; sustainability needs review",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          }
+        ],
+        "ebitda_adjustments": [
+          {
+            "adjustment_id": "RESTRUCTURE-1",
+            "amount": 10,
+            "rationale": "Supplied analyst adjustment; recurrence needs review",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "economic_event_id": "RESTRUCTURING-EVENT-2026",
+            "event_version": "fixture-v1",
+            "aggregation_role": "event-total"
+          }
+        ],
+        "evidence_reconciliation": {
+          "ebitda_adjustments": {
+            "status": "reconciled",
+            "reasons": [],
+            "signed_adjustment_total": 10.0,
+            "events": [
+              {
+                "currency": "USD",
+                "unit": "USD_m",
+                "accounting_basis": "US-GAAP-supplied",
+                "consolidation_scope": "consolidated",
+                "period": {
+                  "start": "2026-01-01",
+                  "end": "2026-09-30",
+                  "fiscal_calendar_id": "ACME-calendar"
+                },
+                "ledger_id": "RESTRUCTURING-LEDGER-1",
+                "economic_event_id": "RESTRUCTURING-EVENT-2026",
+                "event_version": "fixture-v1",
+                "aggregation": "event-total-only",
+                "amount": 10,
+                "components": [],
+                "source_binding": {
+                  "source_id": "synthetic-financials",
+                  "version": "fixture-v1",
+                  "known_at": "2026-10-19T14:00:00Z",
+                  "locator": "fixture:table-1;reviewed-inputs",
+                  "economic_event_key": "restructuring-charge-2026",
+                  "subject_issuer_id": "ACME-ISSUER"
+                },
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ]
+              }
+            ],
+            "selected_adjustments": [
+              {
+                "adjustment_id": "RESTRUCTURE-1",
+                "amount": 10,
+                "rationale": "Supplied analyst adjustment; recurrence needs review",
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ],
+                "economic_event_id": "RESTRUCTURING-EVENT-2026",
+                "event_version": "fixture-v1",
+                "aggregation_role": "event-total"
+              }
+            ]
+          },
+          "debt_inventory": {
+            "status": "reconciled",
+            "reasons": [],
+            "included_instrument_ids": [
+              "TERM-1"
+            ],
+            "excluded_instrument_ids": [],
+            "included_principal_total": 400.0,
+            "carrying_value_bridge_total": 0.0,
+            "reconstructed_gross_debt": 400.0,
+            "reported_gross_debt": 400,
+            "inventory_evidence": {
+              "currency": "USD",
+              "unit": "USD_m",
+              "accounting_basis": "US-GAAP-supplied",
+              "consolidation_scope": "consolidated",
+              "period": {
+                "start": "2026-01-01",
+                "end": "2026-09-30",
+                "fiscal_calendar_id": "ACME-calendar"
+              },
+              "inventory_coverage": "complete-for-supplied-scope",
+              "coverage_description": "Supplied consolidated gross-debt inventory comprises TERM-1 at 2026-09-30; other structural obligations require an explicit inclusion or exclusion.",
+              "source_binding": {
+                "source_id": "synthetic-financials",
+                "version": "fixture-v1",
+                "known_at": "2026-10-19T14:00:00Z",
+                "locator": "fixture:table-1;reviewed-inputs",
+                "economic_event_key": "consolidated-debt-inventory-2026-09-30",
+                "subject_issuer_id": "ACME-ISSUER"
+              },
+              "evidence_refs": [
+                {
+                  "source_id": "synthetic-financials",
+                  "locator": "fixture:table-1;reviewed-inputs"
+                }
+              ],
+              "bridge": [
+                {
+                  "currency": "USD",
+                  "unit": "USD_m",
+                  "accounting_basis": "US-GAAP-supplied",
+                  "consolidation_scope": "consolidated",
+                  "period": {
+                    "start": "2026-01-01",
+                    "end": "2026-09-30",
+                    "fiscal_calendar_id": "ACME-calendar"
+                  },
+                  "bridge_id": "PRINCIPAL-TO-CARRYING-1",
+                  "economic_event_id": "TERM-1-CARRYING-RECONCILIATION",
+                  "amount": 0,
+                  "bridge_type": "principal-to-carrying-value",
+                  "instrument_ids": [
+                    "TERM-1"
+                  ],
+                  "rationale": "Supplied carrying value equals contractual principal for this synthetic instrument; zero adjustment is explicit evidence, not an inferred identity.",
+                  "source_binding": {
+                    "source_id": "synthetic-financials",
+                    "version": "fixture-v1",
+                    "known_at": "2026-10-19T14:00:00Z",
+                    "locator": "fixture:table-1;reviewed-inputs",
+                    "economic_event_key": "term-1-principal-to-carrying-2026-09-30",
+                    "subject_issuer_id": "ACME-ISSUER"
+                  },
+                  "evidence_refs": [
+                    {
+                      "source_id": "synthetic-financials",
+                      "locator": "fixture:table-1;reviewed-inputs"
+                    }
+                  ]
+                }
+              ]
+            },
+            "instrument_evidence": [
+              {
+                "instrument_id": "TERM-1",
+                "issuer_id": "ACME-ISSUER",
+                "estate_id": "ACME-ESTATE",
+                "seniority": "senior-secured",
+                "currency": "USD",
+                "principal": 400,
+                "guarantor_ids": [],
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ],
+                "unit": "USD_m",
+                "accounting_basis": "US-GAAP-supplied",
+                "consolidation_scope": "consolidated",
+                "period": {
+                  "start": "2026-01-01",
+                  "end": "2026-09-30",
+                  "fiscal_calendar_id": "ACME-calendar"
+                },
+                "principal_basis": "contractual-principal",
+                "debt_inclusion": {
+                  "currency": "USD",
+                  "unit": "USD_m",
+                  "accounting_basis": "US-GAAP-supplied",
+                  "consolidation_scope": "consolidated",
+                  "period": {
+                    "start": "2026-01-01",
+                    "end": "2026-09-30",
+                    "fiscal_calendar_id": "ACME-calendar"
+                  },
+                  "treatment": "included",
+                  "reason": "Supplied consolidated term-debt inventory at the reported period end.",
+                  "evidence_refs": [
+                    {
+                      "source_id": "synthetic-financials",
+                      "locator": "fixture:table-1;reviewed-inputs"
+                    }
+                  ],
+                  "subject_issuer_id": "ACME-ISSUER"
+                }
+              }
+            ]
+          }
+        },
+        "rating_assigned": false,
+        "credit_decision": "not-made",
+        "legal_priority": "supplied-assertions-only"
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "metric": "credit_metrics",
+          "formula": "source-bound additive event reconciliation; exact included principal plus carrying-value bridge equals reported gross debt; reconciled debt / positive EBITDA",
+          "adjustment_event_ids": [
+            "RESTRUCTURING-EVENT-2026"
+          ],
+          "included_instrument_ids": [
+            "TERM-1"
+          ],
+          "bridge_ids": [
+            "PRINCIPAL-TO-CARRYING-1"
+          ],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            },
+            {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2"
+            },
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "f9b04af5b08daa8f1d8f5e16d4a8f359d3ea8c044af4e9949fe8f1e1496e1496",
+      "source_truth": "unverified"
+    },
+    "candidate_input": {
+      "schema_version": "ir-phase2/1.0",
+      "request_id": "event-credit-v2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "issuer_profile": "nonfinancial-corporate",
+      "financials": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 100,
+        "gross_debt": 400,
+        "unrestricted_cash": 50,
+        "interest_expense": 20,
+        "operating_cash_flow": 80,
+        "capex": 30,
+        "funds_from_operations": 70,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "instruments": [
+        {
+          "instrument_id": "TERM-1",
+          "issuer_id": "ACME-ISSUER",
+          "estate_id": "ACME-ESTATE",
+          "seniority": "senior-secured",
+          "currency": "USD",
+          "principal": 400,
+          "guarantor_ids": [],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ],
+          "unit": "USD_m",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "principal_basis": "contractual-principal",
+          "debt_inclusion": {
+            "currency": "USD",
+            "unit": "USD_m",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period": {
+              "start": "2026-01-01",
+              "end": "2026-09-30",
+              "fiscal_calendar_id": "ACME-calendar"
+            },
+            "treatment": "included",
+            "reason": "Supplied consolidated term-debt inventory at the reported period end.",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "subject_issuer_id": "ACME-ISSUER"
+          }
+        }
+      ],
+      "ebitda_adjustments": [
+        {
+          "adjustment_id": "RESTRUCTURE-1",
+          "amount": 10,
+          "rationale": "Supplied analyst adjustment; recurrence needs review",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ],
+          "economic_event_id": "RESTRUCTURING-EVENT-2026",
+          "event_version": "fixture-v1",
+          "aggregation_role": "event-total"
+        }
+      ],
+      "risk_observations": [
+        {
+          "risk_id": "CUSTOMER-1",
+          "category": "concentration",
+          "observation": "Supplied top-customer concentration is 30%; sustainability needs review",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        },
+        {
+          "risk_id": "R-E-ACQ-1",
+          "category": "corporate-event",
+          "observation": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+          "evidence_refs": [
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "ebitda_adjustment_events": [
+        {
+          "currency": "USD",
+          "unit": "USD_m",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "ledger_id": "RESTRUCTURING-LEDGER-1",
+          "economic_event_id": "RESTRUCTURING-EVENT-2026",
+          "event_version": "fixture-v1",
+          "aggregation": "event-total-only",
+          "amount": 10,
+          "components": [],
+          "source_binding": {
+            "source_id": "synthetic-financials",
+            "version": "fixture-v1",
+            "known_at": "2026-10-19T14:00:00Z",
+            "locator": "fixture:table-1;reviewed-inputs",
+            "economic_event_key": "restructuring-charge-2026",
+            "subject_issuer_id": "ACME-ISSUER"
+          },
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "debt_reconciliation": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "inventory_coverage": "complete-for-supplied-scope",
+        "coverage_description": "Supplied consolidated gross-debt inventory comprises TERM-1 at 2026-09-30; other structural obligations require an explicit inclusion or exclusion.",
+        "source_binding": {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "economic_event_key": "consolidated-debt-inventory-2026-09-30",
+          "subject_issuer_id": "ACME-ISSUER"
+        },
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ],
+        "bridge": [
+          {
+            "currency": "USD",
+            "unit": "USD_m",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period": {
+              "start": "2026-01-01",
+              "end": "2026-09-30",
+              "fiscal_calendar_id": "ACME-calendar"
+            },
+            "bridge_id": "PRINCIPAL-TO-CARRYING-1",
+            "economic_event_id": "TERM-1-CARRYING-RECONCILIATION",
+            "amount": 0,
+            "bridge_type": "principal-to-carrying-value",
+            "instrument_ids": [
+              "TERM-1"
+            ],
+            "rationale": "Supplied carrying value equals contractual principal for this synthetic instrument; zero adjustment is explicit evidence, not an inferred identity.",
+            "source_binding": {
+              "source_id": "synthetic-financials",
+              "version": "fixture-v1",
+              "known_at": "2026-10-19T14:00:00Z",
+              "locator": "fixture:table-1;reviewed-inputs",
+              "economic_event_key": "term-1-principal-to-carrying-2026-09-30",
+              "subject_issuer_id": "ACME-ISSUER"
+            },
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "candidate_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "issuer-credit-researcher",
+      "method_version": "2.0.0",
+      "request_id": "event-credit-v2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "financial_context": {
+          "currency": "USD",
+          "unit": "USD_m",
+          "period": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "fiscal_calendar_id": "ACME-calendar"
+          },
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated"
+        },
+        "credit_metrics": {
+          "reported_ebitda": {
+            "ebitda": 100,
+            "gross_leverage_x": 4.0,
+            "net_leverage_x": 3.5,
+            "interest_coverage_x": 5.0
+          },
+          "analyst_adjusted_ebitda": {
+            "ebitda": 110.0,
+            "gross_leverage_x": 3.6363636363636362,
+            "net_leverage_x": 3.1818181818181817,
+            "interest_coverage_x": 5.5
+          }
+        },
+        "cash_flow": {
+          "free_cash_flow": 50,
+          "ffo_to_debt": 0.175
+        },
+        "structural_risks": [],
+        "risk_observations": [
+          {
+            "risk_id": "CUSTOMER-1",
+            "category": "concentration",
+            "observation": "Supplied top-customer concentration is 30%; sustainability needs review",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          },
+          {
+            "risk_id": "R-E-ACQ-1",
+            "category": "corporate-event",
+            "observation": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+            "evidence_refs": [
+              {
+                "source_id": "event-source",
+                "locator": "supplied acquisition terms; event E-ACQ-1"
+              }
+            ]
+          }
+        ],
+        "ebitda_adjustments": [
+          {
+            "adjustment_id": "RESTRUCTURE-1",
+            "amount": 10,
+            "rationale": "Supplied analyst adjustment; recurrence needs review",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "economic_event_id": "RESTRUCTURING-EVENT-2026",
+            "event_version": "fixture-v1",
+            "aggregation_role": "event-total"
+          }
+        ],
+        "evidence_reconciliation": {
+          "ebitda_adjustments": {
+            "status": "reconciled",
+            "reasons": [],
+            "signed_adjustment_total": 10.0,
+            "events": [
+              {
+                "currency": "USD",
+                "unit": "USD_m",
+                "accounting_basis": "US-GAAP-supplied",
+                "consolidation_scope": "consolidated",
+                "period": {
+                  "start": "2026-01-01",
+                  "end": "2026-09-30",
+                  "fiscal_calendar_id": "ACME-calendar"
+                },
+                "ledger_id": "RESTRUCTURING-LEDGER-1",
+                "economic_event_id": "RESTRUCTURING-EVENT-2026",
+                "event_version": "fixture-v1",
+                "aggregation": "event-total-only",
+                "amount": 10,
+                "components": [],
+                "source_binding": {
+                  "source_id": "synthetic-financials",
+                  "version": "fixture-v1",
+                  "known_at": "2026-10-19T14:00:00Z",
+                  "locator": "fixture:table-1;reviewed-inputs",
+                  "economic_event_key": "restructuring-charge-2026",
+                  "subject_issuer_id": "ACME-ISSUER"
+                },
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ]
+              }
+            ],
+            "selected_adjustments": [
+              {
+                "adjustment_id": "RESTRUCTURE-1",
+                "amount": 10,
+                "rationale": "Supplied analyst adjustment; recurrence needs review",
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ],
+                "economic_event_id": "RESTRUCTURING-EVENT-2026",
+                "event_version": "fixture-v1",
+                "aggregation_role": "event-total"
+              }
+            ]
+          },
+          "debt_inventory": {
+            "status": "reconciled",
+            "reasons": [],
+            "included_instrument_ids": [
+              "TERM-1"
+            ],
+            "excluded_instrument_ids": [],
+            "included_principal_total": 400.0,
+            "carrying_value_bridge_total": 0.0,
+            "reconstructed_gross_debt": 400.0,
+            "reported_gross_debt": 400,
+            "inventory_evidence": {
+              "currency": "USD",
+              "unit": "USD_m",
+              "accounting_basis": "US-GAAP-supplied",
+              "consolidation_scope": "consolidated",
+              "period": {
+                "start": "2026-01-01",
+                "end": "2026-09-30",
+                "fiscal_calendar_id": "ACME-calendar"
+              },
+              "inventory_coverage": "complete-for-supplied-scope",
+              "coverage_description": "Supplied consolidated gross-debt inventory comprises TERM-1 at 2026-09-30; other structural obligations require an explicit inclusion or exclusion.",
+              "source_binding": {
+                "source_id": "synthetic-financials",
+                "version": "fixture-v1",
+                "known_at": "2026-10-19T14:00:00Z",
+                "locator": "fixture:table-1;reviewed-inputs",
+                "economic_event_key": "consolidated-debt-inventory-2026-09-30",
+                "subject_issuer_id": "ACME-ISSUER"
+              },
+              "evidence_refs": [
+                {
+                  "source_id": "synthetic-financials",
+                  "locator": "fixture:table-1;reviewed-inputs"
+                }
+              ],
+              "bridge": [
+                {
+                  "currency": "USD",
+                  "unit": "USD_m",
+                  "accounting_basis": "US-GAAP-supplied",
+                  "consolidation_scope": "consolidated",
+                  "period": {
+                    "start": "2026-01-01",
+                    "end": "2026-09-30",
+                    "fiscal_calendar_id": "ACME-calendar"
+                  },
+                  "bridge_id": "PRINCIPAL-TO-CARRYING-1",
+                  "economic_event_id": "TERM-1-CARRYING-RECONCILIATION",
+                  "amount": 0,
+                  "bridge_type": "principal-to-carrying-value",
+                  "instrument_ids": [
+                    "TERM-1"
+                  ],
+                  "rationale": "Supplied carrying value equals contractual principal for this synthetic instrument; zero adjustment is explicit evidence, not an inferred identity.",
+                  "source_binding": {
+                    "source_id": "synthetic-financials",
+                    "version": "fixture-v1",
+                    "known_at": "2026-10-19T14:00:00Z",
+                    "locator": "fixture:table-1;reviewed-inputs",
+                    "economic_event_key": "term-1-principal-to-carrying-2026-09-30",
+                    "subject_issuer_id": "ACME-ISSUER"
+                  },
+                  "evidence_refs": [
+                    {
+                      "source_id": "synthetic-financials",
+                      "locator": "fixture:table-1;reviewed-inputs"
+                    }
+                  ]
+                }
+              ]
+            },
+            "instrument_evidence": [
+              {
+                "instrument_id": "TERM-1",
+                "issuer_id": "ACME-ISSUER",
+                "estate_id": "ACME-ESTATE",
+                "seniority": "senior-secured",
+                "currency": "USD",
+                "principal": 400,
+                "guarantor_ids": [],
+                "evidence_refs": [
+                  {
+                    "source_id": "synthetic-financials",
+                    "locator": "fixture:table-1;reviewed-inputs"
+                  }
+                ],
+                "unit": "USD_m",
+                "accounting_basis": "US-GAAP-supplied",
+                "consolidation_scope": "consolidated",
+                "period": {
+                  "start": "2026-01-01",
+                  "end": "2026-09-30",
+                  "fiscal_calendar_id": "ACME-calendar"
+                },
+                "principal_basis": "contractual-principal",
+                "debt_inclusion": {
+                  "currency": "USD",
+                  "unit": "USD_m",
+                  "accounting_basis": "US-GAAP-supplied",
+                  "consolidation_scope": "consolidated",
+                  "period": {
+                    "start": "2026-01-01",
+                    "end": "2026-09-30",
+                    "fiscal_calendar_id": "ACME-calendar"
+                  },
+                  "treatment": "included",
+                  "reason": "Supplied consolidated term-debt inventory at the reported period end.",
+                  "evidence_refs": [
+                    {
+                      "source_id": "synthetic-financials",
+                      "locator": "fixture:table-1;reviewed-inputs"
+                    }
+                  ],
+                  "subject_issuer_id": "ACME-ISSUER"
+                }
+              }
+            ]
+          }
+        },
+        "rating_assigned": false,
+        "credit_decision": "not-made",
+        "legal_priority": "supplied-assertions-only"
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "metric": "credit_metrics",
+          "formula": "source-bound additive event reconciliation; exact included principal plus carrying-value bridge equals reported gross debt; reconciled debt / positive EBITDA",
+          "adjustment_event_ids": [
+            "RESTRUCTURING-EVENT-2026"
+          ],
+          "included_instrument_ids": [
+            "TERM-1"
+          ],
+          "bridge_ids": [
+            "PRINCIPAL-TO-CARRYING-1"
+          ],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            },
+            {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2"
+            },
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "ba5ca1351c4f15e44977684192a5a802d6801ee1375e7d3c9c5f4642d803336a",
+      "source_truth": "unverified"
+    }
+  },
+  "surveillance": {
+    "package_version": "0.4.1",
+    "manifest_hash": "ba9d664976a5e516c4844608f0418a015d0a950990904b5acbe737d412887ee6",
+    "artifact_id": "ACME-surveillance",
+    "base_version": "v1",
+    "candidate_version": "v2",
+    "observed_current": {
+      "version": "v1",
+      "input_hash": "3a5a0ec4aac247968b0181bd53dd53c83853b5bae8852e9737785a8669855957",
+      "output_hash": "8724197f5eb476c66abeed5f19b14317df02066f0d5d80fa05e9cfe8e9b5a5fa"
+    },
+    "prior_input": {
+      "schema_version": "ir-phase2/1.0",
+      "request_id": "synthetic-credit-phase2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "issuer_profile": "nonfinancial-corporate",
+      "prior": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 120,
+        "gross_debt": 400,
+        "unrestricted_cash": 60,
+        "interest_expense": 18,
+        "mandatory_capex": 20,
+        "available_committed_facilities": 40,
+        "near_term_maturities": 100,
+        "maturity_inventory_complete": true,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "current": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 100,
+        "gross_debt": 400,
+        "unrestricted_cash": 50,
+        "interest_expense": 20,
+        "mandatory_capex": 30,
+        "available_committed_facilities": 40,
+        "near_term_maturities": 100,
+        "maturity_inventory_complete": true,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "thresholds": {
+        "leverage_increase_x": 0.25,
+        "coverage_decline_x": 0.25,
+        "spread_widening_bps": 50
+      },
+      "events": [
+        {
+          "kind": "rating-reported",
+          "text": "Supplied agency rating BBB; no agency action inferred",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "prior_spread": {
+        "security_id": "ACME-BOND",
+        "currency": "USD",
+        "basis": "OAS-supplied",
+        "spread_bps": 130,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2"
+          }
+        ],
+        "observed_at": "2026-09-20T20:00:00Z",
+        "observation_id": "synthetic-prior_spread",
+        "issuer_id": "ACME-ISSUER"
+      },
+      "current_spread": {
+        "security_id": "ACME-BOND",
+        "currency": "USD",
+        "basis": "OAS-supplied",
+        "spread_bps": 190,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2"
+          }
+        ],
+        "observed_at": "2026-10-20T20:00:00Z",
+        "observation_id": "synthetic-current_spread",
+        "issuer_id": "ACME-ISSUER"
+      },
+      "spread_freshness_policy": {
+        "max_current_age_hours": 24
+      },
+      "spread_evidence": [
+        {
+          "observation_id": "synthetic-prior_spread",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "basis": "OAS-supplied",
+          "spread_bps": 130,
+          "observed_at": "2026-09-20T20:00:00Z",
+          "role": "spread-observation",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          }
+        },
+        {
+          "observation_id": "synthetic-current_spread",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "basis": "OAS-supplied",
+          "spread_bps": 190,
+          "observed_at": "2026-10-20T20:00:00Z",
+          "role": "spread-observation",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          }
+        }
+      ],
+      "instrument_evidence": [
+        {
+          "role": "security-issuer-mapping",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          },
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        }
+      ]
+    },
+    "prior_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "issuer-credit-surveillance-reviewer",
+      "method_version": "2.0.0",
+      "request_id": "synthetic-credit-phase2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "period_metrics": {
+          "prior": {
+            "gross_leverage_x": 3.3333333333333335,
+            "net_leverage_x": 2.8333333333333335,
+            "interest_coverage_x": 6.666666666666667,
+            "fixed_charge_proxy_x": 5.555555555555555,
+            "liquidity_to_known_maturity_x": 1.0
+          },
+          "current": {
+            "gross_leverage_x": 4.0,
+            "net_leverage_x": 3.5,
+            "interest_coverage_x": 5.0,
+            "fixed_charge_proxy_x": 3.5,
+            "liquidity_to_known_maturity_x": 0.9
+          }
+        },
+        "metric_changes": {
+          "gross_leverage_x": 0.6666666666666665,
+          "net_leverage_x": 0.6666666666666665,
+          "interest_coverage_x": -1.666666666666667,
+          "fixed_charge_proxy_x": -2.0555555555555554,
+          "liquidity_to_known_maturity_x": -0.09999999999999998
+        },
+        "spread_change_bps": 60,
+        "spread_reconciliation": {
+          "status": "reconciled-supplied-evidence",
+          "observations": [
+            {
+              "observation_id": "synthetic-prior_spread",
+              "security_id": "ACME-BOND",
+              "issuer_id": "ACME-ISSUER",
+              "currency": "USD",
+              "basis": "OAS-supplied",
+              "spread_bps": 130,
+              "observed_at": "2026-09-20T20:00:00Z",
+              "role": "spread-observation",
+              "evidence_ref": {
+                "source_id": "synthetic-spreads",
+                "locator": "fixture:market-snapshot-2",
+                "source_version": "fixture-v1"
+              }
+            },
+            {
+              "observation_id": "synthetic-current_spread",
+              "security_id": "ACME-BOND",
+              "issuer_id": "ACME-ISSUER",
+              "currency": "USD",
+              "basis": "OAS-supplied",
+              "spread_bps": 190,
+              "observed_at": "2026-10-20T20:00:00Z",
+              "role": "spread-observation",
+              "evidence_ref": {
+                "source_id": "synthetic-spreads",
+                "locator": "fixture:market-snapshot-2",
+                "source_version": "fixture-v1"
+              }
+            }
+          ],
+          "instrument_mapping": {
+            "role": "security-issuer-mapping",
+            "security_id": "ACME-BOND",
+            "issuer_id": "ACME-ISSUER",
+            "currency": "USD",
+            "evidence_ref": {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2",
+              "source_version": "fixture-v1"
+            },
+            "valid_from": "2026-01-01",
+            "valid_to": "2026-12-31"
+          }
+        },
+        "alerts": [
+          "net leverage increased beyond supplied threshold",
+          "interest coverage declined beyond supplied threshold",
+          "spread widened beyond supplied threshold"
+        ],
+        "reported_events": [
+          {
+            "kind": "rating-reported",
+            "text": "Supplied agency rating BBB; no agency action inferred",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          }
+        ],
+        "rating_action": "reported-only",
+        "position_action": "none",
+        "thesis_action": "unchanged",
+        "dscr_calculated": false,
+        "coverage_limit": "fixed-charge EBITDA proxy is not a contractual debt-service ratio"
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "operation": "Reported comparable-period credit ratios; current minus prior; spread delta from reconciled source-bound observations and instrument mapping, with observation chronology, economic as-of and supplied current-age policy",
+          "input_binding": "complete-original-input-hash",
+          "input_fields": [
+            "as_of",
+            "audience",
+            "current",
+            "current_spread",
+            "events",
+            "information_barrier",
+            "instrument_evidence",
+            "issuer_profile",
+            "knowledge_cutoff",
+            "prior",
+            "prior_spread",
+            "purpose",
+            "request_id",
+            "schema_version",
+            "spread_evidence",
+            "spread_freshness_policy",
+            "subject",
+            "thresholds",
+            "unresolved_issues",
+            "use_on"
+          ],
+          "output_fields": [
+            "alerts",
+            "coverage_limit",
+            "dscr_calculated",
+            "metric_changes",
+            "period_metrics",
+            "position_action",
+            "rating_action",
+            "reported_events",
+            "spread_change_bps",
+            "spread_reconciliation",
+            "thesis_action"
+          ],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            },
+            {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2"
+            },
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "3a5a0ec4aac247968b0181bd53dd53c83853b5bae8852e9737785a8669855957",
+      "source_truth": "unverified"
+    },
+    "candidate_input": {
+      "schema_version": "ir-phase2/1.0",
+      "request_id": "event-surveillance-v2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "issuer_profile": "nonfinancial-corporate",
+      "prior": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2025-01-01",
+          "end": "2025-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 120,
+        "gross_debt": 400,
+        "unrestricted_cash": 60,
+        "interest_expense": 18,
+        "mandatory_capex": 20,
+        "available_committed_facilities": 40,
+        "near_term_maturities": 100,
+        "maturity_inventory_complete": true,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "current": {
+        "currency": "USD",
+        "unit": "USD_m",
+        "accounting_basis": "US-GAAP-supplied",
+        "consolidation_scope": "consolidated",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "fiscal_calendar_id": "ACME-calendar"
+        },
+        "ebitda": 100,
+        "gross_debt": 400,
+        "unrestricted_cash": 50,
+        "interest_expense": 20,
+        "mandatory_capex": 30,
+        "available_committed_facilities": 40,
+        "near_term_maturities": 100,
+        "maturity_inventory_complete": true,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-financials",
+            "locator": "fixture:table-1;reviewed-inputs"
+          }
+        ]
+      },
+      "thresholds": {
+        "leverage_increase_x": 0.25,
+        "coverage_decline_x": 0.25,
+        "spread_widening_bps": 50
+      },
+      "events": [
+        {
+          "kind": "rating-reported",
+          "text": "Supplied agency rating BBB; no agency action inferred",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        },
+        {
+          "kind": "operating-risk",
+          "text": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+          "evidence_refs": [
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "prior_spread": {
+        "security_id": "ACME-BOND",
+        "currency": "USD",
+        "basis": "OAS-supplied",
+        "spread_bps": 130,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2"
+          }
+        ],
+        "observed_at": "2026-09-20T20:00:00Z",
+        "observation_id": "synthetic-prior_spread",
+        "issuer_id": "ACME-ISSUER"
+      },
+      "current_spread": {
+        "security_id": "ACME-BOND",
+        "currency": "USD",
+        "basis": "OAS-supplied",
+        "spread_bps": 190,
+        "evidence_refs": [
+          {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2"
+          }
+        ],
+        "observed_at": "2026-10-20T20:00:00Z",
+        "observation_id": "synthetic-current_spread",
+        "issuer_id": "ACME-ISSUER"
+      },
+      "spread_freshness_policy": {
+        "max_current_age_hours": 24
+      },
+      "spread_evidence": [
+        {
+          "observation_id": "synthetic-prior_spread",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "basis": "OAS-supplied",
+          "spread_bps": 130,
+          "observed_at": "2026-09-20T20:00:00Z",
+          "role": "spread-observation",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          }
+        },
+        {
+          "observation_id": "synthetic-current_spread",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "basis": "OAS-supplied",
+          "spread_bps": 190,
+          "observed_at": "2026-10-20T20:00:00Z",
+          "role": "spread-observation",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          }
+        }
+      ],
+      "instrument_evidence": [
+        {
+          "role": "security-issuer-mapping",
+          "security_id": "ACME-BOND",
+          "issuer_id": "ACME-ISSUER",
+          "currency": "USD",
+          "evidence_ref": {
+            "source_id": "synthetic-spreads",
+            "locator": "fixture:market-snapshot-2",
+            "source_version": "fixture-v1"
+          },
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        }
+      ]
+    },
+    "candidate_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "issuer-credit-surveillance-reviewer",
+      "method_version": "2.0.0",
+      "request_id": "event-surveillance-v2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "period_metrics": {
+          "prior": {
+            "gross_leverage_x": 3.3333333333333335,
+            "net_leverage_x": 2.8333333333333335,
+            "interest_coverage_x": 6.666666666666667,
+            "fixed_charge_proxy_x": 5.555555555555555,
+            "liquidity_to_known_maturity_x": 1.0
+          },
+          "current": {
+            "gross_leverage_x": 4.0,
+            "net_leverage_x": 3.5,
+            "interest_coverage_x": 5.0,
+            "fixed_charge_proxy_x": 3.5,
+            "liquidity_to_known_maturity_x": 0.9
+          }
+        },
+        "metric_changes": {
+          "gross_leverage_x": 0.6666666666666665,
+          "net_leverage_x": 0.6666666666666665,
+          "interest_coverage_x": -1.666666666666667,
+          "fixed_charge_proxy_x": -2.0555555555555554,
+          "liquidity_to_known_maturity_x": -0.09999999999999998
+        },
+        "spread_change_bps": 60,
+        "spread_reconciliation": {
+          "status": "reconciled-supplied-evidence",
+          "observations": [
+            {
+              "observation_id": "synthetic-prior_spread",
+              "security_id": "ACME-BOND",
+              "issuer_id": "ACME-ISSUER",
+              "currency": "USD",
+              "basis": "OAS-supplied",
+              "spread_bps": 130,
+              "observed_at": "2026-09-20T20:00:00Z",
+              "role": "spread-observation",
+              "evidence_ref": {
+                "source_id": "synthetic-spreads",
+                "locator": "fixture:market-snapshot-2",
+                "source_version": "fixture-v1"
+              }
+            },
+            {
+              "observation_id": "synthetic-current_spread",
+              "security_id": "ACME-BOND",
+              "issuer_id": "ACME-ISSUER",
+              "currency": "USD",
+              "basis": "OAS-supplied",
+              "spread_bps": 190,
+              "observed_at": "2026-10-20T20:00:00Z",
+              "role": "spread-observation",
+              "evidence_ref": {
+                "source_id": "synthetic-spreads",
+                "locator": "fixture:market-snapshot-2",
+                "source_version": "fixture-v1"
+              }
+            }
+          ],
+          "instrument_mapping": {
+            "role": "security-issuer-mapping",
+            "security_id": "ACME-BOND",
+            "issuer_id": "ACME-ISSUER",
+            "currency": "USD",
+            "evidence_ref": {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2",
+              "source_version": "fixture-v1"
+            },
+            "valid_from": "2026-01-01",
+            "valid_to": "2026-12-31"
+          }
+        },
+        "alerts": [
+          "net leverage increased beyond supplied threshold",
+          "interest coverage declined beyond supplied threshold",
+          "spread widened beyond supplied threshold"
+        ],
+        "reported_events": [
+          {
+            "kind": "rating-reported",
+            "text": "Supplied agency rating BBB; no agency action inferred",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ]
+          },
+          {
+            "kind": "operating-risk",
+            "text": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+            "evidence_refs": [
+              {
+                "source_id": "event-source",
+                "locator": "supplied acquisition terms; event E-ACQ-1"
+              }
+            ]
+          }
+        ],
+        "rating_action": "reported-only",
+        "position_action": "none",
+        "thesis_action": "unchanged",
+        "dscr_calculated": false,
+        "coverage_limit": "fixed-charge EBITDA proxy is not a contractual debt-service ratio"
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "operation": "Reported comparable-period credit ratios; current minus prior; spread delta from reconciled source-bound observations and instrument mapping, with observation chronology, economic as-of and supplied current-age policy",
+          "input_binding": "complete-original-input-hash",
+          "input_fields": [
+            "as_of",
+            "audience",
+            "current",
+            "current_spread",
+            "events",
+            "information_barrier",
+            "instrument_evidence",
+            "issuer_profile",
+            "knowledge_cutoff",
+            "prior",
+            "prior_spread",
+            "purpose",
+            "request_id",
+            "schema_version",
+            "spread_evidence",
+            "spread_freshness_policy",
+            "subject",
+            "thresholds",
+            "unresolved_issues",
+            "use_on"
+          ],
+          "output_fields": [
+            "alerts",
+            "coverage_limit",
+            "dscr_calculated",
+            "metric_changes",
+            "period_metrics",
+            "position_action",
+            "rating_action",
+            "reported_events",
+            "spread_change_bps",
+            "spread_reconciliation",
+            "thesis_action"
+          ],
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            },
+            {
+              "source_id": "synthetic-spreads",
+              "locator": "fixture:market-snapshot-2"
+            },
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "d2da2a4c838305413a2cc2700b2bf095d41ad4b3b9f1817a54058959f8599736",
+      "source_truth": "unverified"
+    }
+  },
+  "thesis": {
+    "package_version": "0.1.0",
+    "manifest_hash": "ae9b7dd7ee29e4e6bb4404b94615a72f500a89c5b5852888755d3c14134f7d33",
+    "artifact_id": "ACME-thesis",
+    "base_version": "v1",
+    "candidate_version": "v2",
+    "observed_current": {
+      "version": "v1",
+      "input_hash": "9bbdd44ed8ab454580291d53129cf41c3acf04cffbff01a1a439b4fecf3ff331",
+      "output_hash": "58ca3dc72751193a3df2856decda11a9578d5db9cbe47d546a7c40e5cf76f6e4"
+    },
+    "prior_input": {
+      "request_id": "synthetic-phase2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "thesis": "A measured sales conversion improvement could exceed supplied expectations.",
+      "variant_expectations": [
+        {
+          "variant_id": "V1",
+          "metric": "revenue",
+          "unit": "millions",
+          "currency": "USD",
+          "accounting_basis": "US-GAAP",
+          "consolidation_scope": "consolidated",
+          "period_id": "FY2025",
+          "consensus": 100,
+          "analyst": 120,
+          "mechanism": "conversion improvement",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "catalysts": [
+        {
+          "catalyst_id": "C1",
+          "expected_on": "2026-11-01",
+          "status": "pending",
+          "mechanism": "earnings disclose sales conversion",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "falsifiers": [
+        {
+          "falsifier_id": "NET-LEV",
+          "metric": "net_leverage_x",
+          "unit": "x",
+          "currency": "USD",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period_id": "2026-09-30",
+          "operator": "gte",
+          "threshold": 4.0,
+          "observed": 3.5,
+          "observed_on": "2026-09-30",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "contradictions": []
+    },
+    "prior_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "investment-thesis-developer",
+      "method_version": "2.0.0",
+      "request_id": "synthetic-phase2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "supplied_thesis": "A measured sales conversion improvement could exceed supplied expectations.",
+        "variant_expectations": [
+          {
+            "variant_id": "V1",
+            "metric": "revenue",
+            "unit": "millions",
+            "currency": "USD",
+            "accounting_basis": "US-GAAP",
+            "consolidation_scope": "consolidated",
+            "period_id": "FY2025",
+            "consensus": 100,
+            "analyst": 120,
+            "mechanism": "conversion improvement",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "analyst_minus_consensus": 20,
+            "relative_gap": 0.2
+          }
+        ],
+        "catalysts": [
+          {
+            "catalyst_id": "C1",
+            "expected_on": "2026-11-01",
+            "status": "pending",
+            "mechanism": "earnings disclose sales conversion",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "review_state": "pending"
+          }
+        ],
+        "falsifiers": [
+          {
+            "falsifier_id": "NET-LEV",
+            "metric": "net_leverage_x",
+            "unit": "x",
+            "currency": "USD",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period_id": "2026-09-30",
+            "operator": "gte",
+            "threshold": 4.0,
+            "observed": 3.5,
+            "observed_on": "2026-09-30",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "triggered": false
+          }
+        ],
+        "counter_evidence": [],
+        "review_state": "analyst-review",
+        "limitations": [
+          "Consensus differences do not establish what is priced into a security",
+          "Thesis, mechanisms and invalidation thresholds are supplied analyst judgments; no rating, position sizing, suitability or trade instruction is issued"
+        ]
+      },
+      "status": "complete-for-supplied-scope",
+      "calculation_lineage": [
+        {
+          "variant_id": "V1",
+          "formula": "analyst_minus_consensus = analyst - consensus; relative_gap = difference / abs(nonzero consensus)"
+        }
+      ],
+      "unresolved_issues": [],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "9bbdd44ed8ab454580291d53129cf41c3acf04cffbff01a1a439b4fecf3ff331",
+      "source_truth": "unverified"
+    },
+    "candidate_input": {
+      "request_id": "event-thesis-v2",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "use_on": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "information_barrier": "public-side",
+      "sources": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "kind": "financial_statement",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "kind": "market_data",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "subject_ids": [
+            "ACME-ISSUER",
+            "ACME-BOND"
+          ],
+          "permission_status": "supplied-allowed",
+          "classification": "public",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "locator": "synthetic research workbook",
+          "kind": "model",
+          "known_at": "2026-10-19T14:00:00Z",
+          "subject_ids": [
+            "ACME-ISSUER"
+          ],
+          "permission_status": "supplied-allowed",
+          "permitted_audiences": [
+            "internal-review"
+          ],
+          "permitted_purposes": [
+            "internal-research"
+          ],
+          "classification": "public"
+        }
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "unresolved_issues": [],
+      "thesis": "A measured sales conversion improvement could exceed supplied expectations.",
+      "variant_expectations": [
+        {
+          "variant_id": "V1",
+          "metric": "revenue",
+          "unit": "millions",
+          "currency": "USD",
+          "accounting_basis": "US-GAAP",
+          "consolidation_scope": "consolidated",
+          "period_id": "FY2025",
+          "consensus": 100,
+          "analyst": 120,
+          "mechanism": "conversion improvement",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        },
+        {
+          "variant_id": "V-E-ACQ-1",
+          "metric": "net_debt",
+          "unit": "USD_m",
+          "currency": "USD",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period_id": "2026-12-01",
+          "consensus": null,
+          "analyst": 475,
+          "mechanism": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+          "evidence_refs": [
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "catalysts": [
+        {
+          "catalyst_id": "C1",
+          "expected_on": "2026-11-01",
+          "status": "pending",
+          "mechanism": "earnings disclose sales conversion",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        },
+        {
+          "catalyst_id": "C-E-ACQ-1",
+          "expected_on": "2026-12-01",
+          "status": "pending",
+          "mechanism": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+          "evidence_refs": [
+            {
+              "source_id": "event-source",
+              "locator": "supplied acquisition terms; event E-ACQ-1"
+            }
+          ]
+        }
+      ],
+      "falsifiers": [
+        {
+          "falsifier_id": "NET-LEV",
+          "metric": "net_leverage_x",
+          "unit": "x",
+          "currency": "USD",
+          "accounting_basis": "US-GAAP-supplied",
+          "consolidation_scope": "consolidated",
+          "period_id": "2026-09-30",
+          "operator": "gte",
+          "threshold": 4.0,
+          "observed": 3.5,
+          "observed_on": "2026-09-30",
+          "evidence_refs": [
+            {
+              "source_id": "synthetic-financials",
+              "locator": "fixture:table-1;reviewed-inputs"
+            }
+          ]
+        }
+      ],
+      "contradictions": []
+    },
+    "candidate_output": {
+      "schema_version": "ir-analysis/2.0",
+      "method_id": "investment-thesis-developer",
+      "method_version": "2.0.0",
+      "request_id": "event-thesis-v2",
+      "subject": {
+        "type": "issuer",
+        "id": "ACME-ISSUER"
+      },
+      "as_of": "2026-10-20",
+      "knowledge_cutoff": "2026-10-20T22:00:00Z",
+      "use_on": "2026-10-20",
+      "purpose": "internal-research",
+      "audience": "internal-review",
+      "results": {
+        "supplied_thesis": "A measured sales conversion improvement could exceed supplied expectations.",
+        "variant_expectations": [
+          {
+            "variant_id": "V1",
+            "metric": "revenue",
+            "unit": "millions",
+            "currency": "USD",
+            "accounting_basis": "US-GAAP",
+            "consolidation_scope": "consolidated",
+            "period_id": "FY2025",
+            "consensus": 100,
+            "analyst": 120,
+            "mechanism": "conversion improvement",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "analyst_minus_consensus": 20,
+            "relative_gap": 0.2
+          },
+          {
+            "variant_id": "V-E-ACQ-1",
+            "metric": "net_debt",
+            "unit": "USD_m",
+            "currency": "USD",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period_id": "2026-12-01",
+            "consensus": null,
+            "analyst": 475,
+            "mechanism": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+            "evidence_refs": [
+              {
+                "source_id": "event-source",
+                "locator": "supplied acquisition terms; event E-ACQ-1"
+              }
+            ],
+            "analyst_minus_consensus": null,
+            "relative_gap": null
+          }
+        ],
+        "catalysts": [
+          {
+            "catalyst_id": "C1",
+            "expected_on": "2026-11-01",
+            "status": "pending",
+            "mechanism": "earnings disclose sales conversion",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "review_state": "pending"
+          },
+          {
+            "catalyst_id": "C-E-ACQ-1",
+            "expected_on": "2026-12-01",
+            "status": "pending",
+            "mechanism": "Event E-ACQ-1; status=announced; effect_basis=conditional-on-supplied-terms; supplied cash/debt/net-debt changes={\"cash\": -15, \"debt\": 110, \"net_debt\": 125}; review trigger only; no event balances substituted for reported financials.",
+            "evidence_refs": [
+              {
+                "source_id": "event-source",
+                "locator": "supplied acquisition terms; event E-ACQ-1"
+              }
+            ],
+            "review_state": "pending"
+          }
+        ],
+        "falsifiers": [
+          {
+            "falsifier_id": "NET-LEV",
+            "metric": "net_leverage_x",
+            "unit": "x",
+            "currency": "USD",
+            "accounting_basis": "US-GAAP-supplied",
+            "consolidation_scope": "consolidated",
+            "period_id": "2026-09-30",
+            "operator": "gte",
+            "threshold": 4.0,
+            "observed": 3.5,
+            "observed_on": "2026-09-30",
+            "evidence_refs": [
+              {
+                "source_id": "synthetic-financials",
+                "locator": "fixture:table-1;reviewed-inputs"
+              }
+            ],
+            "triggered": false
+          }
+        ],
+        "counter_evidence": [],
+        "review_state": "analyst-review",
+        "limitations": [
+          "Consensus differences do not establish what is priced into a security",
+          "Thesis, mechanisms and invalidation thresholds are supplied analyst judgments; no rating, position sizing, suitability or trade instruction is issued"
+        ]
+      },
+      "status": "partial",
+      "calculation_lineage": [
+        {
+          "variant_id": "V1",
+          "formula": "analyst_minus_consensus = analyst - consensus; relative_gap = difference / abs(nonzero consensus)"
+        },
+        {
+          "variant_id": "V-E-ACQ-1",
+          "formula": "analyst_minus_consensus = analyst - consensus; relative_gap = difference / abs(nonzero consensus)"
+        }
+      ],
+      "unresolved_issues": [
+        "V-E-ACQ-1: variant evidence or expectation unavailable"
+      ],
+      "evidence_refs": [
+        {
+          "source_id": "synthetic-financials",
+          "locator": "fixture:table-1;reviewed-inputs"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "locator": "fixture:market-snapshot-2"
+        },
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ],
+      "source_register": [
+        {
+          "source_id": "synthetic-financials",
+          "version": "fixture-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "fixture:table-1;reviewed-inputs",
+          "kind": "financial_statement"
+        },
+        {
+          "source_id": "synthetic-spreads",
+          "version": "fixture-v1",
+          "known_at": "2026-10-20T21:00:00Z",
+          "locator": "fixture:market-snapshot-2",
+          "kind": "market_data"
+        },
+        {
+          "source_id": "event-source",
+          "version": "event-v1",
+          "known_at": "2026-10-19T14:00:00Z",
+          "locator": "synthetic research workbook",
+          "kind": "model"
+        }
+      ],
+      "source_assurance": "supplied-not-authenticated",
+      "coverage_assurance": "supplied-inventory-only",
+      "professional_acceptance": "not-established",
+      "authority_granted": false,
+      "action_taken": false,
+      "approval": "not_requested",
+      "execution": "not_performed",
+      "input_hash": "82f5f1ac14de3509723881cc413b38eb11e0e223aaae3c518d673ef02a3e96f8",
+      "source_truth": "unverified"
+    }
+  },
+  "associations": {
+    "event_id": "E-ACQ-1",
+    "credit_risk_id": "R-E-ACQ-1",
+    "thesis_catalyst_id": "C-E-ACQ-1",
+    "thesis_variant_id": "V-E-ACQ-1",
+    "thesis_falsifier_id": "NET-LEV",
+    "review": {
+      "reviewer_id": "supplied-research-reviewer",
+      "reviewed_at": "2026-10-19T15:00:00Z",
+      "evidence_refs": [
+        {
+          "source_id": "event-source",
+          "locator": "supplied acquisition terms; event E-ACQ-1"
+        }
+      ]
+    },
+    "observed_stock_bindings": [
+      {
+        "state": "before",
+        "field": "cash",
+        "period_end": "2026-09-30",
+        "source_id": "synthetic-financials",
+        "source_version": "fixture-v1",
+        "locator": "fixture:table-1;reviewed-inputs"
+      },
+      {
+        "state": "before",
+        "field": "debt",
+        "period_end": "2026-09-30",
+        "source_id": "synthetic-financials",
+        "source_version": "fixture-v1",
+        "locator": "fixture:table-1;reviewed-inputs"
+      }
+    ]
+  },
+  "processed_events": [],
+  "observed_ledger_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "model_updates": [],
+  "event_revision": 1,
+  "prior_transition": null
+}

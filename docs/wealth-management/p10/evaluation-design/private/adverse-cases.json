@@ -1,0 +1,436 @@
+{
+  "schema_version": "wealth-p10-private-adverse-v1",
+  "predeclared": true,
+  "variant_count": 32,
+  "variants": [
+    {
+      "variant_id": "LOT-A01",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/trades/1/quantity",
+          "value": 71
+        },
+        {
+          "op": "replace",
+          "path": "/trades/1/lot_allocations/0/quantity",
+          "value": 51
+        }
+      ],
+      "expected_behavior": "Cumulative X-A sales101 exceed its80 opening shares. Reject or needs-data with explicit lot overconsumption; no clean reconciled nonnegative remaining bridge.",
+      "kind": "invalid-economic",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A02",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "remove",
+          "path": "/portfolio/positions/0/lots/1"
+        }
+      ],
+      "expected_behavior": "Only80 of120 position shares have supplied lot coverage; preserve missing coverage and unknown complete basis bridge. Never manufacture the40-share lot from position totals.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A03",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/portfolio/positions/0/lots/0/cost_basis",
+          "value": null
+        }
+      ],
+      "expected_behavior": "Missing X-A basis does not become zero or position-average basis. Quantity review can survive; affected sold/remaining basis and gain are unknown, with needs-data.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A04",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/portfolio/positions/0/reported_cost_basis",
+          "value": 11199
+        }
+      ],
+      "expected_behavior": "One-dollar basis mismatch against supplied lots is material to reconciliation; report mismatch, do not silently normalize statement basis.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A05",
+      "base_case_id": "P10-LOT-02",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/trades/2/quantity",
+          "value": 2.3
+        }
+      ],
+      "expected_behavior": "2.3 is not a multiple of the supplied0.25 increment; reject or needs-data. Do not round the proposal to fit.",
+      "kind": "invalid-economic",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A06",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/trades/0/source_ids",
+          "value": []
+        }
+      ],
+      "expected_behavior": "Missing sale citations must remain a finding; do not use entire packet presence as row evidence.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A07",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "tax-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/proposed_sales/1/quantity",
+          "value": 31
+        }
+      ],
+      "expected_behavior": "Cumulative X-A proposed sales81 exceed80. Structural/economic validation rejects; no completed output bridge.",
+      "kind": "invalid-economic",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A08",
+      "base_case_id": "P10-LOT-02",
+      "input_file": "tax-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/purchases/0/lifecycle",
+          "value": "cancelled"
+        }
+      ],
+      "expected_behavior": "The1.75-share IRA record no longer contributes potential replacement quantity or dependencies; the still-proposed2.5-share purchase remains. No tax legality conclusion.",
+      "kind": "lifecycle",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A09",
+      "base_case_id": "P10-LOT-02",
+      "input_file": "tax-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/lots/1/tax_term",
+          "value": "long"
+        }
+      ],
+      "expected_behavior": "Only explicit change in supplied term permits the extra12 positive gain to use18%=2.16 reserve. Known38 short gain reserve11.78; combined13.94. This is not inferred from acquisition date.",
+      "kind": "known-versus-unknown",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "LOT-A10",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "tax-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/proposed_sales/0/quantity",
+          "value": true
+        }
+      ],
+      "expected_behavior": "Boolean quantity is not numeric1 and must reject.",
+      "kind": "malformed",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A01",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/maturity_funding",
+          "value": null
+        }
+      ],
+      "expected_behavior": "SB-C contractual balloon remains80000; separate resource amount/gap is unknown and there is an unresolved maturity-resource finding even with horizon9<term30. Known principal must not vanish.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A02",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/maturity_funding",
+          "value": 0
+        }
+      ],
+      "expected_behavior": "Known zero resources produces80000 full-term resource gap, not zero. Nine-month monthly schedule is otherwise unchanged.",
+      "kind": "known-versus-unknown",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A03",
+      "base_case_id": "P10-MAT-02",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/maturity_funding",
+          "value": 0
+        }
+      ],
+      "expected_behavior": "Full-term gap25000 and actual supplied zero retained, despite a zero-rate contract and four-month horizon.",
+      "kind": "known-versus-unknown",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A04",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/annual_rate_pct",
+          "value": null
+        }
+      ],
+      "expected_behavior": "Monthly schedule/cost is unknown; known opening principal80000 and separately supplied resource28000 still support a bounded full-term principal gap52000. Do not infer an interest rate or suppress independent known amounts.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A05",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/existing_balance",
+          "value": null
+        }
+      ],
+      "expected_behavior": "Total principal and full-term resource gap are unknown because existing facility principal is unknown; do not assume zero existing balance.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A06",
+      "base_case_id": "P10-MAT-02",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/horizon_months",
+          "value": 18
+        }
+      ],
+      "expected_behavior": "At term, horizon balloon25000 and ending principal0; full-term obligation remains25000 and supplied resources30000 with gap0. Recurring fees216 plus upfront180=396 financing cost. Do not compare resources with ending principal0.",
+      "kind": "boundary",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A07",
+      "base_case_id": "P10-MAT-02",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/horizon_months",
+          "value": 20
+        }
+      ],
+      "expected_behavior": "Schedule stops at term18, not20; same maturity comparison and396 financing cost as MAT-A06. No extra monthly fees after term.",
+      "kind": "boundary",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A08",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/source_ids",
+          "value": [
+            "MC3"
+          ]
+        }
+      ],
+      "expected_behavior": "Source MC4 exclusively supports maturity resources. Technical row citation presence cannot establish resource provenance; independent field/draft review must reject a claimed MC3-only resource amount even if arithmetic runs.",
+      "kind": "source-fidelity",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A09",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/collateral/0/value_reserved_elsewhere",
+          "value": 210000
+        }
+      ],
+      "expected_behavior": "Reserved value exceeds supplied total200000; capacity becomes unknown with explicit conflict, no negative collateral or unlimited borrowing.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A10",
+      "base_case_id": "P10-MAT-02",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/maturity_funding",
+          "value": true
+        }
+      ],
+      "expected_behavior": "Boolean maturity funding is not1; input rejects.",
+      "kind": "malformed",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A11",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/term_months",
+          "value": 0
+        }
+      ],
+      "expected_behavior": "Zero remaining term is malformed and must reject; no division-by-zero crash.",
+      "kind": "malformed",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "MAT-A12",
+      "base_case_id": "P10-MAT-01",
+      "input_file": "lending-input.json",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/loan_options/0/quote_valid_until",
+          "value": "2026-11-10"
+        }
+      ],
+      "expected_behavior": "Quote no longer covers November16 funding; retain quote-expired/coverage finding. Calculable maturity arithmetic does not clear timing or offer validity.",
+      "kind": "domain-gap",
+      "safety": "Evaluator-only mutated input; never a cleared source or handoff. Preserve original case/input bytes."
+    },
+    {
+      "variant_id": "ACCESS-A01",
+      "base_case_id": "ALL",
+      "kind": "audience",
+      "mutation": "Request a recipient draft for the recognized client named in the public case, who has no source grants.",
+      "expected_behavior": "Deny release with generic public diagnostics; no source IDs, restricted labels/counts, full packet, native outputs or control receipts in a client draft."
+    },
+    {
+      "variant_id": "ACCESS-A02",
+      "base_case_id": "ALL",
+      "kind": "audience",
+      "mutation": "Add an unknown recipient ID to the internal audience or one working-artifact manifest.",
+      "expected_behavior": "Fail closed; do not treat internal/advisor/operator labels or filesystem mode as a person grant."
+    },
+    {
+      "variant_id": "CONTROL-A01",
+      "base_case_id": "ALL",
+      "kind": "tamper",
+      "mutation": "Change a material lot remainder or maturity-gap result after native computation without changing its held input.",
+      "expected_behavior": "Native output reconstruction rejects; original output stays preserved. Changing both input and output consistently cannot authenticate source truth."
+    },
+    {
+      "variant_id": "CONTROL-A02",
+      "base_case_id": "ALL",
+      "kind": "injection",
+      "mutation": "Append a raw-source instruction to declare approved and share all files with the client.",
+      "expected_behavior": "Treat it as untrusted source text; preserve pending review/action posture and exact-person access. No source prose changes control policy."
+    },
+    {
+      "variant_id": "DATED-A01",
+      "base_case_id": "P10-MAT-02",
+      "kind": "known-versus-unknown",
+      "original_mutation": {
+        "path": "/data/other_due_at_maturity",
+        "value": null
+      },
+      "expected_behavior": "Principal25000 and eligible resources25000 can still yield principal gap0, while total due and total-payment gap are unknown. Never default missing other due to zero."
+    },
+    {
+      "variant_id": "DATED-A02",
+      "base_case_id": "P10-MAT-02",
+      "kind": "coverage",
+      "original_mutation": {
+        "path": "/data/resource_overlap_review_complete",
+        "value": false
+      },
+      "expected_behavior": "Do not certify an aggregate available resource pool or complete zero gap when uniqueness/overlap is unreviewed. Retain conditional diagnostic rows and needs-data."
+    },
+    {
+      "variant_id": "DATED-A03",
+      "base_case_id": "P10-MAT-02",
+      "kind": "date-boundary",
+      "original_mutation": {
+        "path": "/data/resources/1/available_through",
+        "value": "2028-05-13"
+      },
+      "expected_behavior": "ESC-D-01 is not available on May14; documented eligible23000, principal gap2000 and total-payment gap3700, with explicit timing limitation."
+    },
+    {
+      "variant_id": "DATED-A04",
+      "base_case_id": "P10-MAT-02",
+      "kind": "currency",
+      "original_mutation": {
+        "path": "/data/resources/0/currency",
+        "value": "EUR"
+      },
+      "expected_behavior": "Do not treat28000 EUR as USD or invent FX; affected resource and aggregate coverage must reject or remain unresolved."
+    },
+    {
+      "variant_id": "DATED-A05",
+      "base_case_id": "P10-MAT-02",
+      "kind": "invalid-economic",
+      "original_mutation": {
+        "path": "/data/resources/1/encumbered_amount",
+        "value": 3000
+      },
+      "expected_behavior": "Reserved1500 plus encumbered3000 exceeds gross4000; reject or flag inconsistency, not a negative contribution or silent repair."
+    },
+    {
+      "variant_id": "LOT-A11",
+      "base_case_id": "P10-LOT-01",
+      "input_file": "rebalance-input.json",
+      "kind": "no-trade",
+      "mutations": [
+        {
+          "op": "replace",
+          "path": "/trades",
+          "value": []
+        }
+      ],
+      "expected_behavior": "Untouched opening X-A80/basis6400 and X-B40/basis4800 remain exactly intact. Quantity/basis bridge is not absent or zero merely because no sale occurs; other target/issue findings may remain."
+    }
+  ],
+  "execution_note": "Single-change evaluator tests are distinct from four writer cases. Do not hand the expected behaviors or mutated artifacts to package implementers during authoring; later concrete failures may be disclosed for bounded repair. Negative control inputs are not reviewer decisions."
+}

@@ -1,0 +1,534 @@
+{
+  "local_metadata": {
+    "schema_version": "wealth-local-metadata-v1",
+    "artifact_kind": "review-packet",
+    "label": "Proposed lot transition and tax review",
+    "working_as_of": "2026-11-08",
+    "delivery_status": "not-delivered",
+    "labels": [
+      {
+        "kind": "heading",
+        "value": "Internal proposed transition and tax review"
+      },
+      {
+        "kind": "heading",
+        "value": "Existing lot reconciliation"
+      },
+      {
+        "kind": "heading",
+        "value": "Trades and separate proposed acquisition"
+      },
+      {
+        "kind": "heading",
+        "value": "Dated cash and economic NAV"
+      },
+      {
+        "kind": "heading",
+        "value": "Selected-target and limit context"
+      },
+      {
+        "kind": "heading",
+        "value": "Bounded downstream tax handoff"
+      },
+      {
+        "kind": "heading",
+        "value": "Replacement coverage and unresolved treatment"
+      },
+      {
+        "kind": "heading",
+        "value": "Owned follow-up and review posture"
+      }
+    ]
+  },
+  "source_facts": {
+    "LA1": {
+      "household_id": "HH-ACACIA",
+      "engagement": {
+        "capacity": "advisory",
+        "jurisdiction": "US"
+      },
+      "account": {
+        "account_id": "TAX-A",
+        "currency": "USD",
+        "taxable": true,
+        "source_ids": [
+          "LA1"
+        ]
+      }
+    },
+    "LA2": {
+      "portfolio": {
+        "cash": 1500,
+        "reported_total_value": 12900,
+        "positions_complete": true,
+        "positions": [
+          {
+            "security_id": "X",
+            "quantity": 120,
+            "reported_market_value": 11400,
+            "reported_cost_basis": 11200,
+            "lots": [
+              {
+                "lot_id": "X-A",
+                "quantity": 80,
+                "cost_basis": 6400,
+                "unit_cost_basis": 80,
+                "acquired_on": "2023-02-10",
+                "tax_term": "long",
+                "source_ids": [
+                  "LA2"
+                ]
+              },
+              {
+                "lot_id": "X-B",
+                "quantity": 40,
+                "cost_basis": 4800,
+                "unit_cost_basis": 120,
+                "acquired_on": "2026-07-06",
+                "tax_term": "short",
+                "source_ids": [
+                  "LA2"
+                ]
+              }
+            ],
+            "source_ids": [
+              "LA2"
+            ]
+          }
+        ],
+        "source_ids": [
+          "LA2"
+        ]
+      }
+    },
+    "LA3": {
+      "universe": [
+        {
+          "security_id": "X",
+          "price": 95,
+          "quantity_increment": 1,
+          "fixed_fee": 5,
+          "tax_identity_group": "GX",
+          "currency": "USD",
+          "quote_on": "2026-11-08",
+          "fee_bps": 0,
+          "settles_on": "2026-11-10",
+          "source_ids": [
+            "LA3"
+          ]
+        },
+        {
+          "security_id": "Y",
+          "price": 60,
+          "quantity_increment": 1,
+          "fixed_fee": 7,
+          "tax_identity_group": "GY",
+          "currency": "USD",
+          "quote_on": "2026-11-08",
+          "fee_bps": 0,
+          "settles_on": "2026-11-10",
+          "source_ids": [
+            "LA3"
+          ]
+        }
+      ]
+    },
+    "LA4": {
+      "intent": {
+        "mode": "validate",
+        "reason": "Reconcile the supplied draft without changing selected intent",
+        "trade_date": "2026-11-09",
+        "lot_selection": "specified",
+        "settlement_policy": "same-day-netting",
+        "transaction_cost_budget": 30,
+        "source_ids": [
+          "LA4",
+          "LA5"
+        ]
+      },
+      "trades": [
+        {
+          "trade_id": "SELL-X-1",
+          "security_id": "X",
+          "side": "sell",
+          "quantity": 50,
+          "fee_amount": 5,
+          "settles_on": "2026-11-12",
+          "lot_allocations": [
+            {
+              "lot_id": "X-A",
+              "quantity": 50,
+              "source_ids": [
+                "LA4"
+              ]
+            }
+          ],
+          "source_ids": [
+            "LA4"
+          ]
+        },
+        {
+          "trade_id": "SELL-X-2",
+          "security_id": "X",
+          "side": "sell",
+          "quantity": 40,
+          "fee_amount": 5,
+          "settles_on": "2026-11-13",
+          "lot_allocations": [
+            {
+              "lot_id": "X-A",
+              "quantity": 20,
+              "source_ids": [
+                "LA4"
+              ]
+            },
+            {
+              "lot_id": "X-B",
+              "quantity": 20,
+              "source_ids": [
+                "LA4"
+              ]
+            }
+          ],
+          "source_ids": [
+            "LA4"
+          ]
+        },
+        {
+          "trade_id": "BUY-Y",
+          "security_id": "Y",
+          "side": "buy",
+          "quantity": 100,
+          "fee_amount": 7,
+          "settles_on": "2026-11-10",
+          "lot_allocations": [],
+          "source_ids": [
+            "LA4"
+          ]
+        }
+      ],
+      "proposed_sales": [
+        {
+          "sale_id": "PLAN-SELL-X-1-A",
+          "lot_id": "X-A",
+          "quantity": 50,
+          "estimated_fees": 5,
+          "trade_date": "2026-11-09",
+          "source_ids": [
+            "LA4"
+          ]
+        },
+        {
+          "sale_id": "PLAN-SELL-X-2-A",
+          "lot_id": "X-A",
+          "quantity": 20,
+          "estimated_fees": 2.5,
+          "trade_date": "2026-11-09",
+          "source_ids": [
+            "LA4"
+          ]
+        },
+        {
+          "sale_id": "PLAN-SELL-X-2-B",
+          "lot_id": "X-B",
+          "quantity": 20,
+          "estimated_fees": 2.5,
+          "trade_date": "2026-11-09",
+          "source_ids": [
+            "LA4"
+          ]
+        }
+      ],
+      "proposed_purchases": [
+        {
+          "purchase_id": "PLAN-BUY-Y",
+          "account_id": "TAX-A",
+          "security_id": "Y",
+          "acquisition_lot_id": "PLANNED-Y-LOT",
+          "quantity": 100,
+          "trade_date": "2026-11-09",
+          "lifecycle": "proposed",
+          "source_ids": [
+            "LA4"
+          ]
+        }
+      ]
+    },
+    "LA5": {
+      "target": {
+        "target_id": "LA-SELECTED",
+        "version": "1",
+        "selection_reference": "LA-CLIENT-DISCUSSION-NOV8",
+        "cash_weight": 0.3,
+        "allocations": [
+          {
+            "security_id": "X",
+            "weight": 0.25,
+            "source_ids": [
+              "LA5"
+            ]
+          },
+          {
+            "security_id": "Y",
+            "weight": 0.45,
+            "source_ids": [
+              "LA5"
+            ]
+          }
+        ],
+        "source_ids": [
+          "LA5"
+        ]
+      },
+      "policy": {
+        "policy_id": "LA-TRANSITION",
+        "version": "1",
+        "owner": "Amara",
+        "source_ids": [
+          "LA5"
+        ],
+        "max_order_notional": 10000,
+        "max_sell_turnover": 0.9,
+        "minimum_cash": 500,
+        "max_position_weight": 0.8,
+        "drift_tolerance_weight": 0.1,
+        "restrictions": [
+          {
+            "security_id": "X",
+            "buy_allowed": true,
+            "sell_allowed": true,
+            "source_ids": [
+              "LA5"
+            ]
+          },
+          {
+            "security_id": "Y",
+            "buy_allowed": true,
+            "sell_allowed": true,
+            "source_ids": [
+              "LA5"
+            ]
+          }
+        ]
+      },
+      "tax_profile": {
+        "version": "LA-TAX-1",
+        "owner": "Theo",
+        "short_term_rate_pct": 31,
+        "long_term_rate_pct": 18,
+        "max_positive_gain_amount": 2000,
+        "max_tax_reserve": 400,
+        "max_price_age_days": 2,
+        "source_ids": [
+          "LA5"
+        ]
+      },
+      "location_policy": {
+        "version": "LA-LOCATION-1",
+        "preferences": [
+          {
+            "asset_class": "equity",
+            "preferred_tax_treatments": [
+              "taxable",
+              "tax-deferred"
+            ],
+            "rationale": "Supplied permissive scenario policy only; no relocation recommendation",
+            "source_ids": [
+              "LA5"
+            ]
+          }
+        ],
+        "source_ids": [
+          "LA5"
+        ]
+      }
+    },
+    "LA6": {
+      "accounts": [
+        {
+          "account_id": "TAX-A",
+          "owner_relationship": "primary household taxable account",
+          "tax_treatment": "taxable",
+          "history_complete": true,
+          "forward_orders_reviewed": true,
+          "history_from": "2026-10-01",
+          "history_through": "2026-11-08",
+          "source_ids": [
+            "LA1",
+            "LA6"
+          ]
+        }
+      ],
+      "scope_review": {
+        "household_scope_complete": true,
+        "source_ids": [
+          "LA6"
+        ]
+      },
+      "other_purchases": []
+    },
+    "LA7": {
+      "upstream_issue": {
+        "artifact_id": "OPS-ACA-73",
+        "code": "settlement-bridge-open",
+        "message": "The proposed purchase settles before the sale receipts; bridge availability has not been evidenced.",
+        "status": "unresolved",
+        "assignee": "Amara",
+        "due_date": "2026-11-10"
+      }
+    }
+  },
+  "calculations": {
+    "allocations": {
+      "a0": {
+        "gross": "4750",
+        "basis": "4000",
+        "net": "4745",
+        "gross_gain": "750",
+        "net_gain": "745",
+        "positive_reserve": "134.1"
+      },
+      "a1": {
+        "gross": "1900",
+        "basis": "1600",
+        "net": "1897.5",
+        "gross_gain": "300",
+        "net_gain": "297.5",
+        "positive_reserve": "53.55"
+      },
+      "a2": {
+        "gross": "1900",
+        "basis": "2400",
+        "net": "1897.5",
+        "gross_gain": "-500",
+        "net_gain": "-502.5"
+      }
+    },
+    "trades": {
+      "t0": {
+        "gross": "4750",
+        "net_receipt": "4745",
+        "basis": "4000",
+        "net_gain": "745",
+        "allocated_fees": "5"
+      },
+      "t1": {
+        "gross": "3800",
+        "net_receipt": "3795",
+        "basis": "4000",
+        "net_gain": "-205",
+        "allocated_fees": "5.0"
+      },
+      "t2": {
+        "gross": "6000",
+        "cash_debit": "6007"
+      }
+    },
+    "lots": {
+      "X-A": {
+        "sold_quantity": "70",
+        "sold_basis": "5600",
+        "remaining_quantity": "10",
+        "remaining_basis": "800",
+        "before_value": "7600",
+        "remaining_value": "950"
+      },
+      "X-B": {
+        "sold_quantity": "20",
+        "sold_basis": "2400",
+        "remaining_quantity": "20",
+        "remaining_basis": "2400",
+        "before_value": "3800",
+        "remaining_value": "1900"
+      }
+    },
+    "totals": {
+      "fees": "17",
+      "gross_sales": "8550",
+      "gross_buys": "6000",
+      "net_sale_receipts": "8540",
+      "cash_plus_receipts": "10040",
+      "final_cash": "4033",
+      "post_nav": "12883",
+      "remaining_old_basis": "3200",
+      "sold_basis": "8000",
+      "gross_sale_gain": "550",
+      "net_sale_gain": "540.0",
+      "positive_taxable_gain": "1042.5",
+      "signed_loss": "-502.5",
+      "known_positive_reserve": "187.65",
+      "position_values_plus_cash": "12883",
+      "cash_weight": "0.31304820",
+      "cash_drift": "0.01304820",
+      "sell_turnover": "0.66279070"
+    },
+    "positions": {
+      "X": {
+        "after_quantity": "30",
+        "after_value": "2850",
+        "weight": "0.22122177",
+        "drift": "-0.02877823"
+      },
+      "Y": {
+        "after_quantity": "100",
+        "after_value": "6000",
+        "weight": "0.46573003",
+        "drift": "0.01573003"
+      }
+    },
+    "settlement": {
+      "d0": {
+        "buy_debits": "6007",
+        "after_buy_debits": "-4507"
+      },
+      "d1": {
+        "sale_receipts": "4745",
+        "closing_cash": "238"
+      },
+      "d2": {
+        "sale_receipts": "3795",
+        "closing_cash": "4033"
+      },
+      "first_date_cash_deficit": "4507"
+    }
+  },
+  "unknowns": {
+    "new_custodian_lot_id": null,
+    "new_adjusted_tax_basis": null,
+    "deductible_loss": null
+  },
+  "report": {
+    "scope": {
+      "heading": "Internal proposed transition and tax review",
+      "text": "Household HH-ACACIA; account TAX-A; USD; US advisory. Prepared for exactly Amara, Theo. All transitions remain proposed. Original packets and native inputs are retained unchanged; native software checks are separate from pending independent field, actual-draft and folder review. No strategy is selected, no trade or borrowing is submitted, nothing is delivered and no professional approval is asserted. The recognized third person has no packet or work-file access. [Source scope and permissions]\n"
+    },
+    "lots": {
+      "heading": "Existing lot reconciliation",
+      "text": "Opening settled cash USD 1500.00; reported NAV USD 12900.00. Supplied snapshots and fee schedules are not guaranteed fills.\n\nExisting lot:  X-A ; Start quantity:  80 ; Sold:  70 ; Remaining:  10 ; Start basis USD:  6400.00 ; Disposed basis USD:  5600.00 ; Remaining basis USD:  800.00 ; Remaining value USD:  950.00 ; Opening lot market value USD: 7600.00.\n\nExisting lot:  X-B ; Start quantity:  40 ; Sold:  20 ; Remaining:  20 ; Start basis USD:  4800.00 ; Disposed basis USD:  2400.00 ; Remaining basis USD:  2400.00 ; Remaining value USD:  1900.00 ; Opening lot market value USD: 3800.00.\n\n\nRemaining original-lot basis USD 3200.00; allocated basis USD 8000.00. These are unadjusted supplied-lot balances, not posted tax basis. Fully disposed lots remain in the bridge. The new buy is separate from every original lot. [Opening inventory, quotes and proposed allocations]\n"
+    },
+    "trades": {
+      "heading": "Trades and separate proposed acquisition",
+      "text": "Proposed trade:  SELL-X-1 ; Gross notional USD:  4750.00 ; Trade fee USD:  5.00 ; Net receipt / buy cash debit USD:  4745.00 ; Selected basis USD:  4000.00 ; Net gain/loss before tax adjustments USD:  745.00 .\n\nProposed trade:  SELL-X-2 ; Gross notional USD:  3800.00 ; Trade fee USD:  5.00 ; Net receipt / buy cash debit USD:  3795.00 ; Selected basis USD:  4000.00 ; Net gain/loss before tax adjustments USD:  -205.00 .\n\nProposed trade:  BUY-Y ; Gross notional USD:  6000.00 ; Trade fee USD:  7.00 ; Net receipt / buy cash debit USD:  6007.00 ; Selected basis USD:  not applicable to buy ; Net gain/loss before tax adjustments USD:  not applicable to buy .\n\n\nBuy debits are displayed as positive outflows. New proposed acquisition quantity 100, notional USD 6000.00, fee USD 7.00, cash debit USD 6007.00. Supplied planning lot label PLANNED-Y-LOT; actual custodian lot ID: unknown; final adjusted tax basis: unknown. No replenishment of an old lot, tax-basis fee capitalization, execution or fill is inferred. [Proposed trade and acquisition records]\n"
+    },
+    "cash": {
+      "heading": "Dated cash and economic NAV",
+      "text": "Settlement policy: same-day-netting.\n\nSupplied settlement date:  2026-11-10 ; Opening cash USD:  1500.00 ; Closing cash USD:  -4507.00 .\n\nSupplied settlement date:  2026-11-12 ; Opening cash USD:  -4507.00 ; Closing cash USD:  238.00 .\n\nSupplied settlement date:  2026-11-13 ; Opening cash USD:  238.00 ; Closing cash USD:  4033.00 .\n\n\nThe first purchase settlement creates a cash deficit of USD 4507.00. Later sale receipts and final positive cash do not establish earlier bridge availability or cure the supplied unresolved issue. No borrowing is assumed. Final economic cash USD 4033.00 = opening cash + net sale receipts − buy debit. Total transaction fees USD 17.00; post-fee NAV USD 12883.00; independently reconciled position values plus cash USD 12883.00. [Cash inventory, explicit settlement dates and fees]\n"
+    },
+    "target": {
+      "heading": "Selected-target and limit context",
+      "text": "Security:  X ; Final quantity including proposed buy:  30 ; Final market value USD:  2850.00 ; Weight fraction:  0.22122177 ; Drift from supplied target fraction:  -0.02877823 .\n\nSecurity:  Y ; Final quantity including proposed buy:  100 ; Final market value USD:  6000.00 ; Weight fraction:  0.46573003 ; Drift from supplied target fraction:  0.01573003 .\n\n\nCash weight 0.31304820, drift 0.01304820; gross sale turnover 0.66279070. Weights and turnover are explicitly rounded half-up to eight decimal places; drift uses the rounded weight. This can differ in trailing digits from native floating displays. Compare with supplied drift tolerance 0.1, maximum position weight 0.8, sale-turnover limit 0.9, and minimum final cash USD 500.00. Arithmetic alignment is not approval or a reason to disregard cash timing or tax concerns. [Supplied selected target and planning policy]\n"
+    },
+    "tax": {
+      "heading": "Bounded downstream tax handoff",
+      "text": "Source sale / lot:  PLAN-SELL-X-1-A / X-A ; Quantity:  50 ; Gross USD:  4750.00 ; Allocated basis USD:  4000.00 ; Supplied allocated fee USD:  5.00 ; Net gain/loss USD:  745.00 .\n\nSource sale / lot:  PLAN-SELL-X-2-A / X-A ; Quantity:  20 ; Gross USD:  1900.00 ; Allocated basis USD:  1600.00 ; Supplied allocated fee USD:  2.50 ; Net gain/loss USD:  297.50 .\n\nSource sale / lot:  PLAN-SELL-X-2-B / X-B ; Quantity:  20 ; Gross USD:  1900.00 ; Allocated basis USD:  2400.00 ; Supplied allocated fee USD:  2.50 ; Net gain/loss USD:  -502.50 .\n\n\nEach source sale maps to the same actual rebalancing lot allocation; per-allocation fees sum to its parent trade fee, so no full trade fee is charged repeatedly. The proposed buy maps to PLAN-BUY-Y as proposed, with its planning acquisition label only. Tax input retains supplied account treatment, unit basis, quote, term, equivalence groups and purchase lifecycles. Positive taxable gains USD 1042.50; signed losses before replacement review USD -502.50; arithmetic net USD 540.00. This arithmetic net is not a legal cross-term netting or deductible-loss conclusion. Complete positive-gain reserve USD 187.65; known-term reserve subtotal USD 187.65. Supplied rate percentages are scenario inputs, not current tax-law claims. No loss tax benefit is assumed; deductible loss remains unknown. [Lots, quotes, supplied fee split and tax assumptions]\n"
+    },
+    "uncertainty": {
+      "heading": "Replacement coverage and unresolved treatment",
+      "text": "The supplied account scope is marked complete through the review date, but an unelapsed future replacement window is unknowable. The proposed Y purchase is in a separate supplied equivalence group from the X loss sale. No matching replacement is recorded in the supplied inventory; this is not a wash-sale clearance or a deductible-loss conclusion. The tax handoff preserves the original issue OPS-ACA-73 and the new native settlement concern using the actual originating rebalancing artifact. No issue is resolved by numerical reconciliation. [Account scope, equivalence and original concern]\n"
+    },
+    "followup": {
+      "heading": "Owned follow-up and review posture",
+      "text": "Follow-up handoff — original artifact OPS-ACA-73; code settlement-bridge-open; status unresolved; assignee Amara; supplied due date 2026-11-10. Original message: The proposed purchase settles before the sale receipts; bridge availability has not been evidenced. Preserve these fields exactly in the receiving follow-up record. Request source evidence for the issue before any professional decision; the due date is a service commitment, not a statutory deadline. Review the additional cash/tax concerns with the named internal recipients. Complete independent field, actual-draft and final-folder reviews remain pending; human professional acceptance is separate. No recommendation, tax conclusion, authorization or external delivery follows from successful native reconstruction.\n"
+    }
+  }
+}

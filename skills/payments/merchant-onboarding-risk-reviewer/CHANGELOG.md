@@ -1,3 +1,11 @@
+# Phase 1 — 2026-09-17
+
+## Unreleased — 2026-11-06
+- Align active evaluation references with the installed sanctions investigation package; no sanctions decision or execution authority added.
+- Acceptance evidence: docs/payments/acceptance-2026-11-06/README.md. Repository release version unchanged.
+
+Corrected executable scope, evidence boundaries and/or naming; bundled canonical payment contract. Tests establish bounded offline behavior, not professional or deployment acceptance. See docs/payments/PHASE1-IMPLEMENTATION.md at repository level.
+
 # Changelog — merchant-onboarding-risk-reviewer
 
 ## [0.1.0] — 2026-07-17

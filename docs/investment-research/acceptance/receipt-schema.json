@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supplied Investment Research review records; not authenticated approvals",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "ir-review-records/1.0"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gate": {
+            "enum": [
+              "specification",
+              "scope-routing",
+              "sources",
+              "tools",
+              "safety-compliance",
+              "quality",
+              "evaluations",
+              "human-acceptance",
+              "operations"
+            ]
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "institution": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "environment": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "purpose": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "audience": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "subject_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "subject_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "issuer_profile": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "accounting_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "period": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "jurisdiction": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "method_version": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "source_profile": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "information_barrier": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "institution",
+              "environment",
+              "purpose",
+              "audience",
+              "subject_type",
+              "subject_id",
+              "issuer_profile",
+              "accounting_basis",
+              "currency",
+              "unit",
+              "period",
+              "jurisdiction",
+              "method",
+              "method_version",
+              "source_profile",
+              "information_barrier"
+            ],
+            "additionalProperties": false,
+            "description": "Exact institution and research-method scope. Null remains unknown. Floating aliases are rejected. Use explicit supported subject profiles; any inapplicability must have a concrete method-specific explanation."
+          },
+          "reviewer": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority_basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "authority_basis"
+            ],
+            "additionalProperties": false
+          },
+          "reviewed_on": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "effective_from": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "expires_on": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "decision": {
+            "enum": [
+              "accepted",
+              "rejected",
+              "needs-work",
+              "not-applicable"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_kind": {
+            "enum": [
+              "institutional",
+              "synthetic",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "locator"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unresolved_issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "record_id",
+          "package",
+          "gate",
+          "content_sha256",
+          "scope",
+          "reviewer",
+          "reviewed_on",
+          "effective_from",
+          "expires_on",
+          "decision",
+          "rationale",
+          "evidence_kind",
+          "evidence",
+          "unresolved_issues"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "records"
+  ],
+  "additionalProperties": false,
+  "description": "Native checker also verifies selected package/gate identity, known exact scope equality, package/evidence digests, local path containment, real calendar dates, current effectiveness and unresolved/conflicting records. The JSON schema records supplied structure; no decision, reviewer identity or source truth is authenticated, and no action is authorized."
+}

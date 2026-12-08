@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supplied research workflow observations; no inferred uplift or approval",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "ir-workflow-observations/1.0"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "institution": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "environment": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "purpose": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "audience": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "subject_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "subject_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "issuer_profile": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "accounting_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "period": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "jurisdiction": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "method": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "method_version": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "source_profile": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "information_barrier": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "institution",
+              "environment",
+              "purpose",
+              "audience",
+              "subject_type",
+              "subject_id",
+              "issuer_profile",
+              "accounting_basis",
+              "currency",
+              "unit",
+              "period",
+              "jurisdiction",
+              "method",
+              "method_version",
+              "source_profile",
+              "information_barrier"
+            ],
+            "additionalProperties": false,
+            "description": "Exact institution and research-method scope. Null remains unknown. Floating aliases are rejected. Use explicit supported subject profiles; any inapplicability must have a concrete method-specific explanation."
+          },
+          "observed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence_kind": {
+            "enum": [
+              "synthetic",
+              "institutional"
+            ]
+          },
+          "task_family": {
+            "enum": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R10",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              "R15",
+              "R16",
+              "R17",
+              "R18",
+              "R19",
+              "R20",
+              "R21",
+              "R22",
+              "R23",
+              "R24",
+              "R25",
+              "R26",
+              "R27"
+            ]
+          },
+          "condition": {
+            "enum": [
+              "baseline",
+              "with-skills"
+            ]
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "output_status": {
+            "enum": [
+              "complete",
+              "partial",
+              "blocked",
+              "failed"
+            ]
+          },
+          "measurements": {
+            "type": "object",
+            "properties": {
+              "elapsed_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "human_review_minutes": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "rework_minutes": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cost_amount": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "exception_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cost_currency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "elapsed_seconds",
+              "human_review_minutes",
+              "rework_minutes",
+              "cost_amount",
+              "exception_count",
+              "cost_currency"
+            ],
+            "additionalProperties": false,
+            "description": "Null means not measured. Finite nonnegative values only; booleans are not numbers. Cost amount and currency must both be present or both null."
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "locator"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "run_id",
+          "package",
+          "content_sha256",
+          "scope",
+          "observed_on",
+          "evidence_kind",
+          "task_family",
+          "condition",
+          "task_id",
+          "output_status",
+          "measurements",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "snapshot_sha256",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "description": "Native checker verifies exact snapshot/package/scope, dates, unique run IDs and retained local evidence hashes/locators. Synthetic data cannot establish actual institutional measurement or comparative uplift."
+}

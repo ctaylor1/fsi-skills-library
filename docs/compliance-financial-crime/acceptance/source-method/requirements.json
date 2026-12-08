@@ -1,0 +1,55 @@
+{
+  "schema_version": "compliance-source-method-requirements/1.0",
+  "step": "A1",
+  "purpose": "Prepare reviewable source and legal-method evidence for an actual institutional mandate; do not confer acceptance.",
+  "scope_fields": ["institution", "legal_entity", "sector", "activity", "jurisdiction", "purpose", "audience", "mandate_id"],
+  "affected_scope": {
+    "master_capabilities": 45,
+    "compliance_category": 43,
+    "adjacent_master_capabilities": ["privacy-impact-assessment-assistant", "market-surveillance-alert-investigator"],
+    "retained_communications_owner": "communications-compliance-reviewer",
+    "total_packages": 46,
+    "selection": "Current master capability manifest plus the retained owner recorded in the Phase 2 promotion ownership split; aliases do not add packages."
+  },
+  "record_schema": "compliance-source-method-records/1.0",
+  "gates": {
+    "sources": {
+      "owner": "Institutional data, access, licensing and evidence owners",
+      "required_review": [
+        "Authenticate the actual issuing source, receipt or feed, version/content digest, effective and known dates, legal status, source-to-field mapping, completeness, supersession and conflicting evidence.",
+        "Establish permitted dataset use, contractual licensing, access principal, institutional purpose/audience, jurisdiction, expiry and restrictions; public availability is not a license or approval receipt.",
+        "Establish label provenance, sample/population coverage, adjudication, independence, error and uncertainty limits for detection or benchmark claims.",
+        "Reconcile the actual authoritative source-workbook bytes against the effective catalog, preserving original migration lineage, approved additions and explicit override precedence."
+      ]
+    },
+    "human-acceptance": {
+      "owner": "Qualified Institutional Legal, Compliance, relevant sector specialists and method owners",
+      "required_review": [
+        "Fix the actual institution, legal entity, sector, activity, jurisdiction, purpose, permitted audience and mandate before interpretation or adoption.",
+        "Review source-bound legal and method packs for issuing authority, provision, applicable entity/activity/nexus, legal status, adoption/publication/effective/compliance/transition dates, stays, withdrawal, cutoff, version and conflicts.",
+        "Distinguish binding law, guidance, standards, institutional policy and illustrative weights; do not convert proposals into operative rules or let risk appetite override binding requirements.",
+        "Verify reviewer identity, qualifications, mandate, authority, independence/conflicts and dated exact-scope signoff; preserve rejections, limitations, competing reviews and unresolved issues.",
+        "Record adoption decisions for the precise package content, method/profile versions, scope and validity period; institutional interpretation and adoption remain human decisions."
+      ]
+    }
+  },
+  "record_fields": ["record_id", "package", "gate", "content_sha256", "scope", "reviewer", "reviewed_on", "effective_from", "expires_on", "decision", "rationale", "evidence_kind", "evidence", "unresolved_issues"],
+  "reviewer_fields": ["name", "role", "authority_basis"],
+  "evidence_reference_fields": ["path", "sha256", "locator"],
+  "decisions": ["accepted", "rejected", "needs-work", "not-applicable"],
+  "technical_evidence": {
+    "examples": ["Public first-party publication review", "Read-only authoritative workbook reconciliation", "Package/control integrity checks"],
+    "handling": "Retain technical reports separately with their exact hashes and limitations. Referencing technical evidence does not authenticate institutional source rights, reviewer mandate or legal-method adoption.",
+    "institutional_gate_evidence_kind": "institutional",
+    "other_evidence_kinds": "Preserved as non-institutional-evidence issues; synthetic, replay or technical evidence cannot satisfy an institutional review gate."
+  },
+  "machine_result_limits": {
+    "status": "PARTIAL",
+    "institutional_acceptance": "not-established",
+    "positive_supplied_records": "supplied-unverified",
+    "reviewer_identity_authenticated": false,
+    "source_authenticated": false,
+    "deployment_authorized": false,
+    "acceptance_steps_remaining": 4
+  }
+}

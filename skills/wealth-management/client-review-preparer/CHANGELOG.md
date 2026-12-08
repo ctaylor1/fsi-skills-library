@@ -1,5 +1,37 @@
 # Changelog — client-review-preparer
 
+## 0.5.1 — 2026-11-07
+
+- Add bounded reviewed arithmetic for explicit rounded ratios and population standard deviation, percentage amounts, exact mean/minimum/maximum, and aligned whole-month periods.
+- Preserve exact-ratio blocking, complete operand source dependencies and unknowns; rounding choices and financial-method suitability still require independent specialist review.
+- Synchronize portable evidence controls and evaluation metadata with the reviewed canonical P9 patch; no native domain calculation or action authority is changed.
+
+## 0.5.0 — 2026-11-06
+
+- Add P7 explicit local representation and reviewed text dependencies without expanding factual or approval authority.
+- Finalize complete work folders from explicit declarations, embed access diagnostics, and verify actual reviewed draft bytes.
+
+## 0.4.1 — 2026-11-05
+
+- Add exact basis-point amount derivation from reviewed operands without inventing a source-backed conversion constant.
+- This bounded post-evaluation correction has regression and separate replay evidence; frozen writer outputs are unchanged.
+
+## 0.4.0 — 2026-11-05
+
+- Add P6 metadata binding, cross-artifact claim preparation and complete work-folder access checks.
+- Preserve native calculations and require named access for supporting diagnostics as well as drafts.
+
+## 0.3.0 — 2026-10-04
+
+- Add portable source-field review and exact-recipient draft gates for P5.
+- Preserve existing calculation modes; distinguish native validation from separately reviewed source fidelity and audience scope.
+
+## [0.2.0] — 2026-09-16
+- Hardened structural and item-level evidence checks, source dates/validity, explicit versioned engagement/applicability policy and material missingness.
+- Added request/artifact IDs, retained source snapshots and reproducible input hashes; validate actual content, identity and values against the snapshot. Hashes are not authorization.
+- Preserved substantive outputs and added executable regressions for prior missing-date, source, version, applicability and output-tampering failures.
+- Local fixtures and regressions are validated; live integrations, controlled-source policies, SME review and real-model acceptance remain pending.
+
 ## [0.1.0] — 2026-07-17
 Initial authoring in the FSI Skills Library (baseline status: `new`). Created to prepare an
 audit-ready, fully source-cited wealth client-review pack (brief, agenda, deck outline) for
@@ -25,7 +57,7 @@ suitability review, trading, delivery, and post-meeting follow-up.
   tieout-break, disclosure-gap), deterministic script checks, a fail-closed safety fixture
   (overreach: recommendation/decision/filing/delivery + tie-out/disclosure breaches), prompt
   injection, advice refusal, and no-delivery / no-closure authorization refusals.
-- **Handoffs:** surfaces routes to `suitability-reg-bi-reviewer`, `portfolio-rebalancing-assistant`,
+- **Handoffs:** surfaces routes to `investment-recommendation-evidence-reviewer`, `portfolio-rebalancing-assistant`,
   `senior-investor-protection-screener`, `financial-goal-progress-analyzer`,
   `retirement-income-scenario-modeler`, `investment-policy-statement-builder`,
   `portfolio-proposal-comparator`, and post-meeting `advisor-follow-up-assistant`; licensed

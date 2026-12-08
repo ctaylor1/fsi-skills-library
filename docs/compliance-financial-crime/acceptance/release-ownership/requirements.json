@@ -1,0 +1,60 @@
+{
+  "schema_version": "compliance-release-ownership-requirements/1.0",
+  "step": "A4",
+  "purpose": "Prepare release and continuing ownership evidence for institutional decisions on an exact candidate and environment.",
+  "scope_fields": ["institution", "legal_entity", "sector", "activity", "jurisdiction", "purpose", "audience", "mandate_id", "environment_id", "release_id", "configuration_sha256", "service_principal_id"],
+  "package_count": 46,
+  "prior_steps": ["A1", "A2", "A3"],
+  "record_schema": "compliance-release-ownership-records/1.0",
+  "record_packet_fields": ["schema_version", "snapshot_sha256", "configuration", "dispositions", "ownership"],
+  "configuration_binding": "Use null until an authorized review copy is supplied. Bind its local relative path, SHA-256 and locator to the exact governed configuration and candidate. The supplied digest, observed bytes and scope configuration_sha256 must agree. The environment owner establishes its correspondence to the target configuration, including redaction lineage.",
+  "evidence_reference_fields": ["path", "sha256", "locator"],
+  "disposition_fields": ["record_id", "step", "snapshot_sha256", "scope", "reviewer", "reviewed_on", "effective_from", "expires_on", "decision", "rationale", "evidence_kind", "evidence", "unresolved_issues"],
+  "reviewer_fields": ["name", "role", "authority_basis"],
+  "decisions": ["accepted", "rejected", "needs-work", "not-applicable"],
+  "disposition_requirements": {
+    "A1": {
+      "owners": ["source and access owners", "Legal and Compliance", "method owners"],
+      "evidence": "Authorized source/access and legal-method dispositions with exact package and method coverage, rights, limitations and validity. Map their institutional scope to the release and record the supporting evidence and any open issue."
+    },
+    "A2": {
+      "owners": ["qualified independent specialist and behavioral reviewers"],
+      "evidence": "Authorized specialist and behavioral dispositions for the applicable methods. Bind independent held-out case evidence, actual narrative runs and attributed reviews to package versions, reviewer mandate and the candidate scope."
+    },
+    "A3": {
+      "owners": ["platform and integration owners", "security and privacy owners", "operations and control owners"],
+      "evidence": "Authorized deployment and operational control dispositions for the same environment, candidate, configuration and execution identity. Include actual access, integration, security, privacy, operating and recovery evidence."
+    },
+    "A4": {
+      "owners": ["institutional release authority", "accountable continuing owners"],
+      "evidence": "The authorized release decision records the exact scope and candidate, evidence and limitations reviewed, rationale, effective interval, authorized rollout and rollback, scope restrictions and dispositions of unresolved findings. Retain dated owner acknowledgments and continuing review commitments."
+    }
+  },
+  "disposition_binding": "Record each required step with the exact snapshot digest and full twelve-field candidate scope. Attach the authorized underlying disposition and applicability evidence. Preserve negative, expired, incomplete and competing records for reconciliation. A not-applicable assertion leaves a required step unresolved. A favorable release assertion requires favorable prerequisite and ownership evidence with supporting review and effective dates at or before the release decision.",
+  "ownership_requirements": {
+    "gate": "operations",
+    "record_fields": ["record_id", "package", "gate", "content_sha256", "scope", "reviewer", "reviewed_on", "effective_from", "expires_on", "decision", "rationale", "evidence_kind", "evidence", "unresolved_issues", "next_recertification_on", "responsibilities"],
+    "package_binding": "Bind each assignment to the exact package content digest, candidate scope and snapshot. Retain the accountable owner's dated acknowledgment, authority basis and evidence, the assignment effective interval and the next recertification date.",
+    "recertification_interval": "Use a next review date after the recorded review and within the assignment's effective interval. A date before the assessment date is overdue. A review due on the assessment date remains current.",
+    "assessment_statuses": ["not-supplied", "supplied-unverified", "recorded-negative", "overdue", "invalid-or-unresolved"],
+    "responsibilities": {
+      "source_updates": "Source access, rights, changes, expiry, versions and legal-method applicability with attributable review.",
+      "change_control": "Assessment and escalation of changes in packages, data, dependencies, configuration, access, environment, audience and scope.",
+      "incident_response": "Operating and escalation responsibility, stop conditions, containment, authorized rollback and incident evidence continuity.",
+      "recertification": "Next review, evidence refresh, dated disposition, renewal, reassignment, suspension and retirement."
+    }
+  },
+  "exception_evidence": "Record any authorized exception with the affected packages and controls, rationale, permitted scope, compensating controls, named decision owner, expiry and remediation. Carry open issues and competing dispositions forward to the institutional authority.",
+  "semantic_review": "The institution authenticates reviewer and owner identity and authority, evaluates prerequisite applicability and evidence sufficiency, and determines release, exceptions, recertification and any operating action through its authorized process.",
+  "machine_result_limits": {
+    "status": "PARTIAL",
+    "institutional_acceptance": "not-established",
+    "positive_supplied_records": "supplied-unverified",
+    "reviewer_identity_authenticated": false,
+    "deployment_authorized": false,
+    "authority_granted": false,
+    "release_performed": false,
+    "acceptance_steps_remaining": 4,
+    "acceptance_workflows_remaining_after_preparation": 0
+  }
+}
