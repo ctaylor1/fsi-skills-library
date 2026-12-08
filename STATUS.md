@@ -35,7 +35,9 @@ This file is the human narrative: conventions locked, what's done, and what's qu
 - [x] Compliance & Financial Crime Phase 2 foundations and CDD/EDD expansion;
   see [implementation](docs/compliance-financial-crime/PHASE2-IMPLEMENTATION.md).
 - [x] Compliance & Financial Crime Phase3 native modernization and bounded evidence composition; see [implementation](docs/compliance-financial-crime/PHASE3-IMPLEMENTATION.md).
-- [ ] Compliance & Financial Crime Phase4 and professional/institutional acceptance;
+- [x] Compliance & Financial Crime Phase4 specialist software implementation and bounded verification;
+  see [implementation](docs/compliance-financial-crime/PHASE4-IMPLEMENTATION.md).
+- [ ] Compliance & Financial Crime external acceptance: four steps remain;
   see [implementation plan](docs/compliance-financial-crime/IMPLEMENTATION-PLAN.md).
 
 - [x] Asset Management Phase 1 structure, ownership and native correctness; see
@@ -60,8 +62,90 @@ This file is the human narrative: conventions locked, what's done, and what's qu
   tooling/integration tests. Institution-specific reviews remain unestablished; see
   [implementation](docs/insurance/PHASE6-IMPLEMENTATION.md) and
   [dossier](docs/insurance/phase6-validation/reviewed-dossier/report.md).
-- [ ] Insurance practitioner/institution and deployment acceptance; source-workbook
-  reconciliation, comprehensive health-payer scope and additional regional methods.
+- [x] **Insurance Phase 7 — bounded behavioral evaluation.** Implemented 2026-11-05:
+  32 retained first responses with separate review: 27 pass, one draft-delivery
+  failure and four empirical evaluations not assessed. All 203 Insurance repository
+  tests and 372 portable commands pass. See [implementation](docs/insurance/PHASE7-IMPLEMENTATION.md)
+  and [case-by-case evidence](docs/insurance/phase7-validation/review/report.md).
+- [x] **Insurance Phase 8 — incomplete drafts and empirical test preparation.**
+  Utilization v0.1.1 addresses the Phase 7 draft-delivery finding. Fresh review of
+  34 responses records 30 pass, zero fail and four empirical cases unassessed;
+  207 Insurance tests and 372 portable commands pass. The operator protocol and
+  empty measurement record are prepared. See [implementation](docs/insurance/PHASE8-IMPLEMENTATION.md),
+  [validation](docs/insurance/phase8-validation/README.md) and
+  [current dossier](docs/insurance/phase8-validation/dossier/report.md).
+- [x] **Insurance Phase 9 — executable empirical evidence checks.** Implemented
+  2026-11-05: explicit expected coverage, exact timing/net-cost/correction measures,
+  accessibility task inventory and saved evidence reports. All 262 Insurance tests
+  pass, including 55 new checker tests; synthetic exercises establish software
+  behavior only. See [implementation](docs/insurance/PHASE9-IMPLEMENTATION.md),
+  [operator guide](docs/insurance/acceptance/empirical-checker.md) and
+  [validation](docs/insurance/phase9-validation/README.md).
+- [x] **Insurance Phase 10 — source reconciliation and implementation closeout.**
+  Actual-workbook builds and an independent source reconstruction agree on all 69
+  Insurance and four shared records. Original identities and both mergers remain
+  traceable. Phase 10 retained a source-maintenance proposal, subsequently applied
+  in the separately authorized maintenance task below.
+  **Zero currently planned implementation phases remain**; see
+  [closeout](docs/insurance/IMPLEMENTATION-CLOSEOUT.md) and
+  [validation](docs/insurance/phase10-validation/README.md).
+- [x] **Insurance source-workbook maintenance — 2026-11-05.** Applied the proposal
+  to the original workbook, preserving a backup. Both source tables contain all 69
+  Insurance records; regeneration matches all 395 current catalog records. Summary
+  calculations, chart caches, table controls and native features were verified.
+  See the [maintenance record](docs/insurance/workbook-maintenance-2026-11-05/README.md).
+- [ ] Execute the four Insurance accessibility and latency/cost evaluations with
+  actual representative evidence and reviewers. Prepared protocols, synthetic
+  checker records and behavioral responses do not establish measured performance
+  or accessibility acceptance.
+- [ ] Insurance practitioner/institution and deployment acceptance. Insurance source-workbook
+  maintenance is complete; comprehensive health-payer scope
+  and additional regional methods remain conditional future work.
+
+## Asset Management local acceptance campaign — 2026-11-05
+
+The [campaign record](docs/asset-management/acceptance-completion-2026-11-05/README.md)
+retains all 536 ready first responses and separate reviews: 451 pass, 36 fail and
+49 not-assessed. It adds 48 explicit synthetic native variants, corrects four
+native defects plus routing/authorization omissions, and preserves fresh retests
+separately. Local empirical/external protocols, evidence checkers and current
+empty institutional packets are delivered. No institution, approved access,
+qualified reviewers or pilot environment was available; those acceptance gates
+remain open. See the [remaining-work ledger](docs/asset-management/REMAINING-WORK.md).
+
+## Asset Management Phase 7 — 2026-11-05
+
+Completed targeted derivatives remediation and AM provenance closeout. Hedge reviewer
+0.3.1 makes licensed data use and authorized engine access explicit and returns
+controlled invalid-input errors. Both fresh cases pass all 14 criteria; earlier
+failures remain preserved. Eleven additional catalog version identities are aligned
+with installed metadata and guarded by eight new tests. All 64 AM packages and four
+migrated owners reconcile to the actual workbook plus approved overlays, with a
+separate raw-XML lineage audit. The workbook is unchanged and its maintenance
+proposal is unapplied.
+
+Final checks pass 784 portable commands and 1,779 repository tests. The current
+dossier still has 576 missing institutional gate entries. Zero planned local
+implementation/closeout tasks remain; four acceptance workstreams remain open,
+including the 584 AM declared nonexecuted scenarios. See [delivery](docs/asset-management/PHASE7-IMPLEMENTATION.md),
+[remaining work](docs/asset-management/REMAINING-WORK.md) and [validation](docs/asset-management/phase7-validation/README.md).
+
+## Asset Management Phase 6 — 2026-11-05
+
+Adds reusable source-grounded behavioral evidence tooling and six synthetic-source
+tasks with 40 private criteria. The first trial records 5/6 passing cases and 39/40
+passing criteria; a derivatives completion-checklist omission remains open. Frozen task/package versions, first responses,
+native artifacts and separate attributed reviews remain distinct from institutional
+receipts. No AM packages or shared investment methods changed. See [delivery](docs/asset-management/PHASE6-IMPLEMENTATION.md)
+and [validation](docs/asset-management/phase6-validation/README.md) for observed
+outcomes, remaining acceptance work and preservation evidence. No skill-uplift,
+professional acceptance, deployment or release claim follows.
+
+## Asset Management Phase 5 — 2026-11-05
+
+**Local acceptance evidence preparation is complete.** AM remains at 64 packages. The final version-bound portable report passes 783 commands across 93 affected packages and explicitly retains 899 nonexecuted evaluations. The dossier has matching software evidence, fourteen unknown institutional scope fields and 576 missing gate records. No institution or professional approval is invented.
+
+The reusable evidence and execution cores serve AM and Insurance through separate domain adapters; existing Insurance interfaces and prior evidence are preserved. Seventeen independent tool-workflow cases exercised receipts, scope, chronology, file changes, output collisions and software-report tampering. AM tests and compatibility checks pass; the broad 1,636-test observation retains three Research version-parity failures and two separate stale Research manifests. See [delivery](docs/asset-management/PHASE5-IMPLEMENTATION.md), [final dossier](docs/asset-management/phase5-validation/final-dossier/report.md) and [verification](docs/asset-management/phase5-validation/README.md). Source-grounded model behavior, actual professional and production acceptance remain open. No commit, push, merge or release occurred.
 
 ## Asset Management Phase 4 — 2026-10-04
 
@@ -91,7 +175,17 @@ See [implementation](docs/asset-management/PHASE3-IMPLEMENTATION.md) and
 [validation](docs/asset-management/phase3-validation/README.md). No commit, push, merge,
 release, live source connection or operational action was performed.
 
-## Compliance & Financial Crime Phase3 — 2026-10-04
+## Compliance & Financial Crime Phase4 — 2026-11-05
+
+Five advanced specialist packages and explicit source_bound Capital Markets surveillance
+bring CFC to 43 packages and the router to 47 intents. All original 36 target jobs remain
+intact. Final verification passed 2,062 repository tests, 2,541 library evaluations, 70 all-phase CFC integration tests and 331 commands across 46 isolated packages. All 3,809 protected prior files remain unchanged. CFC structural checks pass; a whole-library Asset Management reference error is separately recorded. No further numbered CFC implementation phases remain. Source-profile consistency and
+software checks do not establish current-law, specialist, institutional or production
+acceptance. Four external acceptance steps remain; see [remaining work](docs/compliance-financial-crime/REMAINING-WORK.md) and
+[verification](docs/compliance-financial-crime/phase4-validation/README.md). No commit,
+push, merge, release or live operation is performed.
+
+## Historical Compliance & Financial Crime Phase3 checkpoint — 2026-10-04
 
 Four new native skills bring CFC to 38 packages and all 36 target jobs to bounded native support. The router covers 41 declared intents. Existing generic technology/governance owners remain separate; two explicit review projections preserve source facts, dates, access and underlying subject/version links. Independent forward checks found and repaired projection linkage, screening timing, scenario prerequisite, operational quantity dependency and case-QA classification issues. See [implementation](docs/compliance-financial-crime/PHASE3-IMPLEMENTATION.md) and [verification](docs/compliance-financial-crime/phase3-validation/README.md) for exact checks and preserved failures.
 
@@ -415,6 +509,130 @@ See [implementation](docs/payments/PHASE1-IMPLEMENTATION.md),
 [source governance](docs/payments/SOURCE-GOVERNANCE.md). Phase 2–4 capabilities were
 not implemented at that checkpoint. Wealth-management package content and validation records were preserved.
 
+## Wealth-management P10 specialist gap closure, 2026-11-08
+
+Both bounded specialist gaps are implemented: proposed lot bridges in portfolio
+rebalancing 0.3.0, and separate beyond-horizon principal/dated-resource assessment
+in wealth lending 0.2.0. Four fresh peer-written scenarios now have independent
+field, actual-draft and folder reviews: **1,156 fields, 242 calculations, 48 final
+files**, 40/40 selected rubric cells, and 20/20 blocked altered-file checks.
+
+Validation passed **670 wealth tests**, **178 native evaluation entries**, 282
+independent native assertions, 27 package structural checks and 13 portable quality
+bundles. The earlier eight P9 handoffs replayed with all 216 final files identical
+and 90/90 altered-file cases blocked. All 1,363 historical wealth files are preserved.
+
+No requested specialist gap or new scenario handoff remains. Four existing
+acceptance/deployment workstreams remain open; 14 of 27 practitioners are outside
+cumulative P8–P10 direct scenario coverage. These counts overlap. Professional
+acceptance, authenticated permissions, delivery and deployment authority are not
+established. Archive portability has separate post-seal readback evidence.
+See [P10 validation](docs/wealth-management/P10-VALIDATION.md) and
+[P10 remaining work](docs/wealth-management/p10/results/remaining-work.json).
+
+## Wealth-management P9 reviewed scenario handoffs, 2026-11-07
+
+Completed all **8 fresh-scenario handoffs and 18 report folders**, with separate
+field, actual-draft and final-folder model reviews. The selected revisions contain
+**2,552 reviewed fields**, **222 derived values**, **212 explicit unknowns** and
+**216 inventoried final files**. All **90 altered-file checks** block. Ten grouped
+proposal, review-record, wording, dependency, test and helper findings are resolved;
+original failures and revisions remain retained.
+
+Scoped verification passes **619 wealth test methods**, **173 executable package
+checks** and **27 wealth structure checks**, with 640 source-file hashes unchanged
+across the runs. Seven bounded arithmetic operations support the required scenario methods while
+preserving exact-operation failures. All **88 portable controls** match across
+**11 existing packages**, with patch versions and catalog metadata aligned.
+All **372 preexisting wealth evidence files** remain unchanged. Original P8 writer
+scores are unchanged; this phase does not establish a quality uplift.
+
+**Zero requested handoffs remain.** Broader work remains in **2 specialist-depth
+areas** and **4 acceptance/deployment workstreams**. **16 of 27 practitioners** remain
+outside this eleven-skill direct scenario coverage. These counts overlap.
+No professional approval, delivery or action authority is claimed. See
+[P9 validation](docs/wealth-management/P9-VALIDATION.md),
+[retained evidence and replay](docs/wealth-management/p9/results/README.md) and
+[remaining work](docs/wealth-management/p9/results/remaining-work.json).
+
+## Wealth-management P8 fresh writer campaign, 2026-11-06
+
+Completed **26 fresh writer sessions**: sixteen initial paired sessions, eight
+fresh follow-ups and two supplemental native-path probes. The campaign directly
+covers **11 of 27 routed practitioners**, including all five previously outstanding
+skills. All 27 wealth packages remain retained.
+
+Initial semantic results are **60/64 with skills versus 64/64 baseline**, with one
+additional estate tool-policy failure. Four package issues were repaired; the four
+follow-up pairs pass **32/32 criteria per condition**. All nine supplemental native
+calls pass. One unsupported probe execution-history claim is preserved and withdrawn
+in a separately verified artifact revision. Backend identity remains unknown;
+these observations do not establish causal quality improvement.
+
+Final scoped checks pass: **546 wealth test methods**, **173 executable package
+checks**, **27 package structure checks**, **88 synchronized shared copies**, and
+**36 independent patch checks**. All 232 prior wealth documentation/evidence files
+remain unchanged. Original failures, two recovered pre-session launch failures and
+the recovered inspection-cache import incident are retained in the campaign bundle.
+
+The former one-campaign/five-skills backlog is closed. Broader work remains:
+**eight fresh scenario handoffs** still require separate field/draft/folder review,
+**two specialist-depth areas**, and **four acceptance/deployment workstreams**.
+Sixteen practitioners outside this campaign fall within wider validation. These
+counts overlap and are not an effort estimate. No professional acceptance or live
+deployment is claimed. See [P8 validation](docs/wealth-management/P8-VALIDATION.md)
+and [retained evidence](docs/wealth-management/p8/results/README.md).
+
+## Wealth-management P7 representation closure and handoffs, 2026-11-06
+
+Closed **46/46 retained field-representation blockers** and the **one final-file
+inventory gap** across eleven existing wealth skills. The new 347-field revision
+retains all 233 previously qualified values and unchanged source bytes, separates
+local declarations from facts, renders formulas/prose from reviewed dependencies,
+and finalizes complete folders without creating an orphan access receipt.
+
+Both actual retained report handoffs pass end to end with **17 files each**;
+all **20 altered-file cases** block. Scoped checks pass: **540 wealth test methods**
+(eighty new), **173 executable package checks**, **27 package structure checks**,
+**88 synchronized portable copies**, and **36 independent control probes** after
+closing two independently found ancestor-origin bypasses. The eleven host
+authoring-validator `compatibility` allowlist failures remain disclosed.
+
+All 27 wealth packages are retained. The P7 revision is separately reviewed by a
+model reviewer, with no new writer benchmark or human professional acceptance.
+Remaining broader work is quantified in [P7 validation](docs/wealth-management/P7-VALIDATION.md):
+one fresh evaluation campaign (including five updated skills without fresh scenario
+coverage), two previously named specialist areas, and four acceptance/deployment
+workstreams. All 150 prior wealth documentation/evidence files remain unchanged.
+See [implementation](docs/wealth-management/P7-IMPLEMENTATION.md) and
+[retained evidence](docs/wealth-management/p7/results/README.md).
+
+## Wealth-management P6 evidence and work-folder handoffs, 2026-11-05
+
+Implemented P6 across eleven existing skills without reducing the 27-package
+wealth inventory. Added constrained local/packet metadata, reviewed artifact
+bundles, whole-folder access and final-file checks, and native corrections for
+unknown planning inputs, balance-sheet arithmetic, IPS requirements and original
+safeguarding issue lineage. All ninety prior wealth documentation/evidence files
+remain unchanged.
+
+Scoped verification: **460 wealth test methods** (ninety new P6 methods), **173
+executable package checks**, **27 wealth structure checks** and **88 synchronized
+portable resources** pass. The host authoring validator separately rejects the
+repository-supported `compatibility` field; its eleven failures are retained.
+
+Six fresh model sessions and 48 reviewed rubric decisions yielded **24/24 criteria
+and 3/3 scenarios in each condition**. These are useful pending-draft results, not
+evidence of skill uplift or completed composed workflows. A separate actual-writer
+audit originally qualified 227/279 fields. A bounded basis-point conversion repair
+and replay qualified 233/279; **46 representation blocks and a final inventory gap
+still prevent complete handoff clearance**. No writer saw the final patch versions.
+Professional acceptance and authenticated access remain open.
+
+See [implementation](docs/wealth-management/P6-IMPLEMENTATION.md),
+[validation](docs/wealth-management/P6-VALIDATION.md) and
+[retained results and replay instructions](docs/wealth-management/p6/results/README.md).
+
 ## Wealth-management P5 source and audience controls, 2026-10-04
 
 **P5 implementation and evaluation are complete; behavioral acceptance remains open.**
@@ -638,7 +856,7 @@ workflow**.
 ## Open items for the owner
 
 - [x] Insurance Phase 4 implementation and bounded verification; see [results and remaining acceptance gates](docs/insurance/phase4-validation/README.md).
-- [ ] Insurance follow-up: actual source/mapping, qualified practitioner/control-owner and deployment acceptance; reconcile the source workbook. Bounded Phase 5 implementation is complete; comprehensive health-payer and additional regional methods remain separate.
+- [ ] Insurance follow-up: actual institutional source/mapping, qualified practitioner/control-owner and deployment acceptance. Planning-workbook reconciliation and the separately authorized source-maintenance application are complete. The current implementation sequence is complete; see the [closeout checklist](docs/insurance/IMPLEMENTATION-CLOSEOUT.md).
 - [ ] Payments Phase 4 follow-up: implementation is complete; finish human specialist review, institution/source acceptance, workbook reconciliation and deployment acceptance as applicable. See [remaining gates](docs/payments/phase4-validation/README.md#evidence-and-remaining-gates).
 - Licensing set to MIT to match the repo; the build template's default was "Proprietary."
   Confirm MIT is the intended license for published skills.

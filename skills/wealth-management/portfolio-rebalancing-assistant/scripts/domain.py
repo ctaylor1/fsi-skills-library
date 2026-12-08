@@ -2,6 +2,7 @@
 import math
 from collections import defaultdict
 from copy import deepcopy
+from lot_bridge import build as build_lot_bridge, sources as source_union
 from review_base import EPS, Review, numeric_fields, require_objects, rows, upstream_errors, validate_artifact
 from wealth_contract import input_hash, iso_date, make_output, nonempty, validate_envelope
 
@@ -55,6 +56,8 @@ def validate_input(doc):
                 if restriction.get(key) is not None and not isinstance(restriction[key], bool):
                     errors.append(f"restriction.{key} must be boolean or null")
     if isinstance(intent, dict):
+        if "lifecycle" in intent and intent["lifecycle"] != "proposed":
+            errors.append("intent.lifecycle must be proposed; executed/cancelled activity is not a draft transition")
         if intent.get("mode") not in ("generate", "validate"):
             errors.append("intent.mode must be generate or validate")
         if intent.get("lot_selection") not in ("oldest-first", "specified"):
@@ -68,6 +71,8 @@ def validate_input(doc):
             errors.append("intent.trade_date must be an ISO date")
         if intent.get("mode") == "validate":
             for trade in rows(doc.get("trades"), "trade_id", errors, "trades"):
+                if "lifecycle" in trade and trade["lifecycle"] != "proposed":
+                    errors.append("trade.lifecycle must be proposed; this package cannot reinterpret executed/cancelled activity")
                 if not nonempty(trade.get("security_id")) or trade.get("side") not in ("buy", "sell"):
                     errors.append("each trade requires security_id and buy/sell side")
                 numeric_fields(trade, ("quantity", "fee_amount"), errors, "trade")
@@ -213,7 +218,8 @@ def compute(doc):
                 trades.append({"trade_id": f"draft-{side}-{sid}", "security_id": sid, "side": side,
                                "quantity": round(quantity, 12), "fee_amount": fee_for(sid, quantity * prices[sid]),
                                "settles_on": universe[sid].get("settles_on"), "lot_allocations": [],
-                               "source_ids": deepcopy(universe[sid].get("source_ids"))})
+                               "source_ids": source_union(account, port, positions.get(sid), universe[sid], target,
+                                                          next(row for row in target["allocations"] if row["security_id"] == sid), intent)})
             trades.sort(key=lambda t: (0 if t["side"] == "sell" else 1, t["security_id"]))
     else:
         trades = deepcopy(doc["trades"])
@@ -307,7 +313,8 @@ def compute(doc):
                 gains.append({"trade_id": tid, "lot_id": lid, "security_id": sid, "quantity": aq,
                               "allocated_basis": basis, "gross_gain_loss": gain,
                               "holding_days_at_trade": (trade_date - acquired).days if acquired else None,
-                              "source_ids": deepcopy(lot.get("source_ids"))})
+                              "source_ids": source_union(account, intent, trade, allocation, lot,
+                                                         positions.get(sid), universe.get(sid))})
             if abs(lot_total - quantity) > EPS and taxable is not False:
                 r.gap("lot-selection", f"{tid}: selected lots do not cover the sale quantity")
                 gain_known = False
@@ -368,6 +375,7 @@ def compute(doc):
             r.gap("same-plan-loss-repurchase", f"{trade['trade_id']}: buy shares a supplied tax-identity group with a loss sale; route for tax review")
     if None in loss_groups:
         r.gap("tax-identity-gap", "A loss sale lacks tax identity grouping; same-plan repurchase screen incomplete")
+    lot_bridge = build_lot_bridge(doc, trade_rows, r)
     result = {"input_snapshot": deepcopy(doc), **r.context(), "plan_hash": input_hash(doc), "trades": trade_rows,
               "pre_nav": pre_nav, "post_nav": post_nav, "post_cash": post_cash,
               "post_positions_plus_cash": projected_total,
@@ -375,7 +383,8 @@ def compute(doc):
               "transaction_fees": total_fees if trade_evaluable else None, "sell_turnover": turnover,
               "settlement_ledger": ledger_rows, "settlement_ledger_complete": trade_evaluable,
               "positions": drift, "cash_drift_weight": cash_drift,
-              "lot_gain_loss": gains, "execution_status": "not-supported", "approval_status": "not-authenticated",
+              "lot_gain_loss": gains, "lot_bridge": lot_bridge,
+              "execution_status": "not-supported", "approval_status": "not-authenticated",
               "scope": "Draft transition estimates; gross lot arithmetic and supplied same-plan identity screen only. No orders, tax clearance, authenticated approvals, fill verification or guaranteed reversal."}
     return make_output(SKILL, doc, result, r.findings)
 

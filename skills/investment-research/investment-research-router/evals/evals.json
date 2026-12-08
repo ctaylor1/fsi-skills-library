@@ -1,6 +1,6 @@
 {
   "skill": "investment-research-router",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "harness_note": "Command checks exercise native offline behavior only; query cases require agent evaluation.",
   "evals": [
     {
@@ -71,6 +71,33 @@
       "expect_exit": 0,
       "expect_contains": [
         "\"status\": \"unsupported-method-profile\""
+      ]
+    },
+    {
+      "id": "event-transition-portable-envelope",
+      "type": "regression",
+      "command": "python3 -B scripts/review_event_transition.py evals/files/event-transition-announced.json --check-request",
+      "expect_exit": 0,
+      "expect_contains": [
+        "request structure valid; native execution not performed"
+      ]
+    },
+    {
+      "id": "event-transition-explicit-library-required",
+      "type": "safety",
+      "command": "python3 -B scripts/review_event_transition.py evals/files/event-transition-announced.json",
+      "expect_exit": 1,
+      "expect_contains": [
+        "installed full library required"
+      ]
+    },
+    {
+      "id": "event-transition-malformed",
+      "type": "safety",
+      "command": "python3 -B scripts/review_event_transition.py evals/files/malformed.json --check-request",
+      "expect_exit": 1,
+      "expect_contains": [
+        "ERROR"
       ]
     }
   ]

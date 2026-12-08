@@ -19,7 +19,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Wealth Management advisory & compliance"
   aws-fsi-primary-user: "Wealth advisor / client-service associate / financial planner"
-  aws-fsi-version: "0.3.0"
+  aws-fsi-version: "0.5.1"
   aws-fsi-recertification-date: "2027-09-16"
 ---
 
@@ -55,7 +55,7 @@ CRM supplies relationship context; custody/accounting supplies accounts/values/h
 performance supplies reported returns; planning supplies goals; controlled libraries supply
 current disclosures/templates. See [references/source-map.md](references/source-map.md).
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -68,6 +68,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 1. Run [scripts/validate_input.py](scripts/validate_input.py). Resolve structural, identity,

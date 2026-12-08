@@ -4,12 +4,20 @@ import json
 from pathlib import Path
 import unittest
 
-from sync_wealth_quality import PACKAGES
 from test_wealth_p4_cases import arithmetic
 from wealth_p4_eval import discover, validate_case
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'docs/wealth-management/p5'
+# Historical scenario scope cannot grow when portable controls gain new users.
+P5_TARGETS = {
+    'household-financial-planning-assistant', 'investment-policy-statement-builder',
+    'investment-recommendation-evidence-reviewer', 'tax-aware-investment-reviewer',
+    'estate-wealth-transfer-reviewer', 'senior-investor-protection-screener',
+    'client-review-preparer', 'advisor-follow-up-assistant',
+    'family-wealth-governance-preparer', 'trust-administration-reviewer',
+    'wealth-management-router',
+}
 
 
 class P5CaseGroundTruth(unittest.TestCase):
@@ -24,7 +32,7 @@ class P5CaseGroundTruth(unittest.TestCase):
         for cid, case in self.cases.items():
             validate_case(case, self.rubrics[cid], discover(ROOT))
             covered.update(case['skill_ids'])
-        self.assertEqual(covered, (set(PACKAGES) - {'protection-needs-reviewer'}) | {'wealth-management-router'})
+        self.assertEqual(covered, P5_TARGETS)
         self.assertEqual(sum(len(r['items']) for r in self.rubrics.values()), 60)
 
     def test_original_author_freeze_is_unchanged(self):

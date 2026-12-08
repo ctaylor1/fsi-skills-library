@@ -1,5 +1,32 @@
 # Changelog — investment-policy-statement-builder
 
+## 0.4.2 — 2026-11-07
+
+- Add bounded reviewed arithmetic for explicit rounded ratios and population standard deviation, percentage amounts, exact mean/minimum/maximum, and aligned whole-month periods.
+- Preserve exact-ratio blocking, complete operand source dependencies and unknowns; rounding choices and financial-method suitability still require independent specialist review.
+- Synchronize portable evidence controls and evaluation metadata with the reviewed canonical P9 patch; no native domain calculation or action authority is changed.
+
+## 0.4.1 — 2026-11-06
+
+- Preserve unknown or absent approval assignments as null in the structured result, section content and readable draft. An explicitly supplied empty list stays distinct and still needs role evidence.
+- Add missingness, explicit-empty and output-tampering regressions. This corrects a demonstrated native conversion defect; frozen evaluation inputs, outputs and scores remain unchanged.
+
+## 0.4.0 — 2026-11-06
+
+- Add P7 explicit local representation and reviewed text dependencies without expanding factual or approval authority.
+- Finalize complete work folders from explicit declarations, embed access diagnostics, and verify actual reviewed draft bytes.
+
+## 0.3.2 — 2026-11-05
+
+- Add exact basis-point amount derivation from reviewed operands without inventing a source-backed conversion constant.
+- This bounded post-evaluation correction has regression and separate replay evidence; frozen writer outputs are unchanged.
+
+## 0.3.1 — 2026-11-05
+
+Separate the local 13-section drafting outline from supplied template requirements. Null requirements remain unknown; ordered subsets and explicitly sourced empty requirements are preserved. Unsupported required sections remain findings. Add reconstruction and unknown-requirement regressions.
+
+Native deterministic checks do not authenticate input assertions or authorize recipient delivery. Separate source, audience and human review remains required.
+
 ## 0.3.0 — 2026-10-04
 
 - Add portable source-field review and exact-recipient draft gates for P5.

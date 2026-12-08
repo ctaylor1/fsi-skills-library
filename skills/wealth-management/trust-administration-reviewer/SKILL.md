@@ -19,7 +19,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); actual state-law applicability requires supplied human legal review"
   aws-fsi-owner: "Wealth Management trust administration & fiduciary oversight"
   aws-fsi-primary-user: "Trust administrator / fiduciary accountant / trust legal reviewer"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.4.1"
   aws-fsi-recertification-date: "2027-09-17"
 ---
 
@@ -59,7 +59,7 @@ and precedence review; trust/custodian ledgers and balance statements; actual be
 records; and the firm's current service/review policy. Dates and classifications are supplied facts.
 Public guidance is orientation only. See [references/source-map.md](references/source-map.md).
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -72,6 +72,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 1. Triage the requested review. Route household planning, estate intentions, family governance,

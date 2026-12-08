@@ -11,6 +11,13 @@ SKILL = "tax-aware-investment-reviewer"
 TREATMENTS = ("taxable", "tax-deferred", "tax-exempt")
 
 
+def source_union(*rows):
+    """Retain contributing row citations; source validity remains a separate finding."""
+    return sorted({sid for row in rows if isinstance(row, dict)
+                   for sid in (row.get("source_ids") if isinstance(row.get("source_ids"), list) else [])
+                   if isinstance(sid, str)})
+
+
 def check(doc):
     common(doc)
     require(doc.get("currency") == "USD", "only supplied USD tax basis and prices supported")
@@ -90,9 +97,11 @@ def compute(doc):
     for account in accounts.values():
         cited(account, doc, account["account_id"], findings)
     equivalence = {}
+    equivalence_rows = {}
     for row in doc["equivalence_map"]:
         if cited(row, doc, row["security_id"], findings):
             equivalence[row["security_id"]] = row["group_id"]
+            equivalence_rows[row["security_id"]] = row
     prefs = {p["asset_class"]: p for p in doc["location_policy"]["preferences"]}
     lot_rows, location_rows = [], []
     for lot in doc["lots"]:
@@ -106,7 +115,7 @@ def compute(doc):
         lot_rows.append({"lot_id": lot["lot_id"], "account_id": lot["account_id"], "market_value": money(value),
                          "cost_basis": money(basis), "unrealized_gain_loss": money(value - basis),
                          "loss_candidate_for_review": treatment == "taxable" and value < basis and not stale,
-                         "source_ids": lot.get("source_ids", [])})
+                         "source_ids": source_union(lot, accounts[lot["account_id"]], profile)})
         pref = prefs.get(lot["asset_class"])
         if pref is None:
             finding(findings, "location-unassessed", f"{lot['asset_class']}: no supplied asset-location policy")
@@ -116,9 +125,13 @@ def compute(doc):
             state = "aligned-to-supplied-policy" if treatment in pref["preferred_tax_treatments"] else "review-exception"
             if state == "review-exception":
                 finding(findings, "location-exception", f"{lot['lot_id']}: account treatment differs from supplied preference; no transfer recommendation made")
-        location_rows.append({"lot_id": lot["lot_id"], "account_tax_treatment": treatment, "status": state, "policy": deepcopy(pref)})
+        location_rows.append({"lot_id": lot["lot_id"], "account_tax_treatment": treatment, "status": state,
+                              "policy": deepcopy(pref),
+                              "source_ids": source_union(lot, accounts[lot["account_id"]], doc["location_policy"], pref)})
     sale_rows, remaining = [], {lot: number(row["quantity"]) for lot, row in lots.items()}
     purchase_available = {row["purchase_id"]: number(row["quantity"]) for row in doc["purchases"]}
+    purchase_allocation_sources = {row["purchase_id"]: [] for row in doc["purchases"]}
+    transition_sources = []
     gains, losses, reserve = Decimal(0), Decimal(0), Decimal(0)
     reserve_complete = True
     for purchase in doc["purchases"]:
@@ -137,6 +150,7 @@ def compute(doc):
         net = gross - number(sale["estimated_fees"])
         pnl = net - quantity * number(lot["unit_cost_basis"])
         taxable = accounts[lot["account_id"]]["tax_treatment"] == "taxable"
+        sale_sources = source_union(sale, lot, accounts[lot["account_id"]])
         estimate = None
         overlaps = []
         if taxable:
@@ -149,6 +163,7 @@ def compute(doc):
                 rate = number(profile["short_term_rate_pct" if lot["tax_term"] == "short" else "long_term_rate_pct"])
                 estimate = max(pnl, 0) * rate / 100
                 reserve += estimate
+                sale_sources = source_union({"source_ids": sale_sources}, profile)
             if pnl < 0:
                 lower, upper = trade_date - timedelta(days=30), trade_date + timedelta(days=30)
                 if upper > as_of:
@@ -162,6 +177,8 @@ def compute(doc):
                 if group is None:
                     finding(findings, "equivalence-unknown", f"{sale['sale_id']}: sold security equivalence is not established")
                 available_to_match = quantity
+                available_to_match_sources = source_union(sale, lot, accounts[lot["account_id"]],
+                                                         equivalence_rows.get(lot["security_id"]))
                 for buy in sorted(doc["purchases"], key=lambda b: (b["trade_date"], b["purchase_id"])):
                     if (buy["lifecycle"] == "cancelled" or buy["acquisition_lot_id"] == lot["lot_id"]
                             or not lower <= dated(buy["trade_date"], "purchase date") <= upper
@@ -172,16 +189,24 @@ def compute(doc):
                         continue
                     available_to_match -= matched
                     purchase_available[buy["purchase_id"]] -= matched
+                    overlap_sources = source_union(
+                        {"source_ids": available_to_match_sources},
+                        {"source_ids": purchase_allocation_sources[buy["purchase_id"]]},
+                        buy, accounts[buy["account_id"]], equivalence_rows.get(buy["security_id"]))
+                    available_to_match_sources = overlap_sources
+                    purchase_allocation_sources[buy["purchase_id"]] = overlap_sources
                     overlaps.append({"purchase_id": buy["purchase_id"], "account_id": buy["account_id"],
                                      "tax_treatment": accounts[buy["account_id"]]["tax_treatment"], "lifecycle": buy["lifecycle"],
-                                     "potential_overlap_quantity": precise(matched), "source_ids": buy.get("source_ids", [])})
+                                     "potential_overlap_quantity": precise(matched), "source_ids": overlap_sources})
                 if overlaps:
                     finding(findings, "potential-wash-sale", f"{sale['sale_id']}: household replacement exposure requires tax-professional review; no deductible-loss determination")
+        transition_sources = source_union({"source_ids": transition_sources}, {"source_ids": sale_sources})
         sale_rows.append({"sale_id": sale["sale_id"], "lot_id": lot["lot_id"], "quantity": precise(quantity),
                           "gross_proceeds": money(gross), "net_proceeds": money(net), "gain_loss": money(pnl),
                           "taxable_account": taxable, "tax_term": lot["tax_term"],
                           "positive_gain_tax_reserve": money(estimate) if estimate is not None else None,
-                          "potential_replacements": overlaps, "source_ids": sale.get("source_ids", [])})
+                          "potential_replacements": overlaps,
+                          "source_ids": source_union({"source_ids": sale_sources}, *overlaps)})
     if gains > number(profile["max_positive_gain_amount"]):
         finding(findings, "gain-budget", "Positive proposed gains exceed the supplied transition budget")
     if reserve_complete and reserve > number(profile["max_tax_reserve"]):
@@ -190,7 +215,8 @@ def compute(doc):
               "transition": {"positive_taxable_gains": money(gains), "taxable_losses_before_wash_review": money(losses),
                              "net_taxable_gain_loss_before_wash_review": money(gains + losses),
                              "positive_gain_tax_reserve": money(reserve) if reserve_complete else None,
-                             "loss_tax_benefit": "not-estimated", "deductible_loss": "not-determined"},
+                             "loss_tax_benefit": "not-estimated", "deductible_loss": "not-determined",
+                             "source_ids": transition_sources},
               "asset_location": location_rows, "execution_status": "not-executed", "basis_adjustments": "not-posted"}
     return make_output(SKILL, doc, result, findings)
 

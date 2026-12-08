@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Fund operations analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -47,3 +47,7 @@ Supplied position/cash reconciliation; not full IBOR/ABOR platform
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
 
 Arithmetic supports the [documented decimal and record-count bounds](references/schema.md); unsupported precision or magnitude fails closed. Use decimal strings to preserve supplied digits.
+
+## Acceptance clarification
+
+For price, constituent, rating or other vendor-feed discrepancies, name `investment-data-quality-reviewer` in `vendor_feed` mode rather than resolving them as positions/cash. External delivery requires human approval. Adjusting a book, moving assets or cash, or any system-of-record change requires separate explicit authorization; delivery approval never grants those actions. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

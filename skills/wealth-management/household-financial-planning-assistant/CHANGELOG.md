@@ -1,5 +1,29 @@
 # Changelog — household-financial-planning-assistant
 
+## 0.5.1 — 2026-11-07
+
+- Add bounded reviewed arithmetic for explicit rounded ratios and population standard deviation, percentage amounts, exact mean/minimum/maximum, and aligned whole-month periods.
+- Preserve exact-ratio blocking, complete operand source dependencies and unknowns; rounding choices and financial-method suitability still require independent specialist review.
+- Synchronize portable evidence controls and evaluation metadata with the reviewed canonical P9 patch; no native domain calculation or action authority is changed.
+
+## 0.5.0 — 2026-11-06
+
+- Add P7 explicit local representation and reviewed text dependencies without expanding factual or approval authority.
+- Finalize complete work folders from explicit declarations, embed access diagnostics, and verify actual reviewed draft bytes.
+
+## 0.4.1 — 2026-11-05
+
+- Add exact basis-point amount derivation from reviewed operands without inventing a source-backed conversion constant.
+- This bounded post-evaluation correction has regression and separate replay evidence; frozen writer outputs are unchanged.
+
+## 0.4.0 — 2026-11-05
+
+Calculate supported due-date projections when rank, classification band or extension limit is unknown. Preserve supplied debt-service budgets when APR prevents payoff modeling. Add an optional sourced complete balance-sheet inventory without adding goal pools or debt schedules twice; unknown coverage blocks household net assets. Add independent arithmetic, source and tamper regressions.
+
+Independent forward review found a high-aggregate cent-loss edge case. Exact decimal summation/subtraction now preserves net cents; unrepresentable JSON totals are withheld with a precision finding. Unknown-APR outputs distinguish the supplied schedule from an unknown current capped payment.
+
+Native deterministic checks do not authenticate input assertions or authorize recipient delivery. Separate source, audience and human review remains required.
+
 ## 0.3.0 — 2026-10-04
 
 - Add portable source-field review and exact-recipient draft gates for P5.

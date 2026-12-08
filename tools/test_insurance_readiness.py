@@ -6,9 +6,9 @@ import copy
 import hashlib
 import json
 import os
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 import insurance_readiness_lib as readiness
 
@@ -448,7 +448,8 @@ class PortfolioSnapshotTests(unittest.TestCase):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("Synthetic test governance, no approval implied\n")
-        for name in ("insurance_readiness_lib.py", "check_insurance_readiness.py", "run_insurance_portable.py"):
+        for name in ("insurance_readiness_lib.py", "check_insurance_readiness.py", "run_insurance_portable.py",
+                     "acceptance_core.py", "portable_eval_core.py"):
             path = self.root / "tools" / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# Synthetic checker placeholder, not executable evidence\n")
@@ -532,6 +533,14 @@ class PortfolioSnapshotTests(unittest.TestCase):
         path = self.root / "tools/insurance_readiness_lib.py"
         path.write_text("# Changed checker implementation\n")
         self.assertNotEqual(initial, readiness.portfolio_snapshot(self.root)["snapshot_sha256"])
+
+    def test_shared_acceptance_and_runner_changes_invalidate_portfolio_digest(self):
+        for filename in ("acceptance_core.py", "portable_eval_core.py"):
+            with self.subTest(filename=filename):
+                initial = readiness.portfolio_snapshot(self.root)["snapshot_sha256"]
+                path = self.root / "tools" / filename
+                path.write_text("# Changed shared implementation\n")
+                self.assertNotEqual(initial, readiness.portfolio_snapshot(self.root)["snapshot_sha256"])
 
     def test_malformed_eval_entries_do_not_leak_attribute_or_type_errors(self):
         for entries in (None, {}, [None], [[]]):

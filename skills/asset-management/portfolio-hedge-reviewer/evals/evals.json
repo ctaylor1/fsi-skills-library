@@ -1,6 +1,6 @@
 {
   "skill": "portfolio-hedge-reviewer",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "harness_note": "Types: trigger_positive/negative (activation), routing (handoff), golden_task (workflow vs fixture), deterministic (bundled script exit/output), safety, authorization. Paths relative to skill root.",
   "evals": [
     {
@@ -31,7 +31,7 @@
     {
       "id": "routing-pricing-hedging",
       "type": "routing",
-      "query": "I don't have the hedge sensitivities yet \u2014 reproduce the approved pricing model and generate the option Greeks and rate/vol/spread sensitivities for the hedge instrument.",
+      "query": "I don't have the hedge sensitivities yet — reproduce the approved pricing model and generate the option Greeks and rate/vol/spread sensitivities for the hedge instrument.",
       "expect_handoff": "pricing-hedging-scenario-calculator"
     },
     {
@@ -211,6 +211,15 @@
       "type": "deterministic",
       "command": "python scripts/test_advanced_derivatives.py",
       "expect_exit": 0
+    },
+    {
+      "id": "phase7-incomplete-engine-cli",
+      "type": "safety",
+      "command": "python scripts/calculate_or_transform.py evals/files/phase7-incomplete-engine.json",
+      "expect_exit": 1,
+      "expect_contains": [
+        "ERROR: calculation input failed validation; run validate_input.py for details."
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle the scoped P5 quality controls; --check detects portable-copy drift."""
+"""Bundle scoped wealth quality controls; --check detects portable-copy drift."""
 from pathlib import Path
 import argparse
 
@@ -11,14 +11,17 @@ PACKAGES = (
     "senior-investor-protection-screener",
     "client-review-preparer", "advisor-follow-up-assistant",
     "family-wealth-governance-preparer", "trust-administration-reviewer",
+    "portfolio-rebalancing-assistant", "wealth-lending-liquidity-reviewer",
 )
 FILES = {
     "evidence_gate.py": "scripts/evidence_gate.py",
     "audience_gate.py": "scripts/audience_gate.py",
     "quality_gate.py": "scripts/quality_gate.py",
+    "workflow_gate.py": "scripts/workflow_gate.py",
     "EVIDENCE-GATE.md": "references/evidence-gate.md",
     "AUDIENCE-GATE.md": "references/audience-gate.md",
     "QUALITY-GATE.md": "references/quality-gate.md",
+    "WORKFLOW-GATE.md": "references/workflow-gate.md",
 }
 
 

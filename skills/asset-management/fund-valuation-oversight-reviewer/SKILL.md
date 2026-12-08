@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Valuation analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -45,3 +45,7 @@ The eval manifest contains executable regression checks and declarative workflow
 Supplied pricing-exception review; complete valuation governance remains planned
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Routing precision
+
+For feed-wide internal-versus-vendor reconciliation, name `investment-data-quality-reviewer` in `vendor_feed` mode. This package investigates individual valuation exceptions after upstream reconciliation; it does not choose a preferred feed or imply that a handoff has executed. State a proposed route without claiming receiver execution or authority transfer.

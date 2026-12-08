@@ -41,3 +41,14 @@ disclaimer present. Any miss fails closed.
 
 `analysis_id` binds the output to the exact model, drivers, and `config_version`; identical
 inputs must reproduce identical numbers or the exhibit cannot be defended in review.
+
+
+## Integrated canonical scenarios
+
+The separate integrated_scenarios method requires the exact installed native library
+and request-pinned package versions. It rejects missing/drifting dependencies,
+conflicting forecast receivers and cross-period implied credit mappings. Native
+issuer-credit shocks are hypothetical reported-period numerical sensitivities, not
+reported evidence or approved native handoff packets. See
+[integrated-scenarios.md](integrated-scenarios.md) for the override contract, source
+boundaries, atomic failure policy and detached-original reconstruction.

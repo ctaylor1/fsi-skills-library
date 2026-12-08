@@ -13,3 +13,5 @@
 Humans own determinations, holds, contacts, reports and closure. No handoff auto-executes.
 The full digest prevents same-household/day collisions. Source evidence may be reused; the
 recipient checks scope, freshness, permissions and unresolved findings before relying on it.
+
+Carry the original received issues from `result.handoff_context.upstream_issues`, including assignee and unknown completion date. Send this screen's new artifact ID as a separate reference. Do not substitute it for an originating artifact or discard an issue because screening arithmetic is available. The next workflow must explicitly map any different issue schema, preserving source and household identity.

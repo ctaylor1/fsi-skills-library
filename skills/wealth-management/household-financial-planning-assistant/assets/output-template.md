@@ -49,3 +49,5 @@ No investment selection, debt product recommendation, payment or transfer is aut
 Show every `result.upstream_issues` record with its originating artifact, original code/message,
 status and source IDs. Include attributed external resolution evidence where supplied. An absent
 inventory is unknown, and an unresolved issue prevents review-ready regardless of arithmetic.
+
+Show household inventory coverage, supplied asset/liability totals and net assets only when supported. Keep missing ranking, APR, band or extension-limit facts visible beside the independent arithmetic that remains available. Distinguish scheduled debt service with unknown final cap from a modeled capped payment.

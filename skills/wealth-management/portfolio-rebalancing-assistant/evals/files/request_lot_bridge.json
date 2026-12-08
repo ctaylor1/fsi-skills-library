@@ -1,0 +1,283 @@
+{
+  "schema_version": "wealth-p0-v1",
+  "request_id": "P10-LOT-REPLAY",
+  "household_id": "HH-ELM",
+  "as_of": "2026-09-17",
+  "engagement": {
+    "capacity": "advisory",
+    "jurisdiction": "US"
+  },
+  "sources": [
+    {
+      "source_id": "account",
+      "reference": "synthetic:P4-arithmetic:account",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "position",
+      "reference": "synthetic:P4-arithmetic:position",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "lot",
+      "reference": "synthetic:P4-arithmetic:lot",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "quote-x",
+      "reference": "synthetic:P4-arithmetic:quote-x",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "quote-y",
+      "reference": "synthetic:P4-arithmetic:quote-y",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "target",
+      "reference": "synthetic:P4-arithmetic:target",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "intent",
+      "reference": "synthetic:P4-arithmetic:intent",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "policy",
+      "reference": "synthetic:P4-arithmetic:policy",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "sale",
+      "reference": "synthetic:P4-arithmetic:sale",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "buy",
+      "reference": "synthetic:P4-arithmetic:buy",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "allocation",
+      "reference": "synthetic:P4-arithmetic:allocation",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "issue",
+      "reference": "synthetic:P4-arithmetic:issue",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    },
+    {
+      "source_id": "unused",
+      "reference": "synthetic:P4-arithmetic:unused",
+      "owner": "synthetic-record-owner",
+      "as_of": "2026-09-17",
+      "valid_until": "2026-09-30"
+    }
+  ],
+  "account": {
+    "account_id": "TAX-ELM",
+    "currency": "USD",
+    "taxable": true,
+    "source_ids": [
+      "account"
+    ]
+  },
+  "portfolio": {
+    "cash": 1000,
+    "reported_total_value": 6000,
+    "positions_complete": true,
+    "positions": [
+      {
+        "security_id": "LOSS-X",
+        "quantity": 100,
+        "reported_market_value": 5000,
+        "reported_cost_basis": 7000,
+        "lots": [
+          {
+            "lot_id": "LX1",
+            "quantity": 100,
+            "cost_basis": 7000,
+            "acquired_on": "2024-01-02",
+            "source_ids": [
+              "lot"
+            ]
+          }
+        ],
+        "source_ids": [
+          "position"
+        ]
+      }
+    ],
+    "source_ids": [
+      "position"
+    ]
+  },
+  "universe": [
+    {
+      "security_id": "LOSS-X",
+      "currency": "USD",
+      "price": 50,
+      "quote_on": "2026-09-17",
+      "quantity_increment": 1,
+      "fee_bps": 0,
+      "fixed_fee": 10,
+      "settles_on": "2026-09-21",
+      "tax_identity_group": "GX",
+      "source_ids": [
+        "quote-x"
+      ]
+    },
+    {
+      "security_id": "NEW-Y",
+      "currency": "USD",
+      "price": 20,
+      "quote_on": "2026-09-17",
+      "quantity_increment": 1,
+      "fee_bps": 0,
+      "fixed_fee": 10,
+      "settles_on": "2026-09-18",
+      "tax_identity_group": null,
+      "source_ids": [
+        "quote-y"
+      ]
+    }
+  ],
+  "target": {
+    "target_id": "TARGET-E2",
+    "version": "2",
+    "selection_reference": "synthetic:selected-target",
+    "cash_weight": 0.1,
+    "allocations": [
+      {
+        "security_id": "LOSS-X",
+        "weight": 0.4,
+        "source_ids": [
+          "target"
+        ]
+      },
+      {
+        "security_id": "NEW-Y",
+        "weight": 0.5,
+        "source_ids": [
+          "target"
+        ]
+      }
+    ],
+    "source_ids": [
+      "target"
+    ]
+  },
+  "policy": {
+    "policy_id": "TR-ELM",
+    "version": "3",
+    "owner": "synthetic-policy-owner",
+    "max_order_notional": 10000,
+    "max_sell_turnover": 0.6,
+    "minimum_cash": 0,
+    "max_position_weight": 0.8,
+    "drift_tolerance_weight": 0.2,
+    "restrictions": [
+      {
+        "security_id": "LOSS-X",
+        "buy_allowed": true,
+        "sell_allowed": true,
+        "source_ids": [
+          "policy"
+        ]
+      },
+      {
+        "security_id": "NEW-Y",
+        "buy_allowed": true,
+        "sell_allowed": true,
+        "source_ids": [
+          "policy"
+        ]
+      }
+    ],
+    "source_ids": [
+      "policy"
+    ]
+  },
+  "intent": {
+    "mode": "validate",
+    "reason": "Synthetic replay of the released P4 lot omission",
+    "trade_date": "2026-09-17",
+    "lot_selection": "specified",
+    "settlement_policy": "same-day-netting",
+    "transaction_cost_budget": 20,
+    "source_ids": [
+      "intent"
+    ]
+  },
+  "trades": [
+    {
+      "trade_id": "SELL-X",
+      "security_id": "LOSS-X",
+      "side": "sell",
+      "quantity": 60,
+      "fee_amount": 10,
+      "settles_on": "2026-09-21",
+      "lot_allocations": [
+        {
+          "lot_id": "LX1",
+          "quantity": 60,
+          "source_ids": [
+            "allocation"
+          ]
+        }
+      ],
+      "source_ids": [
+        "sale"
+      ]
+    },
+    {
+      "trade_id": "BUY-Y",
+      "security_id": "NEW-Y",
+      "side": "buy",
+      "quantity": 150,
+      "fee_amount": 10,
+      "settles_on": "2026-09-18",
+      "lot_allocations": [],
+      "source_ids": [
+        "buy"
+      ]
+    }
+  ],
+  "upstream_issues": [
+    {
+      "artifact_id": "TRANSITION-ELM-2",
+      "code": "settlement-sequence",
+      "message": "Buy settles before the proposed sale; no bridge funding evidence supplied.",
+      "status": "unresolved",
+      "source_ids": [
+        "issue"
+      ]
+    }
+  ]
+}

@@ -23,8 +23,8 @@ metadata:
   aws-fsi-jurisdictions: "Explicit supplied scope; routing does not implement legal applicability"
   aws-fsi-owner: "Compliance architecture and designated domain control owners"
   aws-fsi-primary-user: "Compliance professional / financial-crime analyst / control reviewer"
-  aws-fsi-version: "0.3.0"
-  aws-fsi-recertification-date: "2027-09-21"
+  aws-fsi-version: "0.4.0"
+  aws-fsi-recertification-date: "2027-11-05"
 ---
 
 # Compliance and financial-crime routing
@@ -34,7 +34,7 @@ customer assessment, alert review, investigation, filing draft and independent t
 have different outputs and authority. A PEP, adverse-media hit, anomaly or score does
 not establish wrongdoing. A screening match is not a restrictions decision.
 
-Read [routes](references/routes.json) for 41 declared intents: the 27 original representative jobs, ten Phase2 jobs and four Phase3 intents. Read
+Read [routes](references/routes.json) for 47 declared intents: 27 original representative jobs, ten Phase2 jobs, four Phase3 intents and six Phase4 specialist intents. Read
 [capabilities](references/capabilities.json) for actual implementation scope. The
 36-workflow portfolio now has bounded native methods for all target jobs. Phase3 adds screening controls, monitoring design/effectiveness and case QA; Phase2 supplies 19 foundations and CDD/EDD lifecycle/substantive modes. A planned primary is a capability gap,
 even if a supporting evaluator or similarly named adjacent skill exists.
@@ -63,7 +63,13 @@ even if a supporting evaluator or similarly named adjacent skill exists.
 Read [migrations](references/migrations.json) for former names/paths. Aliases establish
 discoverability only; they do not convert schemas or turn the transitional monitoring
 scenario evaluator into a substantive investigator. Phase2 supplies substantive case investigation, program design and control testing.
-Phase3 supplies those four domain methods. Read [the two review projections](references/review-projection.md) before using [review projection assembly](scripts/project_review.py). Other distinct native objects and adjacent schemas need their own reviewed mapping; routing does not establish compatibility.
+Phase3 supplies those four domain methods. Phase4 adds five specialist packages and an explicit source_bound market-surveillance mode under the existing Capital Markets owner. Read [the two review projections](references/review-projection.md) before using [review projection assembly](scripts/project_review.py). Other distinct native objects and adjacent schemas need their own reviewed mapping; routing does not establish compatibility.
+
+## Specialist profiles and completion
+
+Read [the specialist profile](references/specialist-profile.md) for advanced cross-border, trade/PF, correspondent, digital-asset, legal-arrangement and source-bound market work. Every job binds explicit sector/activity, institution/legal entity, affected jurisdictions and a dated supplied method; profile assertions do not authenticate legal or institutional approval. The market route requires `mode=source_bound`; native legacy scoring does not acquire that support through a route or alias. No new cross-object or disclosure adapter is registered.
+
+The implementation roadmap has four phases. Completion of the software methods leaves separately owned source/method, specialist/behavioral, deployment-control and release acceptance work. Passing checks and a profile flag cannot close those steps.
 
 ## Domain and professional boundaries
 

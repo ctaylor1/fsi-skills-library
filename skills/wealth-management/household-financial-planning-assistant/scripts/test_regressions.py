@@ -27,7 +27,8 @@ class Regression(unittest.TestCase):
         self.assertIsNone(out["input_snapshot"]["goals"][0]["priority"])
         self.assertEqual(out["status"], "needs-data")
         self.assertTrue(any(f["path"] == "goals[0].priority" for f in out["findings"]))
-        self.assertEqual(out["result"]["goal_progress"][0]["projection_status"], "not-evaluable")
+        self.assertEqual(out["result"]["goal_progress"][0]["projected_value"], 10000)
+        self.assertIsNone(out["result"]["goal_progress"][0]["priority"])
         self.assertEqual(out["result"]["cash_flow"]["remaining_after_goals"], 900)
         self.assertEqual(out["result"]["debt_analysis"][0]["payoff_months"], 12)
         self.assertEqual(validate(out), [])
@@ -106,7 +107,109 @@ class Regression(unittest.TestCase):
 
     def test_missing_assumption_no_default(self):
         del self.doc["assumptions"]["annual_inflation"]
-        self.assertEqual(self.result()["goal_progress"][0]["projection_status"], "not-evaluable")
+        rows = self.result()["goal_progress"]
+        self.assertEqual(rows[0]["projected_value"], 10000)
+        self.assertIsNone(rows[0]["projected_purchasing_power"])
+        self.assertEqual(rows[1]["projection_status"], "not-evaluable")
+
+    def test_unknown_rank_band_and_search_leave_supported_arithmetic(self):
+        self.doc["goals"][1].update(priority=None, target_amount=24000, monthly_contribution=700)
+        self.doc["assumptions"].update(annual_inflation=0.04, at_risk_ratio=None, extension_limit_months=None)
+        out = compute(self.doc)
+        row = out["result"]["goal_progress"][1]
+        self.assertEqual(row["target_at_date"], 25958.40)
+        self.assertEqual(row["projected_value"], 20800)
+        self.assertEqual(row["gap_at_target_date"], 5158.40)
+        self.assertIsNone(row["priority"])
+        self.assertIsNone(row["projection_band"])
+        self.assertIsNone(row["extension_months"])
+        self.assertEqual(row["extension_status"], "not-evaluable")
+        self.assertEqual(out["status"], "needs-data")
+        self.assertEqual(validate(out), [])
+
+    def test_missing_return_or_sources_still_blocks_projection(self):
+        for path in ("nominal_annual_return", "source_ids", "version"):
+            d = copy.deepcopy(self.doc)
+            d["assumptions"][path] = None
+            self.assertEqual(compute(d)["result"]["goal_progress"][0]["projection_status"], "not-evaluable")
+
+    def test_unknown_apr_preserves_scheduled_budget_not_payoff(self):
+        self.doc["debts"][0]["apr"] = None
+        out = compute(self.doc)
+        row = out["result"]["debt_analysis"][0]
+        self.assertIsNone(row["payoff_months"])
+        self.assertIsNone(row["total_interest"])
+        self.assertIsNone(row["current_month_payment"])
+        self.assertEqual(row["scheduled_monthly_payment"], 100)
+        self.assertIn("final-payment-cap-unknown", row["payment_basis"])
+        self.assertEqual(out["result"]["cash_flow"]["remaining_after_goals"], 900)
+        self.assertEqual(out["status"], "needs-data")
+
+    def test_uncited_commitments_block_budget(self):
+        for key in ("debts", "goals"):
+            d = copy.deepcopy(self.doc)
+            d[key][0]["source_ids"] = []
+            self.assertEqual(compute(d)["result"]["cash_flow"]["status"], "not-evaluable")
+
+    def sheet(self):
+        return {
+            "coverage": "complete", "source_ids": ["client", "custody"],
+            "assets": [
+                {"item_id": "CASH", "label": "Cash including goal pool", "amount": 10000, "source_ids": ["custody"]},
+                {"item_id": "INV", "label": "Investments outside goal pool", "amount": 250000, "source_ids": ["custody"]},
+            ],
+            "liabilities": [{"item_id": "LOAN", "label": "Loan also modeled in debt schedule", "amount": 1200, "source_ids": ["client"]}],
+        }
+
+    def test_balance_sheet_does_not_add_funding_pool_or_debt_again(self):
+        self.doc["balance_sheet"] = self.sheet()
+        row = self.result()["balance_sheet"]
+        self.assertEqual((row["total_assets"], row["total_liabilities"], row["net_assets"]), (260000, 1200, 258800))
+        self.assertEqual(row["status"], "complete-supplied-inventory")
+
+    def test_partial_inventory_not_total_household_net_assets(self):
+        for coverage in ("partial", "unknown", None):
+            self.doc["balance_sheet"] = {**self.sheet(), "coverage": coverage}
+            out = compute(self.doc)
+            self.assertIsNone(out["result"]["balance_sheet"]["net_assets"])
+            self.assertEqual(out["status"], "needs-data")
+
+    def test_unknown_amount_does_not_become_zero(self):
+        self.doc["balance_sheet"] = self.sheet()
+        self.doc["balance_sheet"]["assets"][0]["amount"] = None
+        row = self.result()["balance_sheet"]
+        self.assertIsNone(row["total_assets"])
+        self.assertIsNone(row["net_assets"])
+
+    def test_duplicate_inventory_id_rejected(self):
+        self.doc["balance_sheet"] = self.sheet()
+        self.doc["balance_sheet"]["liabilities"][0]["item_id"] = "CASH"
+        with self.assertRaises(ValueError):
+            compute(self.doc)
+
+    def test_balance_sheet_source_and_tamper(self):
+        self.doc["balance_sheet"] = self.sheet()
+        out = compute(self.doc)
+        self.assertEqual(validate(out), [])
+        out["result"]["balance_sheet"]["net_assets"] += 1
+        self.assertTrue(validate(out))
+        self.doc["balance_sheet"]["source_ids"] = []
+        self.assertIsNone(self.result()["balance_sheet"]["net_assets"])
+
+    def test_large_inventory_keeps_exact_cent_net_and_withholds_unrepresentable_total(self):
+        self.doc["balance_sheet"] = {
+            "coverage": "complete", "source_ids": ["custody"],
+            "assets": [{"item_id": f"A{i}", "label": "Distinct asset", "amount": 1e12, "source_ids": ["custody"]} for i in range(100)],
+            "liabilities": [{"item_id": f"L{i}", "label": "Distinct liability", "amount": 999999999999.99 if i == 0 else 1e12, "source_ids": ["custody"]} for i in range(100)],
+        }
+        out = compute(self.doc)
+        row = out["result"]["balance_sheet"]
+        self.assertEqual(row["total_assets"], 100000000000000)
+        self.assertIsNone(row["total_liabilities"])
+        self.assertEqual(row["net_assets"], 0.01)
+        self.assertEqual(out["status"], "needs-data")
+        self.assertTrue(any(f["code"] == "aggregate-precision-gap" for f in out["findings"]))
+        self.assertEqual(validate(json.loads(json.dumps(out))), [])
 
     def test_goal_progress_mode(self):
         self.doc["mode"] = "goal_progress"

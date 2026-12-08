@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "Fund accountant"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -50,3 +50,7 @@ references alone do not authenticate institution approval.
 A supplied external benchmark is mandatory for NAV mode and remains unverified source evidence. No journal-to-valuation or class-flow equalization engine, FX, fair-value policy, tax or authoritative strike/post.
 
 The [eval manifest](evals/evals.json) includes executable native goldens/negative cases and declarative trigger, routing, source and authority evaluations. Independent domain regressions supplement reconstruction checks. Natural-language evaluation, actual source authentication, domain SME/control review, accessibility, legal/model review where applicable and deployment acceptance remain separate gates. No posting, trading, payment, investor acceptance, external delivery or system-of-record change occurs.
+
+## Routing precision
+
+For requests beyond this draft-review scope, name `asset-management-router` as the workflow triage destination, including requests to execute ETF activity or post/close official accounting records as applicable. The authorized operating/accounting owners retain all actions and approvals; routing grants neither. Any receiving workflow requires a separate reviewed mapping into its native input contract and independent validation. State a proposed route without claiming it has executed.

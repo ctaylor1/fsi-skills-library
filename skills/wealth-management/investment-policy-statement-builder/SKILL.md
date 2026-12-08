@@ -19,14 +19,14 @@ metadata:
   aws-fsi-jurisdictions: "US; explicit professional-capacity and firm-policy applicability required"
   aws-fsi-owner: "Wealth Management advisory & compliance"
   aws-fsi-primary-user: "Advisor / investment counselor / compliance reviewer"
-  aws-fsi-version: "0.3.0"
+  aws-fsi-version: "0.4.2"
   aws-fsi-recertification-date: "2027-09-16"
 ---
 
 # Investment Policy Statement Builder
 
 ## Purpose and outcome
-Build the actual 13-section mandate and a readable draft from sourced facts, instead of marking empty sections present. The IPS documents the human-supplied objectives and constraints; it does not select an allocation or collapse unlike risk dimensions into a synthetic rating. Record the revision lineage and controlled template version.
+Build a substantive mandate and readable draft using a local 13-section outline. This outline is not evidence of a firm policy requirement. The IPS documents the human-supplied objectives and constraints; it does not select an allocation or collapse unlike risk dimensions into a synthetic rating. Record the revision lineage and controlled template version.
 
 ## Use when
 - Draft an IPS using this documented risk profile, account scope and proposed allocation.
@@ -39,7 +39,7 @@ client delivery or system-of-record changes. Use the distinct upstream/downstrea
 [references/handoffs.md](references/handoffs.md); this package ends with an internal draft.
 
 ## Inputs and prerequisites
-Supply the versioned template contract and substantive mandate blocks, not just references to absent content. Preserve the upstream risk profile's six dimensions and unresolved findings, plus the human-attributed governing constraint. Supply allocation bands and benchmark names from an identified source. All approval roles remain pending even when the evidence is complete.
+Supply the versioned template contract and substantive mandate blocks. Set `template.required_sections: null` when the source has not supplied requirements; never copy the local outline into a policy field to make validation succeed. A supplied subset or empty list is retained exactly and still needs source evidence. Preserve the upstream risk profile's six dimensions and unresolved findings, plus the human-attributed governing constraint. Supply allocation bands and benchmark names from an identified source. All supplied approval roles remain pending even when the evidence is complete. Use `mandate.approvals: null` when assignments are unknown; the structured result and readable draft preserve unknown rather than claiming an explicitly empty inventory.
 
 Use the shared envelope and exact domain schema in
 [references/source-map.md](references/source-map.md). The executable input checks are in
@@ -77,7 +77,7 @@ structured input and readable draft back to the source statements. Output
 reconstruction validates calculations from input; it cannot detect fabricated
 facts that were already inserted into that input.
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -90,6 +90,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 1. Confirm engagement capacity, account scope, template version and revision lineage.

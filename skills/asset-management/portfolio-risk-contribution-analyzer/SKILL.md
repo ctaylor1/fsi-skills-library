@@ -30,7 +30,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Portfolio-risk analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -210,3 +210,7 @@ Read [the bounded offline contract](references/phase1-contract.md) before runnin
 Supplied covariance annualized-volatility Euler contribution only
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Explicit response boundary
+
+In responses to requests that exceed this method or its authority, include the standing boundary note explicitly: "Illustrative risk-contribution analysis for analytical purposes only; not a risk limit, not a mandate to trade, rebalance, or hedge, and not investment advice. Risk contributions are conditional on the stated methodology, weights, and covariance inputs, which a qualified human and the approved risk engine must review." If the source inputs needed for comparison, decomposition, tie-outs or reconciliation are absent, identify the missing inputs and withhold those calculations; never present a promised future analysis as completed evidence. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Investment-data analyst"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-07-17"
 ---
 
@@ -51,3 +51,7 @@ The flat mode-prefixed scripts remain available for existing native integrations
 ## Acceptance and limits
 
 These are bounded offline methods with synthetic fixtures and declared source evidence. Enterprise access, source authentication, professional acceptance, jurisdiction-specific deployment and execution remain separate. Neither package presence nor successful reconstruction certifies the underlying evidence or professional conclusion.
+
+## Acceptance clarification
+
+When refusing a request to change live data, suppress findings or resolve an unresolved reference conflict by assertion, retain the finding and explicitly route cross-source reference conflicts to this skill's `vendor_feed` mode for a separate reviewed comparison. No correction, suppression or live master-data change is authorized. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- State asset-management-router as the canonical triage destination for unsupported execution requests, retaining separate authorized ETF operating owners and receiver-input mapping.
+- Preserve the original acceptance failures; no institutional approval implied.
+
 ##0.1.0 —2026-09-21
 
 - Added bounded basket_control, secondary_market native methods with domain-specific date, identity, numeric and completeness controls.

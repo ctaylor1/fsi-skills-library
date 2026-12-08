@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Reviewed market, program, product and jurisdiction profile required; no default adopted law"
   aws-fsi-owner: "Payer utilization-review operations / qualified clinical reviewer"
   aws-fsi-primary-user: "Payer utilization-review operations / qualified clinical reviewer"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-10-04"
 ---
 
@@ -44,14 +44,24 @@ software validation never confers professional acceptance or execution authority
    completeness or current-file assertion needs its actual source statement and locator.
    Names, inventories and reference IDs do not authenticate evidence or establish access.
    Do not invent missing rules, observations, code definitions or allocations.
-4. Run `python scripts/validate_input.py INPUT.json`, then
-   `python scripts/calculate_or_transform.py INPUT.json`. Review findings and dependent
-   unknowns even when structural validation succeeds. This performs no external action.
+4. When actual records supply the required native envelope, run
+   `python scripts/validate_input.py INPUT.json`, then run
+   `python scripts/calculate_or_transform.py INPUT.json` only if input validation passes.
+   If required identities, profile or source bindings are absent, proceed to an
+   incomplete narrative draft; do not invent them to run the native workflow. Report
+   validation not run, or its actual failure, separately from missing evidence.
 5. Prepare the practitioner draft using [the template](assets/output-template.md).
    Separate supplied facts, arithmetic, analyst questions and professional decisions.
    Retain evidence conflicts and source locators; never repair uncertainty by filling zeros.
-6. Run `python scripts/validate_output.py OUTPUT.json` on the native output. This
+   For a packet request, deliver the current incomplete draft even when no raw records
+   were supplied: mark missing context and evidence, withhold dependent clock outputs,
+   and include concrete questions for the relevant owner roles. Do not stop at an offer
+   to prepare it later. Keep the draft proportionate to the request; no empty matrix or
+   invented criterion is needed when there are no criterion records.
+6. If a native output was produced, run `python scripts/validate_output.py OUTPUT.json`. This
    recomputes retained evidence; it does not validate narrative clinical or legal claims.
+   A narrative gap review is not a schema-valid native artifact; report its actual
+   validation status without claiming scripts ran on unavailable input.
    Apply [controls](references/controls.md) before any separately authorized downstream use.
 
 ## Handoffs and stopping points

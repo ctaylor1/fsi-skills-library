@@ -199,3 +199,7 @@ supervision/retention support without transferring US member rules to other sect
 ## Compliance & Financial Crime Phase3 source review — 2026-10-04
 
 Four new bounded detection/QA methods use the primary-source scope review recorded in [Phase3 sources](compliance-financial-crime/phase3-validation/SOURCE-REVIEW.md). The canonical source catalog preserves earlier records and adds monitoring, independent-testing and revised model-definition entries. Supplied institutional facts and criteria remain unverified; these references establish no comprehensive current-law pack or professional acceptance.
+
+## Compliance & Financial Crime Phase4 source review — 2026-11-05
+
+The [specialist source review](compliance-financial-crime/phase4-validation/SOURCE-REVIEW.md) records newly reviewed primary sources and their limits. The catalog preserves earlier review dates and adds seven records for specialist context. Supplied profiles are not approved comprehensive current-law packs or institutional acceptance. Source authenticity, interpretation and sustainable updates remain with designated professional owners.

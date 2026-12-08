@@ -50,6 +50,15 @@ SKILL_TYPE_OVERRIDES = {
     "fnol-normalizer": "Utility skills",
 }
 
+# These fields are supplied by the two workbook tables. All other fields are
+# repository metadata; skill_type is also repository-owned despite its fallback
+# inference from a workbook archetype.
+WORKBOOK_FIELDS = frozenset({
+    "name", "category", "description", "primary_user", "status", "archetype",
+    "agent_pattern", "risk_tier", "action_mode", "human_approval", "delivery_wave",
+    "tooling_data", "validation_focus", "scheduled_agent",
+})
+
 
 def skill_type_for(name: str, archetype: str) -> str:
     return SKILL_TYPE_OVERRIDES.get(name) or DEFAULT_TYPE_BY_ARCHETYPE.get(archetype, "Guidance or domain-expertise skills")
@@ -103,11 +112,20 @@ def build(source: str) -> list[dict]:
     return skills
 
 
-def apply_changes(skills: list[dict], additions: list[dict], overrides: dict) -> list[dict]:
+def apply_changes(
+    skills: list[dict], additions: list[dict], overrides: dict, *, workbook_source: bool = False,
+) -> list[dict]:
     """Preserve approved additions/renames across workbook regeneration.
 
     If a newer workbook includes both old and new names, the new row wins. Fields
     in the explicit override remain authoritative until reconciled with the workbook.
+
+    With workbook_source=True, moving an approved addition into the workbook does
+    not delete its repository-only metadata or explicit skill_type. Workbook
+    columns still win, including blank cells. A blank optional human_approval cell
+    preserves an approved addition's omitted-field representation; a nonblank
+    cell is retained. Source/provisional metadata is preserved as recorded, not
+    automatically reclassified. The default retains --from-current semantics.
     """
     if len({s["name"] for s in skills}) != len(skills):
         raise ValueError("duplicate skill name in source catalog")
@@ -123,6 +141,24 @@ def apply_changes(skills: list[dict], additions: list[dict], overrides: dict) ->
             row = merged.pop(old)
             row["name"] = new
             merged.setdefault(new, row)
+    if workbook_source:
+        # Apply the same rename/merge precedence to additions and source names.
+        # This retains many-to-one lineage without borrowing metadata from an
+        # unrelated row or allowing legacy columns to replace workbook values.
+        rename_only = {"renames": overrides.get("renames", {})}
+        source_rows = {row["name"]: row for row in apply_changes(skills, [], rename_only)}
+        for name, source_row in source_rows.items():
+            # A legacy addition can otherwise create the merged target before
+            # a renamed workbook row reaches it. Source values still win here.
+            merged[name].update(source_row)
+        for addition in apply_changes([], additions, rename_only):
+            name = addition["name"]
+            if name not in source_rows:
+                continue
+            row = merged[name]
+            row.update({key: value for key, value in addition.items() if key not in WORKBOOK_FIELDS})
+            if row.get("human_approval") == "" and "human_approval" not in addition:
+                row.pop("human_approval")
     for name, fields in overrides.get("updates", {}).items():
         if name not in merged:
             raise ValueError(f"override target absent from catalog: {name}")
@@ -159,13 +195,13 @@ def main() -> int:
               if args.from_current else build(args.source))
     out_dir.mkdir(exist_ok=True)
 
-    # Merge provisional additions (skills approved from a brief but not yet in the workbook).
-    # These carry "provisional": true and survive a workbook regen until the workbook catches up.
+    # Approved additions also supply repository-only metadata after their workbook
+    # rows are maintained. Retain recorded provenance/flags until explicitly revised.
     prov_path = out_dir / "provisional-additions.json"
     additions = json.loads(prov_path.read_text(encoding="utf-8")) if prov_path.exists() else []
     override_path = out_dir / "approved-overrides.json"
     overrides = json.loads(override_path.read_text(encoding="utf-8")) if override_path.exists() else {}
-    skills = apply_changes(skills, additions, overrides)
+    skills = apply_changes(skills, additions, overrides, workbook_source=not args.from_current)
     n_prov = sum(bool(s.get("provisional")) for s in skills)
 
     (out_dir / "skills-catalog.json").write_text(

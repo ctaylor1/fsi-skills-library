@@ -121,6 +121,89 @@ class DomainTests(unittest.TestCase):
             d=deepcopy(self.doc);d['lots'][0]['quantity']=bad
             self.assertTrue(input_errors(d,check))
 
+    def bind_source(self, row, source_id):
+        self.doc['sources'].append({**self.doc['sources'][0], 'source_id':source_id,
+                                    'reference':'synthetic:' + source_id})
+        row['source_ids'] = [source_id]
+
+    def test_sale_inherits_account_lot_and_rate_without_registry_blanket(self):
+        self.bind_source(self.doc['proposed_sales'][0], 'sale-only')
+        self.bind_source(self.doc['lots'][0], 'lot-only')
+        self.bind_source(self.doc['accounts'][0], 'account-only')
+        self.bind_source(self.doc['tax_profile'], 'rate-only')
+        out = compute(self.doc)
+        sale = out['result']['proposed_sales'][0]
+        self.assertEqual(sale['positive_gain_tax_reserve'], '78.00')
+        self.assertEqual(sale['source_ids'], ['account-only','lot-only','rate-only','sale-only'])
+        self.assertEqual(out['result']['transition']['source_ids'], sale['source_ids'])
+        self.assertEqual(validate_output(out), [])
+
+    def test_replacement_inherits_treatment_and_both_equivalence_records(self):
+        self.loss()
+        self.doc['purchases'] = [self.buy(security_id='EQ-REPLACEMENT')]
+        self.doc['equivalence_map'].append({'security_id':'EQ-REPLACEMENT','group_id':'HUMAN-EQ1','source_ids':['research']})
+        self.bind_source(self.doc['equivalence_map'][0], 'sold-equivalence')
+        self.bind_source(self.doc['equivalence_map'][-1], 'buy-equivalence')
+        self.bind_source(self.doc['accounts'][1], 'retirement-treatment')
+        row = compute(self.doc)['result']['proposed_sales'][0]['potential_replacements'][0]
+        self.assertEqual(row['tax_treatment'], 'tax-deferred')
+        self.assertEqual(row['potential_overlap_quantity'], '5.000000')
+        self.assertEqual(row['source_ids'], ['buy-equivalence','ledger','retirement-treatment','scope','sold-equivalence'])
+
+    def test_later_overlap_inherits_prior_allocation_evidence(self):
+        self.loss()
+        self.doc['purchases'] = [self.buy(quantity='25')]
+        self.bind_source(self.doc['proposed_sales'][0], 'first-sale')
+        self.doc['proposed_sales'].append({**self.doc['proposed_sales'][0], 'sale_id':'S2'})
+        self.bind_source(self.doc['proposed_sales'][1], 'second-sale')
+        sales = compute(self.doc)['result']['proposed_sales']
+        self.assertEqual([s['potential_replacements'][0]['potential_overlap_quantity'] for s in sales], ['20.000000','5.000000'])
+        self.assertNotIn('second-sale', sales[0]['potential_replacements'][0]['source_ids'])
+        self.assertTrue({'first-sale','second-sale'} <= set(sales[1]['potential_replacements'][0]['source_ids']))
+
+    def test_cancelled_and_unrelated_purchases_do_not_expand_row_sources(self):
+        self.loss()
+        self.doc['purchases'] = [self.buy(), self.buy(purchase_id='CANCEL',lifecycle='cancelled')]
+        self.bind_source(self.doc['purchases'][1], 'cancelled-only')
+        self.doc['purchases'].append(self.buy(purchase_id='OTHER',security_id='BOND1'))
+        self.bind_source(self.doc['purchases'][2], 'unrelated-only')
+        sale = compute(self.doc)['result']['proposed_sales'][0]
+        self.assertEqual(sale['source_ids'], ['ledger','policy','research','scope'])
+        self.assertNotIn('cancelled-only', sale['potential_replacements'][0]['source_ids'])
+        self.assertNotIn('unrelated-only', sale['potential_replacements'][0]['source_ids'])
+
+    def test_missing_rate_citation_is_not_repaired_by_other_row_citations(self):
+        self.doc['tax_profile']['source_ids'] = []
+        out = compute(self.doc)
+        self.assertEqual(out['status'], 'needs-data')
+        self.assertTrue(any(f['code']=='source-gap' and 'tax_profile' in f['message'] for f in out['findings']))
+        self.assertEqual(out['result']['proposed_sales'][0]['source_ids'], ['ledger','scope'])
+
+    def test_removed_contributing_source_is_reconstruction_failure(self):
+        self.loss();self.doc['purchases'] = [self.buy()]
+        for target in ('sale','replacement','transition','lot','location'):
+            with self.subTest(target=target):
+                out = compute(self.doc);r = out['result']
+                row = {'sale':r['proposed_sales'][0], 'replacement':r['proposed_sales'][0]['potential_replacements'][0],
+                       'transition':r['transition'], 'lot':r['tax_lots'][0], 'location':r['asset_location'][0]}[target]
+                row['source_ids'].remove('scope')
+                self.assertTrue(validate_output(out))
+
+    def test_lot_and_location_depend_on_supplied_account_and_policy(self):
+        out = compute(self.doc)
+        self.assertEqual(out['result']['tax_lots'][0]['source_ids'], ['ledger','policy','scope'])
+        self.assertEqual(out['result']['asset_location'][0]['source_ids'], ['ledger','policy','scope'])
+        self.assertEqual(out['result']['asset_location'][0]['status'], 'aligned-to-supplied-policy')
+
+    def test_nontaxable_sale_does_not_claim_unused_rate_source(self):
+        self.doc['proposed_sales'][0]['lot_id'] = 'L2'
+        out = compute(self.doc)
+        sale = out['result']['proposed_sales'][0]
+        self.assertFalse(sale['taxable_account'])
+        self.assertIsNone(sale['positive_gain_tax_reserve'])
+        self.assertEqual(sale['source_ids'], ['ledger','scope'])
+        self.assertEqual(out['result']['transition']['source_ids'], ['ledger','scope'])
+
 
 if __name__ == '__main__':
     unittest.main()

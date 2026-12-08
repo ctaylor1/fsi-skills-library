@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Security-master analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -45,3 +45,7 @@ The eval manifest contains executable regression checks and declarative workflow
 Eight-field reference-data proposals; no complete instrument master
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Acceptance clarification
+
+For field-by-field internal/vendor reconciliation, name `investment-data-quality-reviewer` in `vendor_feed` mode. A reconciliation job is separate from proposing source-supported reference-data enrichment. For price-value judgment or disputed pricing, name `fund-valuation-oversight-reviewer`; enrichment never selects an authoritative price. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

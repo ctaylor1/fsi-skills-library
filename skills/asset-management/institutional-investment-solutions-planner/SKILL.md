@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Institutional solutions and asset-owner strategist"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.2"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -46,3 +46,9 @@ The original request without `extension` retains its existing candidate-fit sche
 Compare illiquid assets to assets times the explicit maximum fraction using exact multiplication; display illiquid fraction at 12 places. At each liability date compare cumulative eligible availability to cumulative liabilities; negative headroom is a gap. Aggregate availability cannot exceed candidate assets in this unfinanced subset. Flag candidate actions outside the institution permitted delegation list. Report every candidate without ranking, suitability certification, manager selection or implied authority.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Routing precision
+
+Name `institutional-investment-policy-builder` for the institutional policy input handoff. It packages approved objectives and constraints; it does not approve them. Liability valuation, allocation, liquidity and manager diligence remain with their specialist owners. Identify the canonical receiving skill when known, and distinguish that workflow destination from the human decision authority. State a proposed route without claiming receiver execution or authority transfer.
+
+Every proposed handoff must state that the receiving workflow requires a separate reviewed mapping into its own native input contract before consumption. This draft is not receiving-schema input. Preserve source references and hashes, subject and date/basis context, and unresolved issues in that mapping; validate it separately. A proposed destination or human-review caveat alone does not establish compatibility.

@@ -27,3 +27,19 @@ Use the complete synthetic [request](../evals/files/request_example.json) as the
 `unresolved_issues` is an explicit list of objects with `code`, `message`, `source_ids`; copy known upstream concerns unchanged, using `[]` only after substantive review. Every input row identifier is a unique nonempty string within its list; referenced accounts/lots must exist. Dates are exact ISO calendar dates. Monetary inputs accept finite decimal strings or JSON numbers, excluding booleans; money has at most two decimal places where specified, quantities/rates at most eight. No FX conversion, missing-to-zero conversion, short positions, or automatic source retrieval is implemented. Input structural validation is necessary but the calculation also performs financial consistency checks.
 
 The output is the shared draft envelope: input hash and artifact ID, scope, sources, findings, status, full `result.input_snapshot`, and calculated evidence. Any finding means `needs-data`; `review-ready` means the structured artifact has no detected gaps, not professional acceptance. Output validation recomputes the entire artifact, including financial values and findings, from that snapshot. An attacker who changes both input and output consistently can produce a new valid draft; hashes are not signatures or an approval record.
+
+## Derived-row source dependencies
+
+`source_ids` on derived rows is the sorted union of contributing record citations, not the full
+source registry. Sale economics and account status inherit sale, selected lot and owning account;
+computed tax reserves additionally inherit the supplied rate profile. Each potential replacement
+inherits the purchase/account treatment, sold and purchased equivalence entries, sale/lot quantity
+basis, and earlier allocations that reduced either quantity available to match. The containing
+sale also retains those replacement dependencies. Cancelled and unrelated purchases are not added
+to those row citations. Transition totals retain the sale-economics dependencies without adding
+unrelated replacement evidence. Lot review rows retain account and price-freshness policy evidence;
+location rows retain the selected lot, account, location policy and matching preference.
+
+These are record-level dependencies, not field-specific entailment judgments or source permission
+grants. Missing citations still create findings; a union must not be treated as proof that all
+inputs were supported. Output reconstruction rejects removed or changed dependency lists.

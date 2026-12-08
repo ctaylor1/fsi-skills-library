@@ -64,7 +64,16 @@ def _expected_band(score, bands):
     return "recommend-close-no-further-action"
 
 
-def validate(doc: dict, bands=None) -> list[str]:
+def validate(doc: dict, bands=None, original_input=None) -> list[str]:
+    if original_input is None and isinstance(bands,dict) and bands.get("mode") == "source_bound":
+        original_input=bands; bands=None
+    if isinstance(original_input,dict) and "mode" in original_input and original_input["mode"] != "source_bound":
+        return ["unsupported explicit market mode"]
+    if (isinstance(doc,dict) and doc.get("object_type") == "market_surveillance_case_review") or (isinstance(original_input,dict) and original_input.get("mode") == "source_bound"):
+        from foundation_contract import validate_result
+        from phase4_market import compute
+        if original_input is None and isinstance(bands,dict) and bands.get("mode") == "source_bound": original_input=bands
+        return validate_result(doc,original_input,compute)
     bands = bands or {"refer_min": 6, "escalate_min": 3}
     errors: list[str] = []
     cases = doc.get("cases") or []
@@ -129,14 +138,25 @@ def validate(doc: dict, bands=None) -> list[str]:
 
 
 def main(argv):
+    original = None
+    if "--input" in argv:
+        from foundation_contract import _read
+        i=argv.index("--input")
+        if i+1>=len(argv): print("original input path required"); return 1
+        original=_read(argv[i+1]); argv=argv[:i]+argv[i+2:]
     if "--selftest" in argv:
         p = Path(__file__).resolve().parents[1] / "evals" / "files" / "evidence_example.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
     elif argv:
-        doc = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+        from foundation_contract import _read
+        doc = _read(argv[0])
     else:
-        doc = json.loads(sys.stdin.read())
-    errors = validate(doc)
+        from foundation_contract import _read
+        doc = _read(None)
+    try:
+        errors = validate(doc, original_input=original)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError) as exc:
+        errors = [str(exc)]
     for e in errors:
         print("ERROR", e)
     print(f"output validation: {len(errors)} error(s)")
@@ -144,4 +164,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError, OSError) as exc:
+        print(json.dumps({"errors": [str(exc)]})); raise SystemExit(1)

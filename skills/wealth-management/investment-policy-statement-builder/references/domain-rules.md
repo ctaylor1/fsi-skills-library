@@ -1,6 +1,6 @@
 # Mandate assembly and consistency
 
-The 13 template sections must contain substantive documented content. Preserve source attribution
+The local 13-section outline collects substantive documented content. It does not establish which sections a firm template requires. Preserve `template.required_sections` exactly, including null for unknown requirements; do not infer policy requirements from the supported outline. Preserve source attribution
 for text as well as numbers; an empty section marked present does not establish completion.
 
 Allocation targets must sum to 100 within 0.000001 percentage points, with
@@ -14,7 +14,10 @@ separate dimensions. Preserve the upstream artifact reference and unresolved fin
 builder does not map them to a common ordinal scale or compute a most-conservative score.
 The governing constraint is an attributed human input, not a generated risk approval.
 
-Approvals are pending for advisor, supervisor and client. The draft has no effective date.
+Supplied approval assignments are pending for advisor, supervisor and client. Unknown or absent
+`mandate.approvals` remains null in the result and approvals section, rendered as not supplied.
+Only a supplied empty list is rendered as explicitly none; it still lacks the required role
+assignments and remains `needs-data`. The draft has no effective date.
 No input can pregrant approval inside this workflow. Record previous artifact ID and revision to
 make refresh lineage reviewable; lineage metadata alone does not establish supersession in a
 firm record system. Template metadata does not prove that a firm approved the template.

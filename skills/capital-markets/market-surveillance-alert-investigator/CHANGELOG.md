@@ -1,3 +1,10 @@
+## 0.2.0 — 2026-11-05
+
+Add explicit source_bound episode review with exact source facts, scoped order/trade/message
+identity, chronology, supplied profiles and detached reconstruction. Preserve historical
+scoring schema, native fixtures and outcomes. No default score or legal jurisdiction
+is inherited by source_bound mode, and no live connector or filing is bundled.
+
 # Changelog — market-surveillance-alert-investigator
 
 ## [0.1.0] — 2026-07-17

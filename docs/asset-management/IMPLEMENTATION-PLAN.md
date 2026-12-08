@@ -1,8 +1,9 @@
 # Asset management implementation plan
 
 Approved scope: the September 20, 2026 architecture review and the subsequent three
-architecture decisions. Phases 1–3 are authorized; Phase 2 was requested on September 21, 2026
-and Phases 3 and 4 on October 4, 2026. Package presence does not imply
+architecture decisions. Phases 1–7 are authorized; Phase 2 was requested on September 21, 2026
+and Phases 3 and 4 on October 4, 2026. Subsequent next-phase requests on November 5, 2026
+authorize the bounded Phase 5–7 follow-ons below. Package presence does not imply
 professional or deployment acceptance.
 
 ## Phase 1 — structure and correctness
@@ -93,6 +94,84 @@ funds, financing, real assets, institutional liabilities and jurisdiction profil
 Tokenized-fund operations use the distinct legal-register/token/wallet/custody reconciliation job; they do not duplicate fund dealing or authorize token transfers.
 
 Delivery adds six packages (C08, K07, S06, S08, S09, G05) and six explicit specialist extensions, bringing AM to 64 bounded packages including the router. The expanded methods preserve earlier input schemas and examples. See [Phase 4 delivery](PHASE4-IMPLEMENTATION.md) and [validation](phase4-validation/README.md). Institutional acceptance remains open below.
+
+## Phase 5 — acceptance evidence preparation (authorized 2026-11-05)
+
+The original roadmap ended at Phase 4. The next-phase request continues its open
+acceptance work through local evidence preparation for the existing 64 AM packages;
+it introduces no additional professional skill or live action. Shared generic
+snapshot, receipt and portable execution mechanics are reused by AM and Insurance.
+
+Bind package/evaluation/policy/tool versions, execute the existing affected-package
+checks from isolated copies, retain nonexecuted evaluations, and prepare supplied
+review records against the nine build-standard gates. Require exact institution,
+subject/mandate/book/method, source/engine and audience scope. Missing, stale,
+conflicting or synthetic evidence stays explicit; hashes and supplied reviews
+cannot establish institutional approval. Preserve previous evidence and refuse
+output overwrites.
+
+Implementation is complete at this bounded scope. The current dossier has matching
+software evidence and 576 missing gate records across all 64 AM packages because
+actual institution and reviewer evidence was not provided. See [Phase 5 delivery](PHASE5-IMPLEMENTATION.md),
+[acceptance guide](acceptance/README.md), and [validation](phase5-validation/README.md).
+Broader source/model behavior, professional acceptance and production controls remain
+separate work under the acceptance layers below.
+
+## Phase 6 — source-grounded behavioral pilot (authorized 2026-11-05)
+
+Exercise six existing AM packages using frozen synthetic raw records and realistic
+requests: performance, book reconciliation, private capital activity, NAV controls,
+derivatives boundaries and professional routing. Preserve first responses and native
+artifacts, separate public task packets from private criteria, and obtain a separate
+review for each criterion. Implement a reusable evidence tool that checks file and
+version bindings, coverage and attributed reviews without grading semantic correctness.
+
+This bounded pilot adds no packages and cannot establish source authenticity,
+statistical skill uplift, live engine/gateway performance or institutional acceptance.
+The separate declared evaluation inventory remains open. Keep negative and incomplete
+observations, previous phase evidence and later revised trials distinct. See the
+[behavioral protocol](acceptance/behavioral-evaluation.md), [delivery](PHASE6-IMPLEMENTATION.md)
+and [validation](phase6-validation/README.md) for the tested versions and remaining work.
+Bounded implementation and the first trial are complete: 5/6 cases and 39/40 criteria
+pass. The derivatives completion checklist omits separate licensed-data/engine-access
+prerequisites; that failure and a calculator error-handling gap remain explicit
+follow-up work. No package was changed or acceptance gate closed by this pilot.
+
+## Phase 7 — targeted remediation and implementation closeout (authorized 2026-11-05)
+
+Repair the two observed derivatives gaps: make licensed data use and authorized
+engine access explicit, separate completion dependencies; return controlled CLI
+diagnostics for expected invalid-input failures without changing valid calculations.
+Version the package and generated resources, preserve Phase 6 evidence, and evaluate
+the unchanged failed case and one new scenario with fresh respondents and separate
+reviews. Do not treat the new trial as a replacement for the original failure or
+as a comparative performance experiment.
+
+Reconcile the AM portfolio against the now-readable planning workbook, approved
+renames, additions and overrides. Retain original/current ownership lineage and
+non-applied workbook maintenance proposals; preserve the workbook itself. Record
+the remaining local implementation work separately from broader evaluation,
+institution-specific acceptance and live deployment work. See
+[Phase 7 delivery](PHASE7-IMPLEMENTATION.md) and [remaining work](REMAINING-WORK.md).
+
+Implementation and closeout are complete at this scope: both fresh cases pass all
+14 criteria, 784 portable commands and 1,779 repository tests pass, and all 64 AM
+packages plus four migrated owners reconcile to the actual workbook and approved
+overlays. The workbook itself remains unchanged. No planned local implementation
+phase remains; the four acceptance workstreams and separate source maintenance are
+listed in the remaining-work ledger.
+
+## Local acceptance campaign — November 5, 2026
+
+The authorized continuation executes all 536 ready declared tasks with separate
+semantic review and materializes the remaining 48 variant descriptions as native
+tests. Original failures, four native repairs, routing/control corrections and
+fresh retests are retained in the [campaign record](acceptance-completion-2026-11-05/README.md).
+Empirical and external-operation protocols and evidence checkers are complete.
+The user confirmed that institution/pilot details, real records, approved access
+and qualified reviewers are unavailable. Their absence remains explicit in current
+packets; the [remaining-work ledger](REMAINING-WORK.md) separates these external
+dependencies from completed local work. Earlier phase results remain historical.
 
 ## Acceptance layers
 

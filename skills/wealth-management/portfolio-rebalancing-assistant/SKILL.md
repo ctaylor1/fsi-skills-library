@@ -19,7 +19,7 @@ metadata:
   aws-fsi-jurisdictions: "US; deployment-controlled professional-capacity and policy profiles"
   aws-fsi-owner: "Wealth Management advisory & compliance"
   aws-fsi-primary-user: "Advisor / portfolio specialist"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.3.0"
   aws-fsi-recertification-date: "2027-09-16"
 ---
 
@@ -46,7 +46,10 @@ owner names, approval labels and version strings do not establish their substant
    `python -B scripts/calculate_or_transform.py request.json` to produce the structured draft.
 4. Run `python -B scripts/validate_output.py pack.json`. Reconcile every result and finding to the
    input sources. Use [assets/output-template.md](assets/output-template.md) for a human-readable
-   internal summary; added prose requires human review and is not certified by the JSON validator.
+   internal summary. Include `result.lot_bridge`: each supplied lot's starting, disposed and remaining
+   quantity/basis/value; each proposed buy's separate modeled identity; linked gross/net trade results
+   and fees. Missing lot evidence remains incomplete rather than position-averaged. Added prose requires
+   separate review and is not certified by the JSON validator.
 5. Present complete unresolved items to the authorized professional. Use
    [references/handoffs.md](references/handoffs.md) to route the next distinct job.
 
@@ -87,3 +90,27 @@ permissions. Trades are not guaranteed reversible: cancelling or offsetting is n
 Generated trades follow an explicitly selected oldest-first lot convention and an explicit cost
 reserve; neither is a tax recommendation. Price movement, market impact, fills, tax adjustments and
 cross-account wash-sale coverage require separate review and are not silently estimated.
+All bridge movements are proposed. Do not reinterpret executed or cancelled activity as this input;
+explicit non-proposed lifecycle values reject. Modeled buy keys are local trade references, never
+custodian lot identifiers. Acquisition notional excludes separately shown fees and does not establish
+tax cost basis. No basis adjustment or tax-law fee allocation is inferred.
+
+## Reviewed handoff and exact recipients
+
+Before treating an extracted input or professional draft as reviewed, follow
+[references/quality-gate.md](references/quality-gate.md). Keep supplied facts,
+explicit unknowns and derived values distinct; source metadata and successful
+native reconstruction do not substitute for a separate source-field review.
+Record actual independent field and draft decisions against unchanged sources.
+A missing reviewer or permission registry leaves an internal draft pending.
+Never create a reviewer identity or approval to satisfy a check.
+
+Prepare one draft for each exact named recipient set and retain every contributing
+source dependency. Use [references/audience-gate.md](references/audience-gate.md)
+for the projection and keep supporting records with their permitted readers.
+For a complete handoff, follow
+[references/workflow-gate.md](references/workflow-gate.md): inventory every actual
+file, finalize only after separate reviews, and verify the actual rendered bytes
+and complete folder with [scripts/workflow_gate.py](scripts/workflow_gate.py).
+Keep earlier attempts and independent review records. Declared permissions do not
+authenticate identity, enforce storage access, approve advice or authorize action.

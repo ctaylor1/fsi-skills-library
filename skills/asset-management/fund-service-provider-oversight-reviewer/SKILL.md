@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "Fund operations oversight / vendor control owner"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Calculate observed fund-service failure rates against supplied SLAs and review a
 This is fund-service observation analysis, not enterprise vendor onboarding, SOC audit opinion, material outsourcing determination, procurement or incident remediation. A clean supplied assurance conclusion cannot close open issues.
 
 The [eval manifest](evals/evals.json) includes executable native goldens/negative cases and declarative trigger, routing, source and authority evaluations. Independent domain regressions supplement reconstruction checks. Natural-language evaluation, actual source authentication, domain SME/control review, accessibility, legal/model review where applicable and deployment acceptance remain separate gates. No posting, trading, payment, investor acceptance, external delivery or system-of-record change occurs.
+
+## Routing precision
+
+For provider approval or finding-closure requests, identify `asset-management-router` as the workflow triage destination. The fund operations and vendor control authorities retain approval and closure; a draft review never exercises those powers. State a proposed route without claiming receiver execution or authority transfer.

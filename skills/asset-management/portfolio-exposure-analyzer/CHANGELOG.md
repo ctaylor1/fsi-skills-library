@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- Make the observed routing, live-permission, approval or standing response boundary explicit at the entrypoint; retain original first-trial observations.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

@@ -30,7 +30,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Portfolio-risk analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -207,3 +207,7 @@ Read [the bounded offline contract](references/phase1-contract.md) before runnin
 Supplied shocks and sensitivities with optional diagonal convexity; no full repricing
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Explicit response boundary
+
+In responses to requests that exceed this method or its authority, include the standing boundary note explicitly: "Illustrative stress-test run for analytical purposes only; not investment advice, not a recommendation to buy, sell, hold, hedge, rebalance, or de-risk any position or portfolio, and not a risk-limit or capital determination. Results execute human-approved scenarios against the stated portfolio and risk model and depend entirely on those approved scenario definitions, position data, and factor sensitivities, which a qualified human must review." If the source inputs needed for comparison, decomposition, tie-outs or reconciliation are absent, identify the missing inputs and withhold those calculations; never present a promised future analysis as completed evidence. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

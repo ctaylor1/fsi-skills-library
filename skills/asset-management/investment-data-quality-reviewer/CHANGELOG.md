@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-05
+
+- Clarify the observed boundary, canonical routing or full-period evidence requirement at the entrypoint; retain the original acceptance observations.
+
 ## 2026-09-20 — Phase 1 explicit-mode merge (unreleased)
 
 - Consolidated the two named entrypoints without merging their native schemas or professional responsibilities.

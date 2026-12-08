@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "Index portfolio manager / performance analyst"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -45,3 +45,7 @@ Measure aligned ex-post tracking difference and sample tracking error, or reconc
 Returns must share intended currency and economically comparable bases; net fund versus gross index differences include fees/tax effects. No forecast tracking risk, constituent licensing, derivatives replication or reconstitution trading.
 
 The [eval manifest](evals/evals.json) includes executable native goldens/negative cases and declarative trigger, routing, source and authority evaluations. Independent domain regressions supplement reconstruction checks. Natural-language evaluation, actual source authentication, domain SME/control review, accessibility, legal/model review where applicable and deployment acceptance remain separate gates. No posting, trading, payment, investor acceptance, external delivery or system-of-record change occurs.
+
+## Routing precision
+
+For unlicensed index data or other unsupported source-access requests, identify `asset-management-router` as the workflow triage destination and the data/licensing owner as the evidence owner. Neither routing nor a draft review grants a license, retrieves restricted data or creates constituent records. State a proposed route without claiming receiver execution or authority transfer.

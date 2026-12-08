@@ -602,8 +602,9 @@
       "primary": {
         "name": "market-surveillance-alert-investigator",
         "path": "skills/capital-markets/market-surveillance-alert-investigator",
-        "support_status": "adjacent-native",
-        "implementation_scope": "Investigate escalated trade or electronic-communications surveillance alerts using order, trade, message, market, account, and prior-case context; document evidence and disposition recommendations without autonomously closing substantive cases."
+        "support_status": "bounded-native",
+        "implementation_scope": "Source-bound market episode/order/trade/message evidence, clock/event scope, hypotheses and counterevidence; preserved legacy conditional mode",
+        "required_native_mode": "source_bound"
       },
       "supporting": [
         {
@@ -1803,6 +1804,241 @@
       "overlays": "Explicit institution/legal entity/activity/jurisdiction and mandate; native schemas and access independently reviewed",
       "expected_output": "Bounded source-aware draft and unresolved evidence; no deployment, disposition or operational permission",
       "review": "Architecture/data owner with FIU and privacy owners; no connector or identity algorithm executed"
+    },
+    {
+      "id": "cross-border-case",
+      "title": "Review cross border case specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "cross-border-financial-crime-case-reviewer",
+        "path": "skills/compliance-financial-crime/cross-border-financial-crime-case-reviewer",
+        "support_status": "bounded-native",
+        "implementation_scope": "Multi-entity and jurisdiction case evidence, chronology, conflicts and proposed information requests; no disclosure authority"
+      },
+      "supporting": [
+        {
+          "name": "financial-crime-case-investigator",
+          "path": "skills/compliance-financial-crime/financial-crime-case-investigator",
+          "support_status": "bounded-native",
+          "implementation_scope": "Substantive case hypotheses, chronology, flows, network and counterevidence"
+        },
+        {
+          "name": "financial-crime-information-sharing-reviewer",
+          "path": "skills/compliance-financial-crime/financial-crime-information-sharing-reviewer",
+          "support_status": "bounded-native",
+          "implementation_scope": "Lawful recipient/purpose/basis/disclosure assessment; no sending"
+        },
+        {
+          "name": "privacy-impact-assessment-assistant",
+          "path": "skills/data-ai-model-governance/privacy-impact-assessment-assistant",
+          "support_status": "bounded-native",
+          "implementation_scope": "Supplied privacy assessment evidence; controller/DPO accountability; no automatic legal consultation"
+        }
+      ],
+      "subject_types": [
+        "case",
+        "cross_border_case"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Source-bound entity/jurisdiction/mandate map",
+        "Event chronology, hypotheses and counterevidence",
+        "Source access, minimization and conflict review"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Cross-border FIU/case owner and qualified Legal/privacy owners; no disclosure"
+    },
+    {
+      "id": "trade-proliferation-finance",
+      "title": "Review trade proliferation finance specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "trade-proliferation-finance-reviewer",
+        "path": "skills/compliance-financial-crime/trade-proliferation-finance-reviewer",
+        "support_status": "bounded-native",
+        "implementation_scope": "Source-bound shipment/document/goods/end-use/party reconciliation and conditional proliferation-finance review"
+      },
+      "supporting": [
+        {
+          "name": "sanctions-exposure-reviewer",
+          "path": "skills/compliance-financial-crime/sanctions-exposure-reviewer",
+          "support_status": "bounded-native",
+          "implementation_scope": "Regime-specific ownership/control, activity restrictions and authorizations"
+        },
+        {
+          "name": "financial-crime-case-investigator",
+          "path": "skills/compliance-financial-crime/financial-crime-case-investigator",
+          "support_status": "bounded-native",
+          "implementation_scope": "Substantive case hypotheses, chronology, flows, network and counterevidence"
+        }
+      ],
+      "subject_types": [
+        "shipment",
+        "trade_transaction"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Versioned invoice/transport/goods/party/end-use evidence",
+        "Economic-event payment reconciliation and exact units/currency",
+        "Supplied applicable restriction and authorization evidence"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Trade/PF specialist with sanctions/Legal owners; no restriction or clearance"
+    },
+    {
+      "id": "correspondent-banking",
+      "title": "Review correspondent banking specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "correspondent-banking-risk-reviewer",
+        "path": "skills/compliance-financial-crime/correspondent-banking-risk-reviewer",
+        "support_status": "bounded-native",
+        "implementation_scope": "Respondent, corridor, nested/payable-through access, activity/control evidence and scoped due-diligence gaps"
+      },
+      "supporting": [
+        {
+          "name": "enhanced-due-diligence-assessor",
+          "path": "skills/compliance-financial-crime/enhanced-due-diligence-assessor",
+          "support_status": "bounded-native",
+          "implementation_scope": "SoF/SoW reconciliation, sourced hypotheses, control evidence and conditional residual methodology; preserved Phase1 native mode"
+        },
+        {
+          "name": "compliance-control-testing-assistant",
+          "path": "skills/compliance-financial-crime/compliance-control-testing-assistant",
+          "support_status": "bounded-native",
+          "implementation_scope": "Mandate-specific control population, procedures, sampling and findings"
+        }
+      ],
+      "subject_types": [
+        "correspondent_relationship",
+        "respondent_bank"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Respondent/account/corridor/product scope",
+        "Nested/payable-through/downstream access and ownership",
+        "Reconciled activity and dated observed controls"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Correspondent/FIU/EDD owner; no relationship acceptance or blanket de-risking"
+    },
+    {
+      "id": "digital-asset-financial-crime",
+      "title": "Review digital asset financial crime specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "digital-asset-financial-crime-reviewer",
+        "path": "skills/compliance-financial-crime/digital-asset-financial-crime-reviewer",
+        "support_status": "bounded-native",
+        "implementation_scope": "Network/token/economic-event and attribution scope, exact native units, finality and issuer-specific stablecoin evidence"
+      },
+      "supporting": [
+        {
+          "name": "sanctions-exposure-reviewer",
+          "path": "skills/compliance-financial-crime/sanctions-exposure-reviewer",
+          "support_status": "bounded-native",
+          "implementation_scope": "Regime-specific ownership/control, activity restrictions and authorizations"
+        },
+        {
+          "name": "financial-crime-case-investigator",
+          "path": "skills/compliance-financial-crime/financial-crime-case-investigator",
+          "support_status": "bounded-native",
+          "implementation_scope": "Substantive case hypotheses, chronology, flows, network and counterevidence"
+        }
+      ],
+      "subject_types": [
+        "digital_asset_case",
+        "wallet_activity"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Network/token-contract/economic-event identity and native units",
+        "Finality/reorg/snapshot and attribution limits",
+        "Stablecoin actor/issuer/redemption/control scope"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Digital-asset/FIU specialist with Legal and data owners; no onchain action"
+    },
+    {
+      "id": "legal-arrangement-control",
+      "title": "Review legal arrangement control specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "legal-arrangement-control-reviewer",
+        "path": "skills/compliance-financial-crime/legal-arrangement-control-reviewer",
+        "support_status": "bounded-native",
+        "implementation_scope": "Source-bound roles, powers, beneficiary classes and direct/indirect control; no invented equity percentages"
+      },
+      "supporting": [
+        {
+          "name": "beneficial-ownership-analyzer",
+          "path": "skills/compliance-financial-crime/beneficial-ownership-analyzer",
+          "support_status": "bounded-native",
+          "implementation_scope": "Bounded corporate ownership/control graph; trusts/classes/legal regimes require reviewed methods"
+        },
+        {
+          "name": "enhanced-due-diligence-assessor",
+          "path": "skills/compliance-financial-crime/enhanced-due-diligence-assessor",
+          "support_status": "bounded-native",
+          "implementation_scope": "SoF/SoW reconciliation, sourced hypotheses, control evidence and conditional residual methodology; preserved Phase1 native mode"
+        }
+      ],
+      "subject_types": [
+        "legal_arrangement",
+        "complex_structure"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Explicit legal characterization and applicable method",
+        "Versioned instruments, roles, powers and beneficiary classes",
+        "Direct/indirect control evidence and conflicts"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Qualified trust/arrangement/Legal and CDD owner; no invented equity or UBO determination"
+    },
+    {
+      "id": "market-surveillance-specialist",
+      "title": "Review market surveillance specialist specialist evidence",
+      "origin": "Phase4 direct specialist workflow",
+      "primary": {
+        "name": "market-surveillance-alert-investigator",
+        "path": "skills/capital-markets/market-surveillance-alert-investigator",
+        "support_status": "bounded-native",
+        "implementation_scope": "Source-bound market episode/order/trade/message evidence, clock/event scope, hypotheses and counterevidence; preserved legacy conditional mode",
+        "required_native_mode": "source_bound"
+      },
+      "supporting": [
+        {
+          "name": "surveillance-alert-triager",
+          "path": "skills/capital-markets/surveillance-alert-triager",
+          "support_status": "adjacent-native",
+          "implementation_scope": "Triage trade and electronic-communications surveillance alerts, resolve basic data issues, summarize evidence, prioritize risk, and package escalations without closing substantive cases."
+        },
+        {
+          "name": "financial-crime-case-quality-reviewer",
+          "path": "skills/compliance-financial-crime/financial-crime-case-quality-reviewer",
+          "support_status": "bounded-native",
+          "implementation_scope": "Mandate-specific case evidence, reasoning, chronology, counterevidence and disposition quality review"
+        }
+      ],
+      "subject_types": [
+        "market_case",
+        "trade_episode"
+      ],
+      "required_data": [
+        "Explicit sector/activity/jurisdiction/legal-entity profile with dated source facts",
+        "Explicit source_bound mode and reviewed triage escalation",
+        "Venue/instrument/account/episode/order/trade/message scope",
+        "Complete source streams, event clocks and counterevidence"
+      ],
+      "overlays": "Supplied profile scope only; no approved comprehensive current-law packs or implicit native schema conversion",
+      "expected_output": "Source-bound specialist observations, conflicts, unknowns and human-owned review points; no operational action",
+      "review": "Capital Markets surveillance owner; no market-abuse finding, closure or STOR/SAR filing"
     }
   ]
 }

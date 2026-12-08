@@ -37,3 +37,36 @@ trades. It is not a permission token. No caller role/approval string enables exe
 reconciliation uses1e-8 for quantities/weights and0.01 currency units for external totals; these are
 software tolerances, not trading authority or legal rules. No live order, idempotent execution,
 fill verification, tax clearance or guaranteed reversal is implemented.
+
+## Proposed lot bridge
+
+`result.lot_bridge` retains every supplied lot, including unsold and fully disposed lots, and models
+one separate proposed acquisition for each buy. It uses the same supplied quotes on both sides;
+market-value changes reflect quantities, not future-price or fill forecasts. Original lot IDs are
+never renamed. New buy keys `{kind: proposed-buy, trade_id}` are local addresses only; the custodian
+lot ID and tax basis remain null. A purchase's acquisition notional, fee and cash debit are separate.
+
+Existing-lot basis is an unadjusted source balance. For repeated sales, cumulative allocated basis =
+source basis × cumulative selected quantity / source quantity, rounded to eight decimal places with
+`ROUND_HALF_UP`. The next allocation is the difference from the prior cumulative allocation. The
+full-disposal allocation uses the remaining source basis exactly; allocations are bounded between
+zero and that source balance. Remaining basis = source basis − cumulative allocated basis. This
+conserves the source balance and avoids compounding independently rounded allocations. Decimal
+arithmetic uses the decimal representation of supplied JSON numbers; bridge amounts are decimal
+strings. Eight-place rounding is a declared engineering convention, not a prescribed tax method.
+
+Gross lot gain/loss excludes fees. `trade_reconciliations` separately shows the complete trade fee,
+net cash change, and net gain/loss before tax adjustments when all selected basis is known. A fee is
+never allocated between lots or added to a new lot's tax basis. Link the whole trade and its lot rows
+in the tax handoff; do not subtract the trade fee once per lot. Existing legacy numeric gain rows
+remain available; the bridge's explicit precision can differ by less than a cent. It does not decide
+deductibility, wash-sale adjustments, holding-period classifications or final tax basis.
+
+Unknown basis need not hide known quantities or values; unknown quotes need not hide known basis.
+An ambiguous, missing or overallocated selection withholds the affected security's complete remaining
+lot state. Missing source citations prevent a supported complete bridge. `known_*` subtotals are
+explicitly partial observations and never substitute for the nullable complete totals. Per-security
+lot quantities are independently reconciled to the source position and proposed buys/sells using the
+existing 1e-8 quantity tolerance. A reconciled bridge never resolves settlement deficits, restrictions,
+upstream concerns or source truth. All lifecycle labels remain proposed; historical execution
+reconciliation belongs in a separately supported workflow.

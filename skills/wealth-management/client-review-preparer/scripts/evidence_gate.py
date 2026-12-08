@@ -8,18 +8,26 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal, Inexact, InvalidOperation, Overflow, Rounded, ROUND_HALF_UP, Underflow, localcontext
+from fractions import Fraction
 import hashlib
 import json
-from pathlib import Path
+from math import isqrt
+from pathlib import Path, PurePosixPath
+import re
 import sys
 
 PACKET = "wealth-source-packet-v1"
 INVENTORY = "wealth-evidence-inventory-v1"
 REVIEW = "wealth-evidence-review-v1"
 RECEIPT = "wealth-evidence-receipt-v1"
-CLASSES = {"supported", "derived", "unknown", "local-label"}
+CLASSES = {"supported", "derived", "unknown", "local-label", "local-metadata", "packet-metadata",
+           "local-reference", "formula-text", "templated-text"}
+LOCAL_METADATA = "wealth-local-metadata-v1"
+BASIS_POINT_DEFINITION = "1 basis point = 1/10000; arithmetic convention."
+ARTIFACT_KINDS = {"working-extraction", "calculation-support", "review-packet", "recipient-draft"}
+FILE_ROLES = {"candidate", "source-packet", "calculation", "content-plan", "working-draft"}
 LOCAL_KEYS = {"schema_version", "request_id", "mode", "goal_id", "objective_id",
               "item_id", "row_id", "draft_id", "label"}
 ORIGIN_KEYS = {"artifact_id", "origin_artifact_id", "upstream_artifact_id", "input_hash"}
@@ -151,6 +159,128 @@ def make_inventory(candidate, packet, producer_id):
     return inventory
 
 
+def bundle_artifacts(artifacts):
+    """Keep supplied objects at exact local addresses; confer no source authority."""
+    hash_object(artifacts)
+    if not isinstance(artifacts, dict) or not artifacts or len(artifacts) > 1000:
+        raise ValueError("artifacts must map 1..1000 exact local IDs to JSON objects")
+    if any(not _text(key) or not isinstance(value, dict) or not value
+           for key, value in artifacts.items()):
+        raise ValueError("each artifact requires a nonempty exact local ID and nonempty JSON object")
+    candidate = {"artifacts": deepcopy(artifacts)}
+    hash_object(candidate)
+    if len(_leaves(candidate)) > 20000:
+        raise ValueError("bundle exceeds 20000 field claims")
+    return candidate
+
+
+def _local_metadata(candidate, pointer):
+    """Validate a reserved declaration namespace, never arbitrary fact exemptions."""
+    tokens = _tokens(pointer)
+    if len(tokens) < 2 or tokens[0] != "local_metadata":
+        raise ValueError("local-metadata requires the reserved top-level /local_metadata namespace")
+    meta = candidate.get("local_metadata")
+    allowed = {"schema_version", "artifact_kind", "label", "working_as_of", "delivery_status", "file_references",
+               "labels", "basis_point_definition"}
+    if (not isinstance(meta, dict) or meta.get("schema_version") != LOCAL_METADATA
+            or set(meta) - allowed):
+        raise ValueError("local_metadata requires its fixed schema and contains no factual extension fields")
+    if "artifact_kind" in meta and meta["artifact_kind"] not in ARTIFACT_KINDS:
+        raise ValueError("unsupported local artifact_kind")
+    if "label" in meta and (not _text(meta["label"]) or len(meta["label"]) > 200):
+        raise ValueError("local label requires 1..200 characters")
+    if "working_as_of" in meta:
+        value = meta["working_as_of"]
+        if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+            raise ValueError("working_as_of requires an explicit ISO date")
+    if "delivery_status" in meta and meta["delivery_status"] != "not-delivered":
+        raise ValueError("local delivery posture may only declare not-delivered")
+    if "basis_point_definition" in meta and meta["basis_point_definition"] != BASIS_POINT_DEFINITION:
+        raise ValueError("local basis-point definition must match the fixed mathematical convention")
+    if "labels" in meta:
+        labels = meta["labels"]
+        if not isinstance(labels, list) or len(labels) > 1000:
+            raise ValueError("local labels require at most 1000 typed declarations")
+        for label in labels:
+            if not isinstance(label, dict) or set(label) != {"kind", "value"}:
+                raise ValueError("local label requires exactly kind and value")
+            kind, value = label["kind"], label["value"]
+            if kind not in ("heading", "check-id", "issue-code") or not _text(value) or len(value) > 200:
+                raise ValueError("local label requires a supported kind and 1..200 character value")
+            if kind != "heading" and re.fullmatch(r"[a-z][a-z0-9_-]{0,119}", value) is None:
+                raise ValueError("local check/issue labels require a lowercase identifier")
+            if kind == "issue-code" and not value.startswith("local-"):
+                raise ValueError("local issue labels require the local- prefix")
+    if "file_references" in meta:
+        refs = meta["file_references"]
+        if not isinstance(refs, list) or len(refs) > 1000:
+            raise ValueError("file_references must be a list of at most 1000 declared relative paths")
+        for ref in refs:
+            if not isinstance(ref, dict) or set(ref) != {"path", "role"} or ref["role"] not in FILE_ROLES:
+                raise ValueError("file reference requires exactly path and supported role")
+            path = ref["path"]
+            if (not _text(path) or any(ord(c) < 32 for c in path) or "\\" in path or ":" in path
+                    or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts
+                    or not PurePosixPath(path).parts):
+                raise ValueError("file reference must be a relative local path without traversal")
+
+
+def _local_reference(candidate, pointer, binding, value):
+    if not isinstance(binding, dict) or set(binding) != {"pointer"}:
+        raise ValueError("local_binding requires exactly a declaration pointer")
+    tokens = _tokens(binding["pointer"])
+    if (len(tokens) != 4 or tokens[:2] != ["local_metadata", "labels"] or tokens[3] != "value"
+            or not tokens[2].isascii() or not tokens[2].isdigit() or str(int(tokens[2])) != tokens[2]):
+        raise ValueError("local reference must address /local_metadata/labels/N/value")
+    _local_metadata(candidate, binding["pointer"])
+    declaration = value_at(candidate, "/local_metadata/labels/" + tokens[2])
+    target = _tokens(pointer)
+    target_name = {"heading": "heading", "check-id": "check_id", "issue-code": "code"}[declaration["kind"]]
+    if not target or target[-1] != target_name or hash_object(value) != hash_object(declaration["value"]):
+        raise ValueError("local declaration kind/value does not match the permitted target field")
+    if declaration["kind"] == "issue-code":
+        ancestors = [value_at(candidate, "/" + "/".join(_escape(t) for t in target[:n]))
+                     for n in range(1, len(target))]
+        ancestors.insert(0, candidate)
+        if (any(t in ("upstream_issues", "upstream_findings", "lineage") for t in target)
+                or any(isinstance(parent, dict) and any(parent.get(k) is not None for k in ORIGIN_KEYS)
+                       for parent in ancestors)):
+            raise ValueError("local issue label cannot replace an attributed upstream/origin code")
+    return [binding["pointer"], "/local_metadata/labels/" + tokens[2] + "/kind"]
+
+
+def _packet_binding(binding, candidate_pointer, value, packet, sources):
+    """Bind packet bookkeeping only; it cannot stand in for a client fact."""
+    if not isinstance(binding, dict) or set(binding) != {"pointer"}:
+        raise ValueError("packet_binding requires exactly a packet JSON Pointer")
+    tokens = _tokens(binding["pointer"])
+    target = _tokens(candidate_pointer)
+    name = target[-2] if len(target) > 1 and target[-1].isascii() and target[-1].isdigit() else target[-1] if target else ""
+    source_ids = set(sources)
+    if tokens == ["packet_id"]:
+        permitted = {"packet_id"}
+    elif tokens == ["schema_version"]:
+        permitted = {"schema_version"}
+    elif len(tokens) == 3 and tokens[0] == "sources" and tokens[2] in ("source_id", "reference"):
+        row = value_at(packet, "/sources/" + tokens[1])
+        source_ids = {row["source_id"]}
+        permitted = {"source_id", "source_ids"} if tokens[2] == "source_id" else {"reference", "source_reference"}
+    elif len(tokens) == 3 and tokens[0] == "recipients" and tokens[2] == "recipient_id":
+        recipients = packet.get("recipients")
+        if (not isinstance(recipients, list) or not recipients
+                or any(not isinstance(r, dict) or not _text(r.get("recipient_id")) or r.get("kind") != "person" for r in recipients)
+                or len({r["recipient_id"] for r in recipients}) != len(recipients)):
+            raise ValueError("packet recipient identity requires a unique explicit person registry")
+        permitted = {"recipient_id", "recipient_ids", "authorized_recipient_ids"}
+    else:
+        raise ValueError("packet binding supports only packet identity, source references and recipient identity")
+    if name not in permitted:
+        raise ValueError("packet metadata cannot establish a financial fact, client identity, origin or authority")
+    if hash_object(value_at(packet, binding["pointer"])) != hash_object(value):
+        raise ValueError("candidate differs from exact typed packet metadata")
+    return source_ids
+
+
 def _date(value):
     if not isinstance(value, str):
         return False
@@ -194,17 +324,82 @@ def _number(value):
         raise ValueError("derivation requires finite decimals") from exc
 
 
+ROUNDED_OPERATIONS = {"rounded-ratio", "rounded-population-standard-deviation"}
+ROUNDING_MODES = {"ROUND_HALF_UP", "ROUND_CEILING"}
+
+
+def _rounded_fraction(value, places, rounding, square_root=False):
+    """Round an exact rational (or its nonnegative root), without decimal intermediates."""
+    scale = 10 ** places
+    if square_root:
+        numerator, denominator = value.numerator * scale * scale, value.denominator
+        if numerator < 0:
+            raise ValueError("population variance must be nonnegative")
+        floor = isqrt(numerator // denominator)
+        if rounding == "ROUND_CEILING":
+            rounded = floor + (floor * floor * denominator != numerator)
+        else:
+            # sqrt(n/d) >= floor + 1/2, including exact ties, rounds upward.
+            rounded = floor + (4 * numerator >= denominator * (2 * floor + 1) ** 2)
+    else:
+        numerator, denominator = value.numerator * scale, value.denominator
+        if rounding == "ROUND_CEILING":
+            rounded = -((-numerator) // denominator)
+        else:
+            whole, remainder = divmod(abs(numerator), denominator)
+            rounded = (whole + (2 * remainder >= denominator)) * (-1 if numerator < 0 else 1)
+    # Tuple construction is exact and does not inherit the ambient Decimal context.
+    result = Decimal((int(rounded < 0), tuple(int(d) for d in str(abs(rounded))), -places))
+    _number(format(result, "f"))
+    return result
+
+
 def _calculate(spec, values):
     if not isinstance(spec, dict) or not isinstance(spec.get("operands"), list):
         raise ValueError("derivation requires operation, operand claim_ids and unit")
-    if set(spec) - {"operation", "operands", "unit", "places"} or not _text(spec.get("unit")):
+    if set(spec) - {"operation", "operands", "unit", "places", "rounding"} or not _text(spec.get("unit")):
         raise ValueError("derivation has unsupported fields or lacks unit")
-    nums = [_number(values[p]) for p in spec["operands"]]
     op = spec.get("operation")
+    if not isinstance(op, str):
+        raise ValueError("derivation operation must be a supported name")
+    if op == "whole-months-between":
+        if set(spec) != {"operation", "operands", "unit"} or len(spec["operands"]) != 2 or spec["unit"] != "months":
+            raise ValueError("whole months requires two date operands, unit months and no rounding options")
+        raw = [values[p] for p in spec["operands"]]
+        if any(not isinstance(v, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", v) for v in raw):
+            raise ValueError("whole months requires exact ISO YYYY-MM-DD dates")
+        start, end = [date.fromisoformat(v) for v in raw]
+        months = (end.year - start.year) * 12 + end.month - start.month
+        if end < start or start.day != end.day or not 0 <= months <= 1200:
+            raise ValueError("whole months requires ordered matching days and at most 1200 months")
+        return Decimal(months)
+    nums = [_number(values[p]) for p in spec["operands"]]
     if not nums or len(nums) > 100:
         raise ValueError("derivation requires 1..100 reviewed operands")
+    if op in ROUNDED_OPERATIONS:
+        if (set(spec) != {"operation", "operands", "unit", "places", "rounding"}
+                or type(spec["places"]) is not int or not 0 <= spec["places"] <= 8
+                or not isinstance(spec["rounding"], str) or spec["rounding"] not in ROUNDING_MODES):
+            raise ValueError("rounded operation requires explicit places 0..8 and supported rounding mode")
+        fractions = [Fraction(n) for n in nums]
+        if op == "rounded-ratio":
+            if len(nums) != 2 or fractions[1] == 0:
+                raise ValueError("rounded ratio requires two operands and nonzero denominator")
+            value = fractions[0] / fractions[1]
+        else:
+            if len(set(spec["operands"])) != len(spec["operands"]):
+                raise ValueError("population observations require distinct claim pointers; no implicit weighting")
+            count = len(fractions)
+            total = sum(fractions, Fraction(0))
+            value = (count * sum((n * n for n in fractions), Fraction(0)) - total * total) / (count * count)
+        return _rounded_fraction(value, spec["places"], spec["rounding"],
+                                 square_root=op == "rounded-population-standard-deviation")
+    if "rounding" in spec:
+        raise ValueError("rounding mode is only permitted for named rounded operations")
     if "places" in spec and op != "round":
-        raise ValueError("places is only permitted for explicit round")
+        raise ValueError("places is only permitted for an explicitly rounded operation")
+    if op in {"mean", "minimum", "maximum"} and len(set(spec["operands"])) != len(spec["operands"]):
+        raise ValueError("aggregate observations require distinct claim pointers; no implicit weighting")
     with localcontext() as ctx:
         ctx.prec = 60
         # Arithmetic must be exactly representable within the declared bounds.
@@ -214,6 +409,12 @@ def _calculate(spec, values):
             ctx.traps[signal] = True
         if op == "sum":
             return sum(nums, Decimal(0))
+        if op == "mean":
+            return sum(nums, Decimal(0)) / len(nums)
+        if op == "minimum":
+            return min(nums)
+        if op == "maximum":
+            return max(nums)
         if op == "difference" and len(nums) == 2:
             return nums[0] - nums[1]
         if op == "product":
@@ -223,11 +424,94 @@ def _calculate(spec, values):
             return value
         if op == "ratio" and len(nums) == 2 and nums[1] != 0:
             return nums[0] / nums[1]
+        if op == "basis-points-amount" and len(nums) == 2:
+            # 10,000 defines a basis point; it is not a client fact to manufacture
+            # as another source-backed input. Both actual operands need review.
+            return nums[0] * nums[1] / Decimal(10000)
+        if op == "percentage-amount" and len(nums) == 2:
+            # 100 defines a percentage; supplied percent and basis points are
+            # distinct units and never selected by inspecting the rate value.
+            return nums[0] * nums[1] / Decimal(100)
         if op == "round" and len(nums) == 1 and type(spec.get("places")) is int and 0 <= spec["places"] <= 8:
             ctx.traps[Inexact] = False
             ctx.traps[Rounded] = False
             return nums[0].quantize(Decimal(1).scaleb(-spec["places"]), rounding=ROUND_HALF_UP)
     raise ValueError("unsupported derivation, arity, rounding or zero denominator")
+
+
+def render_formula(candidate, derivation, result):
+    """Render a named arithmetic operation; this confers no evidence or review."""
+    values = _leaves(candidate)
+    operands = derivation.get("operands") if isinstance(derivation, dict) else None
+    if not isinstance(operands, list) or any(not isinstance(p, str) or p not in values for p in operands):
+        raise ValueError("formula requires exact candidate operand pointers")
+    if derivation.get("operation") == "whole-months-between" and type(result) is not int:
+        raise ValueError("whole-month result must be an actual JSON integer")
+    if _calculate(derivation, values) != _number(result):
+        raise ValueError("formula result differs from named operation")
+    parts = [values[p] if derivation["operation"] == "whole-months-between" else format(_number(values[p]), "f")
+             for p in operands]
+    if derivation["operation"] == "round":
+        parts.append("places=" + str(derivation["places"]))
+    elif derivation["operation"] in ROUNDED_OPERATIONS:
+        parts.extend(("places=" + str(derivation["places"]), "rounding=" + derivation["rounding"]))
+    return f"{derivation['operation']}({', '.join(parts)}) = {format(_number(result), 'f')} {derivation['unit']}"
+
+
+def _text_segments(template):
+    if not isinstance(template, dict) or set(template) != {"segments"}:
+        raise ValueError("text_template requires exactly segments")
+    segments = template["segments"]
+    if not isinstance(segments, list) or not 1 <= len(segments) <= 1000:
+        raise ValueError("text template requires 1..1000 segments")
+    references = []
+    for segment in segments:
+        if not isinstance(segment, dict):
+            raise ValueError("text segment must be an object")
+        if set(segment) == {"literal"}:
+            if not isinstance(segment["literal"], str):
+                raise ValueError("literal segment must be a string")
+        elif set(segment) in ({"claim_id"}, {"claim_id", "format"}):
+            if not isinstance(segment["claim_id"], str) or segment.get("format", "plain") not in ("plain", "decimal-2"):
+                raise ValueError("text reference requires a claim pointer and supported format")
+            references.append(segment["claim_id"])
+        else:
+            raise ValueError("text segment permits literal or exact claim_id/format only")
+    if not references:
+        raise ValueError("text template requires at least one reviewed claim reference")
+    return segments, references
+
+
+def render_text(candidate, text_template):
+    """Render exact scalar references; literal meaning still needs separate review."""
+    segments, _ = _text_segments(text_template)
+    leaves = _leaves(candidate)
+    parts = []
+    for segment in segments:
+        if "literal" in segment:
+            parts.append(segment["literal"])
+            continue
+        pointer = segment["claim_id"]
+        if pointer not in leaves:
+            raise ValueError("text reference must address an existing scalar leaf")
+        value = leaves[pointer]
+        if isinstance(value, (dict, list)):
+            raise ValueError("text reference cannot conceal a container assertion")
+        if segment.get("format", "plain") == "decimal-2":
+            number = _number(value)
+            with localcontext() as ctx:
+                ctx.prec = 60
+                rounded = number.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            if number != rounded:
+                raise ValueError("decimal-2 requires an exact cent value; review a separate round claim first")
+            parts.append(format(rounded, ".2f"))
+        else:
+            parts.append("unknown" if value is None else "true" if value is True else "false" if value is False
+                         else value if isinstance(value, str) else format(_number(value), "f"))
+    rendered = "".join(parts)
+    if not _text(rendered) or len(rendered) > 20000:
+        raise ValueError("rendered text requires 1..20000 characters")
+    return rendered
 
 
 def check(candidate, packet, inventory, review):
@@ -299,6 +583,13 @@ def check(candidate, packet, inventory, review):
                 raise ValueError("factual and derived claims require reviewed subject alignment")
             name = _tokens(pointer)[-1] if pointer else ""
             binding = d.get("value_binding")
+            packet_binding = d.get("packet_binding")
+            if "packet_binding" in d and classification != "packet-metadata":
+                raise ValueError("packet binding requires the distinct packet-metadata classification")
+            for key, kind in (("local_binding", "local-reference"), ("formula_binding", "formula-text"),
+                              ("text_template", "templated-text")):
+                if key in d and classification != kind:
+                    raise ValueError(key + " requires the distinct " + kind + " classification")
             if binding is not None:
                 if not isinstance(binding, dict) or set(binding) != {"source_id", "pointer"} or binding.get("source_id") not in sources:
                     raise ValueError("value_binding requires an existing raw source and JSON Pointer")
@@ -312,6 +603,60 @@ def check(candidate, packet, inventory, review):
             elif classification == "local-label":
                 if name not in LOCAL_KEYS or not _text(value) or binding is not None or "derivation" in d:
                     raise ValueError("local label cannot encode provenance, identity, authority, preference or financial fact")
+            elif classification == "local-metadata":
+                if binding is not None or "derivation" in d:
+                    raise ValueError("local metadata is a declaration, not a sourced or derived fact")
+                _local_metadata(candidate, pointer)
+                row["assurance"] = "reviewed-local-declaration-only"
+            elif classification == "packet-metadata":
+                if binding is not None or "derivation" in d or d["subject_check"] != "matched":
+                    raise ValueError("packet metadata requires reviewed alignment without factual or derived binding")
+                source_ids.update(_packet_binding(packet_binding, pointer, value, packet, sources))
+                row["packet_binding"] = deepcopy(packet_binding)
+                row["assurance"] = "exact-packet-metadata-only-not-permission-or-client-fact"
+            elif classification == "local-reference":
+                if binding is not None or "derivation" in d:
+                    raise ValueError("local reference cannot claim factual or arithmetic support")
+                references = _local_reference(candidate, pointer, d.get("local_binding"), value)
+                for parent in references:
+                    prior = inspect(parent)
+                    if prior["status"] != "reviewed" or prior["classification"] != "local-metadata":
+                        raise ValueError("local reference requires reviewed typed local declarations")
+                    source_ids.update(prior["source_ids"])
+                row["local_binding"] = deepcopy(d["local_binding"])
+                row["assurance"] = "reviewed-local-declaration-reference-only"
+            elif classification == "formula-text":
+                formula = d.get("formula_binding")
+                if (name != "formula" or not _text(value) or binding is not None or "derivation" in d
+                        or d["subject_check"] != "matched" or not isinstance(formula, dict)
+                        or set(formula) != {"claim_id"} or not isinstance(formula["claim_id"], str)
+                        or formula["claim_id"] not in leaves):
+                    raise ValueError("formula-text requires a formula leaf and one exact reviewed calculation reference")
+                prior = inspect(formula["claim_id"])
+                if prior["status"] != "reviewed" or prior["classification"] != "derived":
+                    raise ValueError("formula text requires a reviewed derived result")
+                if value != render_formula(candidate, prior["derivation"], leaves[formula["claim_id"]]):
+                    raise ValueError("formula text differs from named reviewed operation")
+                source_ids.update(prior["source_ids"])
+                row["formula_binding"] = deepcopy(formula)
+                row["assurance"] = "exact-reviewed-operation-rendering-only"
+            elif classification == "templated-text":
+                if name != "text" or not _text(value) or binding is not None or "derivation" in d or d["subject_check"] != "matched":
+                    raise ValueError("templated-text requires a text leaf and matched subject review")
+                segments, references = _text_segments(d.get("text_template"))
+                if any(segment.get("literal") for segment in segments) and not source_ids:
+                    raise ValueError("literal text requires cited independent semantic review")
+                for parent in references:
+                    if parent not in leaves:
+                        raise ValueError("text template requires existing claim pointers")
+                    prior = inspect(parent)
+                    if prior["status"] != "reviewed":
+                        raise ValueError("text depends on an unreviewed or blocked claim")
+                    source_ids.update(prior["source_ids"])
+                if value != render_text(candidate, d["text_template"]):
+                    raise ValueError("text differs from exact template rendering")
+                row["text_template"] = deepcopy(d["text_template"])
+                row["assurance"] = "exact-rendering-plus-recorded-literal-review-only"
             elif classification == "supported":
                 if value is None:
                     raise ValueError("null must be classified unknown")
@@ -333,6 +678,8 @@ def check(candidate, packet, inventory, review):
                     if prior["status"] != "reviewed" or prior["classification"] not in ("supported", "derived"):
                         raise ValueError("derivation depends on unknown, local or blocked operand")
                     source_ids.update(prior["source_ids"])
+                if spec.get("operation") == "whole-months-between" and type(value) is not int:
+                    raise ValueError("whole-month result must be an actual JSON integer")
                 if _number(value) != _calculate(spec, leaves):
                     raise ValueError("derived value does not match explicit operation")
                 row["derivation"] = deepcopy(spec)
@@ -433,6 +780,8 @@ def _load(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog="Examples and exact decision schema: EVIDENCE-GATE.md")
     sub = parser.add_subparsers(dest="command", required=True)
+    bundle = sub.add_parser("bundle", help="Combine supplied JSON objects at exact local addresses; no review or provenance conferred")
+    bundle.add_argument("--artifacts", required=True, help="JSON object mapping exact local artifact IDs to unchanged JSON objects")
     for command in ("inventory", "check", "validate"):
         p = sub.add_parser(command)
         p.add_argument("--candidate", required=True); p.add_argument("--sources", required=True)
@@ -444,6 +793,9 @@ def main(argv=None):
             p.add_argument("--receipt", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "bundle":
+            print(json.dumps(bundle_artifacts(_load(args.artifacts)), indent=2, ensure_ascii=False, allow_nan=False))
+            return 0
         candidate, packet = _load(args.candidate), _load(args.sources)
         if args.command == "inventory":
             output = make_inventory(candidate, packet, args.producer); status = 0

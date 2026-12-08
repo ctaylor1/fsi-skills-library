@@ -38,3 +38,10 @@ Initial authoring in the FSI Skills Library (baseline status: `new`).
 ## 0.3.0 — 2026-10-20
 
 Phase2 mode engine dcf-forecast performs an actual locally bundled DCF rerun using the full retained base_input and explicit wacc,terminal_growth or bridge overrides. Each scenario is independently revalidated and recomputed. Outer and base model contexts must match exactly. It does not rerun integrated operating assumptions or claim to be a general model engine.
+
+## 0.4.0 — 2026-11-05
+
+- Add the separate integrated_scenarios entrypoint with explicit version-pinned installed native dependencies. Execute the canonical three-statement engine, reviewed forecast-to-DCF handoff and supplied issuer-credit sensitivities for each baseline/scenario. Preserve the earlier formula and bundled DCF entrypoints unchanged.
+- Retain immutable originals, scenario/model/claim versions, financial period/basis, exact native package manifests and reviewed adapter evidence. Narrow scalar overrides cannot change identity, sources, dates, document ledgers or arbitrary model structure. Native missingness and unresolved issues survive.
+- Report altered historical credit inputs only as hypothetical reported-period sensitivity projections, ineligible as reported evidence or native handoff packets. No forecast-to-credit bridge or debt reconciliation is invented.
+- Add independent numerical, null/zero, source/period/version/manifest, reconstruction and timeout regressions. Portable package checks confirm explicit dependencies; full positive integration requires the separately installed reviewed library.

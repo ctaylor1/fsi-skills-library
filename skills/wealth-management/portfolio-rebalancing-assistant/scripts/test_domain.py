@@ -331,6 +331,62 @@ class TransitionTests(unittest.TestCase):
         self.doc["unresolved_issues"] = [{"code": "risk", "message": "Upstream concern", "source_ids": ["FACTS"]}]
         self.assertTrue(validate_input(self.doc))
 
+    def test_released_lot_gap_has_before_and_after_source_lots(self):
+        doc = json.loads((FILES / "request_lot_bridge.json").read_text())
+        out = compute(doc)
+        bridge = out["result"]["lot_bridge"]
+        lot = bridge["existing_lots"][0]
+        self.assertEqual((lot["before_quantity"], lot["sold_quantity"], lot["after_quantity"]), ("100", "60", "40"))
+        self.assertEqual((lot["before_unadjusted_basis"], lot["allocated_unadjusted_basis"], lot["after_unadjusted_basis"]), ("7000", "4200", "2800"))
+        self.assertEqual(lot["gross_gain_loss"], "-1200")
+        self.assertEqual(bridge["trade_reconciliations"][0]["net_gain_loss_before_tax_adjustments"], "-1210")
+        self.assertEqual(out["result"]["post_cash"], 980)
+        self.assertEqual(out["result"]["settlement_ledger"][0]["closing_cash"], -2010)
+        self.assertEqual(out["status"], "needs-data")
+
+    def test_new_acquisition_is_modeled_not_a_custodian_or_tax_basis_record(self):
+        bridge = compute(self.doc)["result"]["lot_bridge"]
+        self.assertEqual(len(bridge["existing_lots"]), 3)
+        self.assertEqual(len(bridge["modeled_buys"]), 1)
+        buy = bridge["modeled_buys"][0]
+        self.assertEqual(buy["modeled_lot_key"], {"kind": "proposed-buy", "trade_id": "draft-buy-B"})
+        self.assertIsNone(buy["custodian_lot_id"])
+        self.assertIsNone(buy["tax_cost_basis"])
+        self.assertEqual(buy["acquisition_notional_excluding_fees"], "20000")
+
+    def test_missing_lot_source_does_not_produce_supported_complete_bridge(self):
+        self.doc["portfolio"]["positions"][0]["lots"][0]["source_ids"] = []
+        bridge = compute(self.doc)["result"]["lot_bridge"]
+        self.assertFalse(bridge["existing_lots"][0]["source_supported"])
+        row = bridge["security_reconciliations"][0]
+        self.assertFalse(row["quantity_bridge_complete"])
+        self.assertIsNone(row["after_lot_quantity"])
+
+    def test_position_basis_conflict_prevents_complete_basis_claim(self):
+        self.doc["portfolio"]["positions"][0]["reported_cost_basis"] = 92001
+        bridge = compute(self.doc)["result"]["lot_bridge"]
+        row = bridge["security_reconciliations"][0]
+        self.assertEqual(row["known_before_unadjusted_basis"], "92000")
+        self.assertFalse(row["position_basis_reconciled"])
+        self.assertFalse(row["existing_basis_bridge_complete"])
+
+    def test_lot_bridge_tampering_and_invented_execution_reject(self):
+        for key, value in (("after_quantity", "1"), ("after_unadjusted_basis", "0"), ("source_ids", [])):
+            out = compute(self.doc)
+            out["result"]["lot_bridge"]["existing_lots"][0][key] = value
+            self.assertTrue(validate_output(out))
+        self.specified()
+        self.doc["trades"][0]["lifecycle"] = "executed"
+        self.assertTrue(validate_input(self.doc))
+
+    def test_unknown_lot_basis_preserves_quantity_but_not_basis_total(self):
+        self.doc["portfolio"]["positions"][0]["lots"][0]["cost_basis"] = None
+        bridge = compute(self.doc)["result"]["lot_bridge"]
+        lot = bridge["existing_lots"][0]
+        self.assertEqual(lot["after_quantity"], "400")
+        self.assertIsNone(lot["after_unadjusted_basis"])
+        self.assertFalse(bridge["security_reconciliations"][0]["existing_basis_bridge_complete"])
+
 
 if __name__ == "__main__":
     unittest.main()

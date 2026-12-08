@@ -1,18 +1,12 @@
 ---
 name: market-surveillance-alert-investigator
 description: >-
-  Investigate an ESCALATED trade- or electronic-communications surveillance alert: resolve
-  the entities and events, merge orders, trades, messages, market, and account context into
-  a durable, fully cited evidence bundle with a chronology, compute documented manipulation/
-  abuse indicators, link prior cases, and produce a disposition RECOMMENDATION. Use when a
-  market-surveillance investigator or compliance analyst needs to work up an escalated
-  spoofing/layering, wash-trade, marking-the-close, ramping, insider-dealing, or comms-
-  collusion case and hand an audit-ready package to an adjudicator. This skill NEVER
-  autonomously closes a case, makes a market-abuse determination, exonerates a trader, or
-  files a STOR/SAR — every disposition is a recommendation for a qualified supervisor or
-  compliance officer, and an un-triaged alert is routed to surveillance-alert-triager first.
+  Investigate an escalated order, trade or communications surveillance case. Use source_bound
+  mode for supplied versioned evidence with explicit venue, time, account, instrument and
+  jurisdiction profiles; legacy scoring remains conditional. Produce cited draft findings,
+  never determine market abuse, close cases or file STOR/SARs.
 license: MIT
-compatibility: Amazon Quick Desktop; requires surveillance case-management, OMS/EMS, market/reference-data, electronic-communications-archive, account/customer-context, and prior-case MCP integrations (all read-only).
+compatibility: Python 3.10+ standard library for offline source_bound JSON. Legacy mode consumes supplied extracts; no enterprise connector or live case-management integration is bundled.
 metadata:
   aws-fsi-category: "Capital Markets"
   aws-fsi-skill-type: "Analysis and evaluation skills"
@@ -25,14 +19,28 @@ metadata:
   aws-fsi-baseline-status: "new"
   aws-fsi-human-approval: "required"
   aws-fsi-data-classification: "Highly Confidential (customer NPI/PII)"
-  aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
+  aws-fsi-jurisdictions: "Explicit supplied profile in source_bound mode; legacy scoring is not current-law coverage"
   aws-fsi-owner: "Capital Markets operations & compliance"
   aws-fsi-primary-user: "Market-surveillance investigator / compliance analyst"
-  aws-fsi-version: "0.1.0"
-  aws-fsi-recertification-date: "2027-07-17"
+  aws-fsi-version: "0.2.0"
+  aws-fsi-recertification-date: "2027-11-05"
 ---
 
 # Market Surveillance Alert Investigator
+
+Use explicit `mode=source_bound` for the Phase4 supplied-evidence contract. Read
+[the source-bound mode](references/phase4-source-bound.md) before using
+[calculation](scripts/calculate_or_transform.py) and the input/output validators.
+This mode binds the actual episode/account/instrument/venue/session, timezone-aware
+chronology, source population, exact quantities and separately supplied criteria.
+Cancellation ratios and thresholds do not determine intent or market abuse.
+Output validation requires --input with the detached original. Use the
+[source-bound output template](assets/source-bound-template.md).
+
+An omitted mode preserves the historical scoring schema and its documented defaults;
+it does not inherit the source-bound profile or establish current legal applicability.
+Unknown explicit modes reject. The remaining sections describe this preserved legacy
+mode. No connector installation or enterprise access is established by either mode.
 
 ## Purpose and outcome
 Take an **escalated** trade- or e-comms surveillance alert and work it up into an

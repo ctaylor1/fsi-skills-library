@@ -67,7 +67,11 @@ explicit ground-truth limits, independent benchmarks. Exit: supported data metho
 source/audience evaluations, resilience and separately accepted execution controls where
 needed. Alert reduction and faster closure alone do not demonstrate effectiveness. The implemented methods review supplied data/identity/engine observations and requirements; operational algorithms, enterprise connectors and separately accepted execution controls are not bundled.
 
-## Phase4 — advanced/specialized scope (pending)
+## Phase4 — advanced/specialized scope (software implemented; bounded verification complete)
+
+Status: software implementation and bounded verification completed 2026-11-05; specialist/institutional acceptance remains open. See [implementation](PHASE4-IMPLEMENTATION.md) and [validation](phase4-validation/README.md).
+
+The user separately authorized Phase4 on November5,2026 with “implement the next phase now” and requested remaining phase/step counts. Five new specialist jobs and the existing Capital Markets source_bound mode are recorded in `catalog/compliance-financial-crime-phase4-capabilities.json`.
 
 Cross-border investigations, trade/PF, correspondent banking, complex arrangements,
 digital assets/stablecoins, market surveillance and sector/jurisdiction overlays.
@@ -76,3 +80,7 @@ Specialized requirements move earlier when intended users already face the expos
 Exit: supported activity/entity/jurisdiction matrix, conflict cases, specialist acceptance,
 source owners and sustainable update processes. Create a standalone job only with a
 distinct reusable trigger, artifact and accountable owner.
+
+## Implementation completion and acceptance
+
+The numbered software roadmap ends with Phase4. After its final bounded verification record binds the specialist runtime, no additional numbered implementation phases remain. Four externally owned acceptance workstreams remain: sources/methods, specialist/behavioral review, deployment/operational controls, and release/continuing ownership. The [remaining-work tracker](REMAINING-WORK.md) defines their evidence and owners. Software completion does not satisfy the specialist-acceptance part of Phase4 exit by itself.

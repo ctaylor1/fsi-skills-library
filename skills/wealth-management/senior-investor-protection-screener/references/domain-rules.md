@@ -29,7 +29,7 @@ Out-of-window history is excluded, and claimed coverage is checked against reque
 | unusual_disbursement | Focal debit exceeds pre-focal mean plus configured k population standard deviations | Unknown below minimum history or missing configuration/source coverage |
 | new_external_payee | High-value focal debit payee absent from the bounded baseline | Unknown if payee or coverage missing; never claims lifetime novelty |
 | rapid_liquidation | Sourced executed debit total in configured recent window exceeds threshold | Unknown if window insufficient; name denotes outflow proxy, not confirmed liquidation |
-| account_or_beneficiary_change | Sourced recent beneficiary/registration/address change and focal debit | Unknown if changes/config unavailable |
+| account_or_beneficiary_change | Sourced recent beneficiary/registration/address change and focal debit | Absence requires sourced coverage spanning the configured change window; known positive concerns survive incomplete coverage |
 | trusted_contact_gap | Known absent contact or confirmation older than configured recency | Unknown if collection/confirmation unknown; administrative only |
 | third_party_influence | Any supplied true third-party/caregiver observation | Unknown if group incompletely assessed and none true |
 | capacity_concern_indicators | Any supplied true confusion/recall/repetition observation | Observations only, never a diagnosis |
@@ -39,6 +39,15 @@ Out-of-window history is excluded, and claimed coverage is checked against reque
 alongside missing flags, and missing flags remain findings. Never infer negative observations
 from an absent block. Age is never itself a concern signal. Under-18 cases retain human
 safeguarding routing and do not acquire specified-adult context from an impairment flag.
+
+For account changes, the inclusive window begins `as_of - (change_window_days - 1)`.
+An empty `recent_changes` list declares absence only within its sourced history coverage.
+The signal retains that coverage record, its source IDs and the actual window in `basis`;
+the focal transaction alone cannot support a no-change finding. Missing, uncited or shorter
+coverage leaves absence not evaluable even when transaction lookback coverage is sufficient.
+A sourced positive change with a focal debit remains visible alongside coverage gaps.
+This is a declared-coverage check, not independent confirmation that the extract is complete
+or that a transaction-only source establishes account-registration history.
 
 ## Review priority
 Exclude `trusted_contact_gap` from exploitation concern counting. Escalate when three concerns
@@ -55,3 +64,6 @@ cluster_days (1–365), change_window_days/tc_stale_days (1–3650). Day counts 
 must be integers. Lookback is 1–3650 days; at most 10,000 transactions and 1000 changes.
 These are computational bounds, not approved regulatory thresholds. Missing parameters create
 needs-data; malformed/out-of-bound parameters stop calculation.
+
+## Handoff identity invariant
+Received concerns are not renamed to this screen's artifact. Preserve original artifact/code/message/status/assignee/citations and unknown completion dates. Known observations can be screened without closing a received concern. Missing inventory remains unknown; a resolved label without cited dated reviewer evidence remains uncleared. No resolution record is a new legal, capacity or exploitation determination by this package.

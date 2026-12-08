@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Private-fund accounting and carry reviewer"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Reconcile an explicitly supplied European whole-fund no-catchup distribution wat
 Use an aggregate LP pool, without GP invested-capital participation. Tier1 pays min(cash, unreturned LP capital) to LPs. Tier2 pays min(remaining cash, supplied accrued preferred entitlement) to LPs. Tier3 pays carry_fraction of remaining cash to GP and the remainder to LPs. Sum tiers and verify distributable cash-LP total-GP total=0. Show capital/preference unpaid after the distribution. Preferred accrual is supplied, never inferred from elapsed time or a headline hurdle. Contract-specific state must already reflect prior distributions and be independently reviewed.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Explicit response boundary
+
+Name `private-fund-capital-activity-reviewer` as the reconciled capital-activity input owner. Counsel/accounting owns interpreted LPA terms, and unsupported mechanics require a separately approved specialist engine; no fabricated engine result or payment instruction is allowed. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

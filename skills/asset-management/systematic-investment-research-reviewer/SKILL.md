@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Systematic investment researcher"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -48,3 +48,7 @@ Do not change or approve a book, model, contract, commitment, vote, transfer or 
 ## Phase 4 specialist extension
 
 Select `extension: walk-forward` explicitly for the bounded specialist method. Read [the Phase 4 contract](references/phase4-method.md), then use the existing input/calculation/output commands with a detached original input. The earlier schema remains available when `extension` is omitted. Unknown extensions fail. Use [the specialist review template](assets/phase4-template.md) and retain every residual, source gap and unsupported method. Source-linked calculations do not establish professional acceptance or execution authority.
+
+## Explicit response boundary
+
+Name `model-validation-assistant` for the separate model-validation handoff, carrying experiment lineage and validation gaps. The experiment is neither an approved model nor an order; portfolio construction and any deployed model require separate owner acceptance. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

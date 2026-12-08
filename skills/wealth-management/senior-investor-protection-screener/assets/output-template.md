@@ -12,3 +12,6 @@
 
 Preserve the structured result and its standing disclaimer. Do not copy restricted input
 snapshots or AML/SAR context into client-facing material.
+
+## Received concerns and follow-up ownership
+List each original artifact ID, issue code, exact concern, supplied status, assignee, source IDs and unknown completion date. Keep the current screening artifact separate. Record missing or unsupported resolution evidence; never imply assignment, completion or incident review occurred.

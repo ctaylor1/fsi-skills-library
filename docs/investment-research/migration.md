@@ -99,3 +99,17 @@ reconstruction. Issuer credit treats omitted/null nullable inputs consistently,
 withholds dependent metrics and reports partial coverage. Current canonical and
 bundled capability versions must match installed native metadata. Earlier phase,
 control-repair and evidence-reconciliation checkpoints remain byte unchanged.
+
+## November 5 workflow completion
+
+The original architecture roadmap distinguished installed methods from integrated
+workflow evidence. The [workflow completion checkpoint](workflow-completion-2026-11-05/README.md)
+adds explicit installed-library entrypoints for canonical-engine scenarios and
+event-driven research transitions. Existing native input/output contracts and the
+nine earlier reviewed adapters retain their original meaning. New workflow requests
+declare their dependencies and versions; a route plan alone never executes them.
+
+These workflows produce retained analytical candidates. Hypothetical credit
+sensitivities cannot become reported evidence, and announced event effects cannot
+replace observed financials. Earlier phase and repair checkpoints remain historical
+evidence and are not regenerated with these new versions.

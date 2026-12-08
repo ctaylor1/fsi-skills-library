@@ -66,14 +66,27 @@ def check():
     for name in phase3['adjacent_composition_owners']:
         if name not in paths or name in phase3['new_packages']:
             errors.append('Phase3 adjacent owner missing or duplicated: ' + name)
+    phase4 = json.loads((ROOT / 'catalog/compliance-financial-crime-phase4-capabilities.json').read_text())
+    if len(phase4['new_packages']) != 5 or len(phase4['expanded_packages']) != 1:
+        errors.append('Phase4 requires five distinct specialist packages and the existing market owner mode')
+    for name, scope in {**phase4['new_packages'], **phase4['expanded_packages']}.items():
+        capability = by_name.get(name, {})
+        if capability.get('support_status') != 'bounded-native' or capability.get('implementation_phase') != 4:
+            errors.append('Phase4 native scope missing: ' + name)
+        if not (ROOT / paths.get(name, 'missing') / 'scripts/test_phase4.py').exists():
+            errors.append('Phase4 domain regressions missing: ' + name)
+        if capability.get('path') != scope['path'] or capability.get('target_workflow') is not False:
+            errors.append('Phase4 extension must preserve the original 36-job target roadmap: ' + name)
+    if phase4['expanded_packages'].get('market-surveillance-alert-investigator', {}).get('mode') != 'source_bound':
+        errors.append('Capital Markets source-bound mode must remain explicit')
     migration_doc = json.loads((ROOT / 'catalog/compliance-financial-crime-migrations.json').read_text())
     scope_migrations = migration_doc.get('phase2_scope_migrations', [])
     if len(scope_migrations) != 1 or scope_migrations[0].get('new_primary') != 'financial-promotion-reviewer' or migration_doc.get('pending_migrations'):
         errors.append('external promotion ownership migration missing')
     routes = json.loads((ROOT / 'skills/compliance-financial-crime/compliance-financial-crime-router/references/routes.json').read_text())['routes']
-    expected_routes = 27 + len(phase2['additional_router_intents']) + len(phase3['additional_router_intents'])
+    expected_routes = 27 + len(phase2['additional_router_intents']) + len(phase3['additional_router_intents']) + len(phase4['additional_router_intents'])
     if len(routes) != expected_routes or len({r['id'] for r in routes}) != expected_routes:
-        errors.append('27 original routes plus distinct Phase2/Phase3 direct intents required')
+        errors.append('27 original routes plus distinct Phase2/Phase3/Phase4 direct intents required')
     if not set(phase2['additional_router_intents']).issubset({r['id'] for r in routes}):
         errors.append('Phase2 direct workflow intents missing')
     if not (set(phase2['new_packages']) | set(phase2['expanded_packages'])).issubset({r['primary']['name'] for r in routes}):
@@ -82,6 +95,10 @@ def check():
         errors.append('Phase3 direct workflow intents missing')
     if not set(phase3['new_packages']).issubset({r['primary']['name'] for r in routes}):
         errors.append('Phase3 native package lacks a direct primary-owner route')
+    if not set(phase4['additional_router_intents']).issubset({r['id'] for r in routes}):
+        errors.append('Phase4 direct workflow intents missing')
+    if not (set(phase4['new_packages']) | set(phase4['expanded_packages'])).issubset({r['primary']['name'] for r in routes}):
+        errors.append('Phase4 specialist lacks a direct primary-owner route')
     for route in routes:
         for target in [route['primary']] + route['supporting']:
             if target['name'] in by_name and any(target.get(k) != by_name[target['name']][k] for k in ('path', 'support_status', 'implementation_scope')):

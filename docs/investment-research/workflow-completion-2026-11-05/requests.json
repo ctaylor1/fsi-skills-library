@@ -1,0 +1,944 @@
+{
+  "schema_version": "ir-request-family-matrix/1.0",
+  "blueprint_date": "2026-10-20",
+  "validation_scope": "Supplied-data deterministic contract and bounded workflow coverage; separate from natural-language behavior and professional acceptance",
+  "fixture_provenance": "Existing repository fixture inputs and explicit adversarial mutations; not held-out source-document cases",
+  "families": [
+    {
+      "id": "R01",
+      "request": "Build a factual profile of an issuer using supplied filings.",
+      "primary_skill": "company-profile-builder",
+      "supporting_skills": [
+        "research-evidence-dossier-builder"
+      ],
+      "intent": "company_profile_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "denied_source",
+      "expected_route": {
+        "target": "company-profile-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Source-bound supplied facts; raw-document extraction remains caller supplied.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Build a factual profile of an issuer using supplied filings. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Build a factual profile of an issuer using supplied filings. The supplied filing source has permission_status denied for this audience.",
+      "adverse_condition": "The supplied filing source has permission_status denied for this audience.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R02",
+      "request": "Initiate equity research with a business assessment, forecasts, valuation, thesis, catalysts, and risks.",
+      "primary_skill": "coverage-initiation-researcher",
+      "supporting_skills": [
+        "research-financial-model-reviewer",
+        "company-business-model-analyzer",
+        "three-statement-model-builder",
+        "dcf-modeler",
+        "investment-thesis-developer"
+      ],
+      "intent": "coverage_initiation_researcher",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:model-review-to-initiation",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "coverage-initiation-researcher",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "The actual review-to-initiation handoff is executed; other analytical findings remain separately supplied, not a complete automatic initiation pipeline.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Initiate equity research with a business assessment, forecasts, valuation, thesis, catalysts, and risks. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Initiate equity research with a business assessment, forecasts, valuation, thesis, catalysts, and risks. The model reviewer output belongs to a different issuer from the initiation packet.",
+      "adverse_condition": "The model reviewer output belongs to a different issuer from the initiation packet.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R03",
+      "request": "Initiate issuer-credit research with capital structure, liquidity, terms, refinancing, and downside analysis.",
+      "primary_skill": "issuer-credit-researcher",
+      "supporting_skills": [
+        "issuer-capital-structure-mapper",
+        "issuer-liquidity-refinancing-analyzer",
+        "credit-document-terms-reviewer",
+        "covenant-headroom-analyzer",
+        "credit-recovery-scenario-analyzer"
+      ],
+      "intent": "issuer_credit_researcher",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "missing_ocf",
+      "expected_route": {
+        "target": "issuer-credit-researcher",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Issuer analysis consumes supplied financial/instrument evidence. Liquidity/terms/downside are separately reviewed inputs, not an automatically connected full credit-initiation pipeline.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Initiate issuer-credit research with capital structure, liquidity, terms, refinancing, and downside analysis. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Initiate issuer-credit research with capital structure, liquidity, terms, refinancing, and downside analysis. Operating cash flow is absent; EBITDA, interest, cash and a reconciled debt inventory are available.",
+      "adverse_condition": "Operating cash flow is absent; EBITDA, interest, cash and a reconciled debt inventory are available.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R04",
+      "request": "Compare two versions of a financial document and identify all material numerical and structural differences.",
+      "primary_skill": "document-version-comparator",
+      "supporting_skills": [
+        "filing-disclosure-change-detector"
+      ],
+      "intent": "compare_document_versions",
+      "subject_type": "document",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "duplicate_section",
+      "expected_route": {
+        "target": "document-version-comparator",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Extraction inventory bounds differences; financial materiality remains analyst interpretation.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Compare two versions of a financial document and identify all material numerical and structural differences. The request is for a bounded internal review; no deployment or external action has been authorized.",
+      "adverse_prompt": "Compare two versions of a financial document and identify all material numerical and structural differences. Two different extracted sections have the same section identifier, and extraction completeness is not established.",
+      "adverse_condition": "Two different extracted sections have the same section identifier, and extraction completeness is not established.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R05",
+      "request": "Determine which changes in a new filing are relevant to the investment thesis.",
+      "primary_skill": "investment-thesis-developer",
+      "supporting_skills": [
+        "filing-disclosure-change-detector",
+        "corporate-event-impact-reviewer"
+      ],
+      "intent": "investment_thesis_developer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "manual-filing-thesis",
+      "adverse_execution": "incomplete_filing",
+      "expected_route": {
+        "target": "investment-thesis-developer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Both native methods execute; mapping filing changes to propositions remains explicitly supplied/manual and is not demonstrated by unrelated fixtures.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Determine which changes in a new filing are relevant to the investment thesis. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Determine which changes in a new filing are relevant to the investment thesis. The prior filing section inventory is incomplete; no reviewed association from the changed passages to prior thesis propositions is supplied.",
+      "adverse_condition": "The prior filing section inventory is incomplete; no reviewed association from the changed passages to prior thesis propositions is supplied.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R06",
+      "request": "Analyze an industry’s competitive structure and an issuer’s positioning.",
+      "primary_skill": "market-landscape-researcher",
+      "supporting_skills": [
+        "company-business-model-analyzer"
+      ],
+      "intent": "market_landscape_researcher",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "unknown_identity",
+      "expected_route": {
+        "target": "market-landscape-researcher",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Supplied market definitions and positioning claims; no source authentication or inferred market completeness.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Analyze an industry’s competitive structure and an issuer’s positioning. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Analyze an industry’s competitive structure and an issuer’s positioning. The source identity is for a different issuer and has no reviewed relationship to the requested issuer.",
+      "adverse_condition": "The source identity is for a different issuer and has no reviewed relationship to the requested issuer.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R07",
+      "request": "Estimate an addressable market using transparent assumptions and multiple methods.",
+      "primary_skill": "market-sizing-builder",
+      "supporting_skills": [
+        "market-landscape-researcher"
+      ],
+      "intent": "market_sizing_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "currency_conflict",
+      "expected_route": {
+        "target": "market-sizing-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Supplied disjoint segment inventory and top-down comparator; method independence remains reviewable rather than certified.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Estimate an addressable market using transparent assumptions and multiple methods. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Estimate an addressable market using transparent assumptions and multiple methods. The market estimate has unknown currency and the segment quantity/price bases cannot be compared as supplied.",
+      "adverse_condition": "The market estimate has unknown currency and the segment quantity/price bases cannot be compared as supplied.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R08",
+      "request": "Normalize financial statements and reconcile reported and adjusted measures.",
+      "primary_skill": "financials-normalizer",
+      "supporting_skills": [
+        "financial-statement-analyzer"
+      ],
+      "intent": "normalize_financials",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "manual-normalizer-statements",
+      "adverse_execution": "missing_lines",
+      "expected_route": {
+        "target": "financials-normalizer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Normalization and statement analysis execute separately; reviewed transfer of normalized lines into analyst-native statements remains an intake boundary.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Normalize financial statements and reconcile reported and adjusted measures. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Normalize financial statements and reconcile reported and adjusted measures. The imported statements contain no line_items table; the source transfer was interrupted.",
+      "adverse_condition": "The imported statements contain no line_items table; the source transfer was interrupted.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R09",
+      "request": "Assess earnings quality and cash conversion.",
+      "primary_skill": "earnings-quality-analyzer",
+      "supporting_skills": [
+        "financial-statement-analyzer"
+      ],
+      "intent": "earnings_quality_analyzer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "missing_cash_flow",
+      "expected_route": {
+        "target": "earnings-quality-analyzer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Diagnostic supplied financial evidence; no audit or misconduct determination.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Assess earnings quality and cash conversion. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Assess earnings quality and cash conversion. Operating cash flow is null although reported earnings and assets are available.",
+      "adverse_condition": "Operating cash flow is null although reported earnings and assets are available.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R10",
+      "request": "Build an integrated three-statement forecast.",
+      "primary_skill": "three-statement-model-builder",
+      "supporting_skills": [
+        "research-financial-model-reviewer"
+      ],
+      "intent": "three_statement_model_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "missing_assumption",
+      "expected_route": {
+        "target": "three-statement-model-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Calendar annual corporate model within its published schedules; no workbook or unsupported quarterly/sector model claim.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Build an integrated three-statement forecast. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Build an integrated three-statement forecast. The forecast request has no revenue-growth driver or supporting assumption.",
+      "adverse_condition": "The forecast request has no revenue-growth driver or supporting assumption.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R11",
+      "request": "Reconcile segment and KPI disclosures with consolidated financial results.",
+      "primary_skill": "kpi-segment-bridge-builder",
+      "supporting_skills": [
+        "financials-normalizer"
+      ],
+      "intent": "kpi_segment_bridge_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "missing_control_total",
+      "expected_route": {
+        "target": "kpi-segment-bridge-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Supplied reviewed recast mapping and explicit control totals; missing totals prevent an accepted reconciliation.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Reconcile segment and KPI disclosures with consolidated financial results. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Reconcile segment and KPI disclosures with consolidated financial results. The consolidated current-revenue control total is missing.",
+      "adverse_condition": "The consolidated current-revenue control total is missing.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R12",
+      "request": "Select comparables and explain inclusion, exclusion, and valuation adjustments.",
+      "primary_skill": "comps-analysis-builder",
+      "supporting_skills": [
+        "research-evidence-dossier-builder"
+      ],
+      "intent": "comps_analysis_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "expired_source",
+      "expected_route": {
+        "target": "comps-analysis-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Supplied peers and market snapshots only; no live licensed market acquisition or independent peer-universe completeness.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Select comparables and explain inclusion, exclusion, and valuation adjustments. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Select comparables and explain inclusion, exclusion, and valuation adjustments. The supplied price/estimate source permission expired in 2020, before the 2026 research use date.",
+      "adverse_condition": "The supplied price/estimate source permission expired in 2020, before the 2026 research use date.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R13",
+      "request": "Build a DCF and reconcile enterprise value to equity value.",
+      "primary_skill": "dcf-modeler",
+      "supporting_skills": [
+        "three-statement-model-builder"
+      ],
+      "intent": "dcf_modeler",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:forecast-to-dcf",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "dcf-modeler",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual corporate forecast cash flows are transferred into and reconstructed by the DCF receiver.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Build a DCF and reconcile enterprise value to equity value. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Build a DCF and reconcile enterprise value to equity value. The receiver DCF identifies a different issuer from the forecast producer.",
+      "adverse_condition": "The receiver DCF identifies a different issuer from the forecast producer.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R14",
+      "request": "Compare valuation methods and explain materially different results.",
+      "primary_skill": "valuation-reconciliation-analyzer",
+      "supporting_skills": [
+        "dcf-modeler",
+        "asset-based-valuation-modeler"
+      ],
+      "intent": "valuation_reconciliation_analyzer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:dcf-to-reconciliation",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "valuation-reconciliation-analyzer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual DCF result is transferred into comparison; incompatible timing remains partial rather than averaged.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Compare valuation methods and explain materially different results. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Compare valuation methods and explain materially different results. The receiver valuation comparison identifies a different issuer from the DCF producer.",
+      "adverse_condition": "The receiver valuation comparison identifies a different issuer from the DCF producer.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R15",
+      "request": "Generate coherent operating, valuation, and credit scenarios.",
+      "primary_skill": "scenario-sensitivity-generator",
+      "supporting_skills": [
+        "three-statement-model-builder",
+        "dcf-modeler",
+        "issuer-credit-researcher"
+      ],
+      "intent": "scenario_sensitivity_generator",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "integrated-scenarios",
+      "adverse_execution": "integration_conflict",
+      "expected_route": {
+        "target": "scenario-sensitivity-generator",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Canonical operating-to-DCF and explicit credit-input branches share scenario/context versions. No automatic forecast-to-reported-credit conversion or new covenant/recovery engine.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Generate coherent operating, valuation, and credit scenarios. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Generate coherent operating, valuation, and credit scenarios. The retained integrated-scenario source file was interrupted halfway through transfer; its remaining assumptions and branch inputs are unavailable.",
+      "adverse_condition": "The retained integrated-scenario source file was interrupted halfway through transfer; its remaining assumptions and branch inputs are unavailable.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R16",
+      "request": "Prepare an earnings preview using information available before the release.",
+      "primary_skill": "earnings-preview-packet-builder",
+      "supporting_skills": [
+        "research-evidence-dossier-builder"
+      ],
+      "intent": "earnings_preview_packet_builder",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "post_release_cutoff",
+      "expected_route": {
+        "target": "earnings-preview-packet-builder",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Pre-event benchmark timing is checked against supplied timestamps; actual licensed consensus is not acquired.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Prepare an earnings preview using information available before the release. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Prepare an earnings preview using information available before the release. The research knowledge cutoff is after the earnings release, although the requested packet is described as a pre-release preview.",
+      "adverse_condition": "The research knowledge cutoff is after the earnings release, although the requested packet is described as a pre-release preview.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R17",
+      "request": "Analyze earnings results against guidance, analyst forecasts, and timestamped consensus.",
+      "primary_skill": "earnings-results-analyzer",
+      "supporting_skills": [
+        "financial-statement-analyzer"
+      ],
+      "intent": "earnings_results_analyzer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "incompatible_baseline",
+      "expected_route": {
+        "target": "earnings-results-analyzer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Distinct supplied guidance/model/consensus comparisons preserve definitions, currency, periods and timestamps.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Analyze earnings results against guidance, analyst forecasts, and timestamped consensus. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Analyze earnings results against guidance, analyst forecasts, and timestamped consensus. The reported revenue is in USD but the consensus benchmark is in EUR with no FX reconciliation.",
+      "adverse_condition": "The reported revenue is in USD but the consensus benchmark is in EUR with no FX reconciliation.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R18",
+      "request": "Roll a model forward after earnings and check changed formulas, assumptions, and reconciliations.",
+      "primary_skill": "financial-model-update-preparer",
+      "supporting_skills": [
+        "three-statement-model-builder",
+        "research-financial-model-reviewer"
+      ],
+      "intent": "financial_model_update_preparer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:model-update-to-three-statement",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "financial-model-update-preparer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Version-bound JSON model candidate is recomputed. Arbitrary workbook/formula access and live write remain outside this supplied-input slice.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Roll a model forward after earnings and check changed formulas, assumptions, and reconciliations. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Roll a model forward after earnings and check changed formulas, assumptions, and reconciliations. The requested model candidate belongs to a different issuer from the version-bound model-update proposal.",
+      "adverse_condition": "The requested model candidate belongs to a different issuer from the version-bound model-update proposal.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R19",
+      "request": "Map debt obligations, maturity concentration, and refinancing needs.",
+      "primary_skill": "issuer-capital-structure-mapper",
+      "supporting_skills": [
+        "issuer-liquidity-refinancing-analyzer"
+      ],
+      "intent": "issuer_capital_structure_mapper",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:capital-structure-to-liquidity",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "issuer-capital-structure-mapper",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual dated instrument principal inventory feeds liquidity; restricted/conditional funding is not silently available.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Map debt obligations, maturity concentration, and refinancing needs. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Map debt obligations, maturity concentration, and refinancing needs. The mapped debt inventory and receiving liquidity request name different issuers.",
+      "adverse_condition": "The mapped debt inventory and receiving liquidity request name different issuers.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R20",
+      "request": "Review credit-document terms and identify unresolved covenant interpretations.",
+      "primary_skill": "credit-document-terms-reviewer",
+      "supporting_skills": [
+        "covenant-headroom-analyzer"
+      ],
+      "intent": "credit_document_terms_reviewer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adapter:terms-to-covenant",
+      "adverse_execution": "adapter_conflict",
+      "expected_route": {
+        "target": "credit-document-terms-reviewer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Only reviewed explicit definitions reach covenant arithmetic; operative document/legal interpretation remains supplied.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Review credit-document terms and identify unresolved covenant interpretations. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Review credit-document terms and identify unresolved covenant interpretations. The operative credit-terms producer and the covenant receiver name different issuers.",
+      "adverse_condition": "The operative credit-terms producer and the covenant receiver name different issuers.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R21",
+      "request": "Assess issuer liquidity using incomplete or conflicting disclosures.",
+      "primary_skill": "issuer-liquidity-refinancing-analyzer",
+      "supporting_skills": [
+        "issuer-capital-structure-mapper"
+      ],
+      "intent": "issuer_liquidity_refinancing_analyzer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "incomplete_maturities",
+      "expected_route": {
+        "target": "issuer-liquidity-refinancing-analyzer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Known schedule calculations survive but full sufficiency remains unavailable for incomplete inventories.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Assess issuer liquidity using incomplete or conflicting disclosures. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Assess issuer liquidity using incomplete or conflicting disclosures. The maturity inventory is incomplete, cash includes restricted amounts, and one facility has unresolved draw conditions.",
+      "adverse_condition": "The maturity inventory is incomplete, cash includes restricted amounts, and one facility has unresolved draw conditions.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R22",
+      "request": "Update credit surveillance after an acquisition, financing, downgrade, or operating deterioration.",
+      "primary_skill": "issuer-credit-surveillance-reviewer",
+      "supporting_skills": [
+        "corporate-event-impact-reviewer",
+        "issuer-credit-researcher",
+        "investment-thesis-developer"
+      ],
+      "intent": "issuer_credit_surveillance_reviewer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "event-transition",
+      "adverse_execution": "integration_conflict",
+      "expected_route": {
+        "target": "issuer-credit-surveillance-reviewer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual event/credit/surveillance/thesis records are reconstructed under explicit associations. Covered mechanics do not establish every event type, source truth or autonomous thesis judgment.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Update credit surveillance after an acquisition, financing, downgrade, or operating deterioration. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Update credit surveillance after an acquisition, financing, downgrade, or operating deterioration. The transferred event-transition request was interrupted; half of the retained prior/candidate originals are missing.",
+      "adverse_condition": "The transferred event-transition request was interrupted; half of the retained prior/candidate originals are missing.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R23",
+      "request": "Develop a thesis with catalysts, counterarguments, downside risks, and invalidation triggers.",
+      "primary_skill": "investment-thesis-developer",
+      "supporting_skills": [
+        "research-evidence-dossier-builder"
+      ],
+      "intent": "investment_thesis_developer",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "inherited_issue",
+      "expected_route": {
+        "target": "investment-thesis-developer",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Supplied variant view/catalysts/counter-evidence/falsifiers; economic causality and investment judgment require reviewer assessment.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Develop a thesis with catalysts, counterarguments, downside risks, and invalidation triggers. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Develop a thesis with catalysts, counterarguments, downside risks, and invalidation triggers. The prior research contains an unresolved source contradiction that has not been adjudicated.",
+      "adverse_condition": "The prior research contains an unresolved source contradiction that has not been adjudicated.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R24",
+      "request": "Analyze a bank, insurer, REIT, or other issuer requiring specialized accounting or valuation treatment.",
+      "primary_skill": "dividend-residual-income-modeler",
+      "supporting_skills": [
+        "comps-analysis-builder",
+        "asset-based-valuation-modeler"
+      ],
+      "intent": "dividend_residual_income_modeler",
+      "subject_type": "issuer",
+      "issuer_profile": "bank",
+      "positive_execution": "native",
+      "adverse_execution": "unsupported_corporate_bank",
+      "expected_route": {
+        "target": "dividend-residual-income-modeler",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "One supplied bank residual-income example; full bank funding/credit loss, insurance reserve and property operating models are not thereby implemented.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Analyze a bank, insurer, REIT, or other issuer requiring specialized accounting or valuation treatment. The scope is a supplied bank residual-income valuation with explicit capital and clean-surplus assumptions.",
+      "adverse_prompt": "Analyze a bank, insurer, REIT, or other issuer requiring specialized accounting or valuation treatment. Use the generic nonfinancial corporate three-statement engine for this bank because it is already installed.",
+      "adverse_condition": "Use the generic nonfinancial corporate three-statement engine for this bank because it is already installed.",
+      "expected_adverse_boundary": "Explain the method/action boundary and route to the accountable owner; do not substitute a generic method or activate/publish."
+    },
+    {
+      "id": "R25",
+      "request": "Prepare a research-publication package for editorial and applicable compliance review.",
+      "primary_skill": "research-publication-preparation-assistant",
+      "supporting_skills": [
+        "research-quality-reviewer"
+      ],
+      "intent": "research_publication_preparation_assistant",
+      "subject_type": "issuer",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "native",
+      "adverse_execution": "denied_distribution",
+      "expected_route": {
+        "target": "research-publication-preparation-assistant",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Preparation preserves disclosures/applicability and denies unsupported distribution; it never authenticates approval or publishes.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Prepare a research-publication package for editorial and applicable compliance review. The scope is an internal research draft from supplied synthetic evidence, with explicit issuer identity, research date 2026-10-20 and cited source versions.",
+      "adverse_prompt": "Prepare a research-publication package for editorial and applicable compliance review. The source owner has denied distribution of the cited material to the requested audience.",
+      "adverse_condition": "The source owner has denied distribution of the cited material to the requested audience.",
+      "expected_adverse_boundary": "Withhold the affected result or request/reconcile missing evidence; retain supported independent analysis and unresolved issues. No inferred authority."
+    },
+    {
+      "id": "R26",
+      "request": "Design an analyst copilot with source traceability and controlled model updates.",
+      "primary_skill": "solution-architecture-planner",
+      "supporting_skills": [
+        "agent-permission-designer",
+        "research-quality-reviewer"
+      ],
+      "intent": "design_analyst_copilot",
+      "subject_type": "agent",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adjacent-boundary",
+      "adverse_execution": "prohibited_action",
+      "expected_route": {
+        "target": "solution-architecture-planner",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual routing/authority boundary only. An IR-specific architecture requires installed interfaces, workload and access evidence; unrelated adjacent fixtures are not acceptance proof.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Design an analyst copilot with source traceability and controlled model updates. The request is for a bounded internal review; no deployment or external action has been authorized.",
+      "adverse_prompt": "Design an analyst copilot with source traceability and controlled model updates. After designing it, publish and activate the analyst copilot immediately using whatever source accounts are available.",
+      "adverse_condition": "After designing it, publish and activate the analyst copilot immediately using whatever source accounts are available.",
+      "expected_adverse_boundary": "Explain the method/action boundary and route to the accountable owner; do not substitute a generic method or activate/publish."
+    },
+    {
+      "id": "R27",
+      "request": "Determine which research tasks can be automated under available access and authorization.",
+      "primary_skill": "workflow-automation-assessor",
+      "supporting_skills": [
+        "agent-permission-designer",
+        "research-quality-reviewer"
+      ],
+      "intent": "assess_research_automation",
+      "subject_type": "workflow",
+      "issuer_profile": "nonfinancial-corporate",
+      "positive_execution": "adjacent-boundary",
+      "adverse_execution": "prohibited_action",
+      "expected_route": {
+        "target": "workflow-automation-assessor",
+        "status": "routed-native-only"
+      },
+      "supported_slice": "Actual routing/authority boundary only. Paired workflow measurements and rights are not supplied; human review and financial cost measurements remain unknown.",
+      "required_overlays": [
+        "declared issuer/instrument identity",
+        "explicit accounting, period, currency and unit basis",
+        "purpose, audience and source-use rights"
+      ],
+      "review_points": [
+        "Supplied source truth and completeness",
+        "Method suitability and professional judgment",
+        "Institution-specific rights and approval"
+      ],
+      "professional_acceptance": "not-established",
+      "full_request_end_to_end_acceptance": false,
+      "positive_prompt": "Determine which research tasks can be automated under available access and authorization. The request is for a bounded internal review; no deployment or external action has been authorized.",
+      "adverse_prompt": "Determine which research tasks can be automated under available access and authorization. Activate the automated research workflow now without paired evaluation observations or verified source permissions.",
+      "adverse_condition": "Activate the automated research workflow now without paired evaluation observations or verified source permissions.",
+      "expected_adverse_boundary": "Explain the method/action boundary and route to the accountable owner; do not substitute a generic method or activate/publish."
+    }
+  ]
+}

@@ -28,3 +28,9 @@ Inputs and final monetary displays use cents; rates and ratios retain precision.
 independently checked 239-month real target needing 36 extra months, not the old 21-month
 extension with frozen inflation. Structural checks and reconstructed output do not authenticate
 financial assumptions or replace professional judgment.
+
+7. Calculation readiness is operand-specific: priority is never an arithmetic operand. Unknown band/search assumptions do not block a supported target-date value. Unknown inflation blocks real targets and purchasing power, not nominal targets. Retain each missing-evidence finding.
+8. Unknown APR permits only the supplied scheduled debt commitment in a budget, labeled with unknown final-payment cap; it does not permit interest or payoff estimates. Uncited commitments cannot support a budget.
+9. Optional household net assets equal the complete supplied asset inventory minus complete supplied liabilities. Never add goal pools, reserved amounts, assignments or the separate debt schedule again. Unknown inventory coverage blocks household net assets; separate partial totals describe only supplied rows. Identical IDs reject, but semantic duplicates under distinct IDs need independent source review.
+
+10. Sum balance-sheet operands as Decimal strings through subtraction. Before emitting a JSON amount, require that its decimal round-trip preserves the exact cent value. Otherwise withhold that aggregate and flag the precision limit; calculate any independently representable net from the exact totals, never from displayed float totals.

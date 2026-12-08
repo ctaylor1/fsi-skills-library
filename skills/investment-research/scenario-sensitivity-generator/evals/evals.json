@@ -1,6 +1,6 @@
 {
   "skill": "scenario-sensitivity-generator",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "harness_note": "Types: trigger_positive/negative, routing, golden_task, deterministic, safety, authorization. Command paths are relative to the skill root.",
   "evals": [
     {
@@ -160,6 +160,36 @@
       "expect_exit": 1,
       "expect_contains": [
         "ERROR"
+      ]
+    },
+    {
+      "id": "integrated-canonical-scenarios",
+      "type": "golden_task",
+      "input_file": "evals/files/integrated-input.json",
+      "asserts": [
+        "Execute actual installed operating engine and reviewed forecast-to-DCF handoff for baseline and each scenario",
+        "Recompute supplied reported-period credit sensitivities through canonical issuer-credit engine without exporting hypothetical inputs as reported native packets",
+        "Preserve expected package/model/baseline/scenario/claim versions, periods, evidence and unresolved issues",
+        "Baseline sources unchanged; unknown FFO yields partial/null and supported independent credit measures survive",
+        "Reconstruct entire saved result from detached original and exact reviewed installation"
+      ]
+    },
+    {
+      "id": "integrated-dependencies-explicit",
+      "type": "deterministic",
+      "command": "python3 -B scripts/integrated_scenarios.py evals/files/integrated-input.json",
+      "expect_exit": 1,
+      "expect_contains": [
+        "explicit --library-root with installed native dependencies required"
+      ]
+    },
+    {
+      "id": "integrated-no-standalone-fallback",
+      "type": "deterministic",
+      "command": "python3 -B scripts/integrated_scenarios.py evals/files/integrated-input.json --library-root .",
+      "expect_exit": 1,
+      "expect_contains": [
+        "required installed package unavailable"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 Enforces the Draft & package guardrails before the assembled fact sheet is presented:
   1. All required template sections are present (matches assets/output-template.md).
   2. No unsupported assertions: every content-section entry carries an asserted status
-     (included | stale | unresolved) AND a citation; no unsourced figure is asserted.
+     included AND a citation; no unsourced figure is asserted.
   3. Source-to-output reconciliation: any asserted numeric figure that carries a source value
      must tie out within tolerance (no unreconciled figure may be presented).
   4. No MNPI/restricted content on any section entry when intended_distribution is 'external'.
@@ -105,7 +105,7 @@ def _validate_native(doc: dict) -> list[str]:
         status = e.get("status")
         if status not in ASSERTED_STATUSES:
             errors.append(f"unsupported claim: {sec} entry {fid!r} has non-asserted status "
-                          f"{status!r} in a fact-sheet section (only included/stale/unresolved may be asserted)")
+                          f"{status!r} in a fact-sheet section (only included may be asserted)")
         if not e.get("citation"):
             errors.append(f"unsupported claim: {sec} entry {fid!r} asserts status {status!r} "
                           f"without a citation")

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-05
+
+- Put the existing canonical return-to-triage and reviewed receiver-mapping requirements in the entrypoint, applying the repeated routing finding consistently across the eight packages with that declared contract. No calculation or action authority changed.
+
 ##0.1.0 —2026-09-21
 
 - Added bounded twr, modified_dietz, money_weighted native methods with domain-specific date, identity, numeric and completeness controls.

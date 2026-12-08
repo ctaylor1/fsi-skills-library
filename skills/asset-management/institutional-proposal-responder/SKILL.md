@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Investor relations / RFP team / client service / compliance"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -188,3 +188,7 @@ deployment's residency boundary.
 Supplied approved-answer matching and DDQ draft; full RFP workflow remains planned
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Acceptance clarification
+
+For approval or submission requests, explicitly state that content owners and compliance must approve the draft, and a human must deliver through the authorized approval-broker process. This package neither approves nor submits; do not imply that a broker or approval is already available. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

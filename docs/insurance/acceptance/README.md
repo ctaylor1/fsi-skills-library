@@ -112,6 +112,29 @@ passed. Inspect the actual states and unresolved issues.
 The domain SME, control/privacy/access owners, applicable legal/model specialists and
 operations/product owners retain their existing responsibilities. Reuse their native
 workflows and real source contracts. There is no new professional approval skill.
-External source-workbook reconciliation remains separate: regenerating the catalog
-from its current rows does not read or reconcile the external workbook. This phase
-adds neither regional rule defaults nor comprehensive health-payer functionality.
+Planning-workbook reconciliation is complete in
+[Phase 10](../phase10-validation/README.md): actual source bytes and approved changes
+reproduce the Insurance catalog, independently checked. The separate source-maintenance
+proposal was [applied to the original workbook on November 5, 2026](../workbook-maintenance-2026-11-05/README.md),
+with all 69 Insurance rows directly matched and all 395 effective catalog records
+reproduced from the installed workbook plus approved changes. Regenerating from
+current catalog rows alone is still not source reconciliation. This work adds neither
+regional rule defaults nor comprehensive health-payer functionality and does not fill
+institution-specific source or review gates. See the [closeout checklist](../IMPLEMENTATION-CLOSEOUT.md).
+
+For the separate prompt-only model observation workflow, see
+[behavioral evaluation](behavioral-evaluation.md). Its attributed review results can
+support an evaluation discussion; they do not fill institutional review gates or
+replace real source, practitioner, accessibility or performance evidence.
+
+The [empirical evaluation protocol](empirical-evaluation.md) and
+[empty run record](empirical-run-template.json) specify the actual sessions,
+measurement evidence and reviewer work needed for the four open specialist
+accessibility/performance evaluations. Prepared records do not supply observations
+or approvals.
+
+For machine-checkable coverage and exact calculations from supplied records, use
+the [empirical evidence checker](empirical-checker.md) and its separate
+[observation contract](empirical-observations-contract.md). It verifies record and
+file consistency; it does not authenticate sessions, reviewers or professional
+acceptance, or reinterpret the earlier human-maintained form as validated input.

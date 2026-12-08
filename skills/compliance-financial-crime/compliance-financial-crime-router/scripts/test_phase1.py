@@ -49,6 +49,12 @@ EXPECTED = {
     'case-quality': 'financial-crime-case-quality-reviewer',
     'data-reconciliation': 'data-quality-issue-investigator',
     'identity-data-adapter': 'solution-architecture-planner',
+    'cross-border-case': 'cross-border-financial-crime-case-reviewer',
+    'trade-proliferation-finance': 'trade-proliferation-finance-reviewer',
+    'correspondent-banking': 'correspondent-banking-risk-reviewer',
+    'digital-asset-financial-crime': 'digital-asset-financial-crime-reviewer',
+    'legal-arrangement-control': 'legal-arrangement-control-reviewer',
+    'market-surveillance-specialist': 'market-surveillance-alert-investigator',
 }
 
 
@@ -63,7 +69,7 @@ def request(intent='sanctions-match'):
 
 
 class RoutingTests(unittest.TestCase):
-    def test_all_41_routes_and_owners(self):
+    def test_all_47_routes_and_owners(self):
         self.assertEqual(set(EXPECTED), {r['id'] for r in routes()})
         for intent, owner in EXPECTED.items():
             with self.subTest(intent=intent):

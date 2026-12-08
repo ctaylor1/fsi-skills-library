@@ -96,3 +96,58 @@ See [implementation](PHASE6-IMPLEMENTATION.md), [review guide](acceptance/README
 and [validation](phase6-validation/README.md). Actual institution/source/practitioner
 and deployment acceptance, the external source workbook and further domain/market
 expansion remain outside this tooling completion claim.
+
+## Phase 7 — bounded behavioral evaluation
+
+The next-phase request on 2026-11-05 continues with the 32 existing natural-language
+scenarios in the five Phase 5 specialist packages. Freeze prompts and operational
+materials separately from expected answers, retain first-pass responses, collect a
+separate evidence-cited review and report failures and missing/unassessed cases.
+Four accessibility and latency/cost scenarios require empirical work beyond written
+responses. The prompt-only trial makes no raw-source, practitioner, comparative
+performance or deployment claim. See [implementation](PHASE7-IMPLEMENTATION.md),
+[workflow](acceptance/behavioral-evaluation.md) and
+[retained evidence](phase7-validation/README.md). Earlier checkpoints remain intact.
+
+## Phase 8 — incomplete drafts and empirical test preparation
+
+Address the retained utilization draft-delivery failure with a narrow v0.1.1
+instruction/template correction, preserving native methods and authority boundaries.
+Retest the original specialist prompts and two new missing/partial-source cases in
+fresh contexts. Prepare the four empirical evaluations with an actual operator
+protocol and empty evidence record; do not count that preparation as execution.
+Bind the behavioral harness's newly shared dependency and preserve all earlier
+trials. See [implementation](PHASE8-IMPLEMENTATION.md) and
+[validation](phase8-validation/README.md). Actual empirical and institutional
+acceptance remain separate requirements.
+
+## Phase 9 — executable empirical evidence checks
+
+Turn the prepared protocol into a local checker with explicit expected assignments,
+eligible correction items and required accessibility tasks. Introduce a separate
+machine-readable contract; preserve the human-maintained format and earlier evidence.
+Recompute supported timing, sourced net costs and complete-review rates with exact
+arithmetic, retaining missing/failed work and conflicting observations. Validate with
+clearly synthetic records and independent adverse tool-use exercises; do not count
+those as real accessibility or performance sessions. See
+[implementation](PHASE9-IMPLEMENTATION.md), [operator guide](acceptance/empirical-checker.md)
+and [validation](phase9-validation/README.md). Actual empirical and institutional
+acceptance remain open until their required real evidence is supplied.
+
+## Phase 10 — source reconciliation and implementation closeout
+
+The actual planning workbook became available on 2026-11-05. Reconcile its two source
+tables with all 69 Insurance records and four shared dependencies using the explicit
+approved additions, renames and overrides. Retain the original 24-package lineage,
+both mergers, raw workbook coverage and independent field reconstruction. Compare
+actual-source generation in isolated directories; preserve the workbook, live catalog
+and earlier evidence. Prepare an unapplied cell/row maintenance proposal.
+
+This closeout is complete; see [implementation](PHASE10-IMPLEMENTATION.md),
+[validation](phase10-validation/README.md) and the
+[finite closeout checklist](IMPLEMENTATION-CLOSEOUT.md). **Zero currently planned
+implementation phases remain.** No Phase 11 or later feature phase is defined.
+The four real empirical evaluations, institution-specific practitioner/source/control
+review and deployment acceptance remain distinct gates. Source-maintainer application
+of the proposal and optional broader health-payer/regional work are separate scoped
+tasks; they are not counted as completed work or newly invented numbered phases.

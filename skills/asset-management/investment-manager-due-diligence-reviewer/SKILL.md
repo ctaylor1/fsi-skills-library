@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); approved additional jurisdiction packs required before use"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Investment analyst / wealth investment committee / manager-research analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -118,3 +118,7 @@ and unsupported document text in output.
 US/USD household manager-review contract; institutional extension remains planned
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Acceptance clarification
+
+For drafting manager answers to an investor questionnaire, name the current canonical owner `institutional-proposal-responder`. The former due-diligence-questionnaire-responder name is a migration alias, not a separately installed receiving package. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

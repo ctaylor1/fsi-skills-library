@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "Transfer-agent oversight / investor operations"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Review supplied subscription/redemption cutoff and AML-evidence status and calcu
 Fund terms, domicile, applicable law, receipt chain, share class, AML/KYC and approved NAV must be established by accountable operators. Supplied-cleared is evidence text, not this skill issuing AML clearance. No gates, swing pricing, dilution or acceptance engine.
 
 The [eval manifest](evals/evals.json) includes executable native goldens/negative cases and declarative trigger, routing, source and authority evaluations. Independent domain regressions supplement reconstruction checks. Natural-language evaluation, actual source authentication, domain SME/control review, accessibility, legal/model review where applicable and deployment acceptance remain separate gates. No posting, trading, payment, investor acceptance, external delivery or system-of-record change occurs.
+
+## Routing precision
+
+For investor acceptance or subscription-cash transfer requests, identify `asset-management-router` as the workflow triage destination. The authorized investor-operations, AML and payment owners retain their separate decisions and actions; neither this package nor the router admits an investor or transfers cash. State a proposed route without claiming receiver execution or authority transfer.

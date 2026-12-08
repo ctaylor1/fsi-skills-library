@@ -90,3 +90,5 @@ Durable `factsheet_id`; each gap typed as `unsupported-claim`, `mnpi-exclusion`,
 reconcile-break, `identity-unresolved`, `stale-data`, `section-incomplete`,
 `disclosure-unsupported`, `disclosure-outstanding`, or `outstanding-approval`, with the required
 human action and (where a source exists) its citation.
+
+Nonrestricted stale and identity-unresolved open items retain fact_id and citation, and their citations remain in the source index. Their values never enter asserted sections. Summary stale/unresolved counts count those open items, not included content. Restricted external facts are excluded before all these fields and source ledgers.

@@ -1,6 +1,8 @@
 """Compare standalone liquidity alternatives and explicit rate/collateral stresses."""
 from datetime import timedelta
 
+from maturity import maturity_assessment, validate_maturity
+
 from wealth_contract import iso_date, make_output, nonempty
 from wealth_workflow import (add, base_errors, base_findings, cited, common_result, dec,
                             enum, money, number, rows, validate_result)
@@ -48,6 +50,7 @@ def validate(doc):
             errors.append('liquidation available_date must be current/future ISO date or null')
     loans = rows(doc, 'loan_options', errors, 'loan_id')
     for loan in loans:
+        validate_maturity(loan, doc, errors)
         for key in ('lender_reference', 'description'):
             if not nonempty(loan.get(key)):
                 errors.append('loan ' + key + ' is required')
@@ -176,6 +179,7 @@ def build(doc):
     for loan in doc['loan_options']:
         lid = loan['loan_id']
         cited(loan, doc, findings, lid)
+        maturity = maturity_assessment(loan, doc, findings)
         for key in ('draw_amount', 'existing_balance', 'credit_limit', 'upfront_fee', 'monthly_fee', 'annual_rate_pct', 'quote_date', 'quote_valid_until', 'funding_date'):
             if loan.get(key) is None:
                 add(findings, 'loan-data-gap', key + ' is unknown', lid)
@@ -240,9 +244,10 @@ def build(doc):
                     if budget is not None and dec(projection['monthly_budget_shortfall']) > 0:
                         add(findings, 'debt-service-gap', 'Modeled monthly facility service exceeds supplied household budget', sid)
                     balloon = dec(projection['balloon_within_horizon'])
-                    maturity = loan.get('maturity_funding')
-                    projection['maturity_funding_gap'] = None if maturity is None else money(max(balloon - dec(maturity), 0))
-                    if balloon > 0 and (maturity is None or balloon > dec(maturity)):
+                    scalar_funding = loan.get('maturity_funding')
+                    projection['maturity_funding_gap'] = None if scalar_funding is None else money(max(balloon - dec(scalar_funding), 0))
+                    projection['maturity_funding_gap_scope'] = 'Balloon inside projection only; legacy scalar diagnostic, not the separate dated maturity assessment.'
+                    if balloon > 0 and (scalar_funding is None or balloon > dec(scalar_funding)):
                         add(findings, 'maturity-funding-gap', 'Interest-only balloon within horizon lacks sufficient supplied repayment funding', sid)
             scenario_rows.append({'scenario': scenario, 'annual_rate_pct': None if rate is None else str(rate),
                                   'borrowing_base': None if borrowing_base is None else money(borrowing_base),
@@ -252,6 +257,7 @@ def build(doc):
         loans_out.append({'loan_id': lid, 'terms': loan, 'new_net_proceeds': None if net is None else money(net),
                           'funding_gap': None if net is None or needed is None else money(max(needed - net, 0)),
                           'opening_total_principal': None if principal is None else money(principal), 'scenarios': scenario_rows,
+                          'maturity_assessment': maturity,
                           'risk_notes': ['The lender may demand repayment independently of these scenarios.'] if loan['on_demand'] else [],
                           'apr': 'not-calculated; compare lender disclosures separately'})
     result = common_result(doc)

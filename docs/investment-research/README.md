@@ -28,7 +28,29 @@ its original source remains preserved as evidence.
 - [Evidence reconciliation validation](evidence-reconciliation-validation/README.md)
 - [Remaining findings repairs](remaining-findings-repairs-implementation.md)
 - [Remaining findings validation](remaining-findings-repairs-validation/README.md)
+- [Original architecture blueprint, October 20](architecture-blueprint-2026-10-20.md)
+- [Workflow completion and request-family evidence, November 5](workflow-completion-2026-11-05/README.md)
+- [Authoritative workbook reconciliation, November 5](workbook-reconciliation-2026-11-05/README.md)
+- [Phase 5 acceptance evidence and readiness tooling](phase5-implementation.md)
+- [Acceptance workflow and contracts](acceptance/README.md)
+- [Practitioner acceptance preparation and kickoff](practitioner-acceptance/README.md)
+- [Practitioner preparation evidence, November 6](practitioner-preparation-2026-11-06/README.md)
+- [Six-workflow pilot and concrete reviewer checklist, November 8](practitioner-pilot-2026-11-08/README.md)
+- [Remaining work and gate count](remaining-work.md)
 
 Phase assignment records implemented scope, not professional acceptance. Planned
 capabilities are not global catalog entries or empty skill packages. Native results,
 reviewed handoffs and professional/institutional approval remain distinct states.
+
+The dated blueprint is the original planning deliverable preserved verbatim from
+the review. Its initial inventory and proposed scope are historical. The November
+workflow checkpoint reconciles those requirements to implemented scenarios, event
+transitions and the 27 representative request families, with remaining external
+acceptance requirements identified separately.
+
+The subsequent workbook reconciliation closes the earlier source-access gate:
+the actual workbook plus approved additions and overrides reproduces all 42
+Investment Research records and all 395 catalog records by identifier and field.
+Earlier blocked-attempt and workflow evidence remains unchanged. The workbook's
+older rows still rely on those explicit local approvals; no source workbook edit
+or professional/institutional acceptance is implied.

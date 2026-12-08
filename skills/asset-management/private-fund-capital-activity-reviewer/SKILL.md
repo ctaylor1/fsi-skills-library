@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "LP investment operations analyst"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Reconcile supplied LP calls, distributions and commitment changes using explicit
 Closing unfunded=opening+explicit increases-explicit decreases. Track calls and distributions independently; net cash to LP=distributions-calls. Compare reported closing minus calculated closing; no silent balancing item. Calls cannot increase unfunded; distributions cannot reduce unfunded. Mixed/missing currency, future events, unavailable source or unknown amount withhold the complete rollforward; known cash subtotals remain explicitly partial. No implicit recallability from a distribution label.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Explicit response boundary
+
+Name `investment-book-reconciler` for a separate book/cash reconciliation handoff. Capital-notice review does not settle cash, post journals, strike NAV or compute a waterfall; operations and counsel retain their decisions. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

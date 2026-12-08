@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- Clarify the observed boundary, canonical routing or full-period evidence requirement at the entrypoint; retain the original acceptance observations.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

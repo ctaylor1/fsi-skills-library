@@ -299,11 +299,23 @@ def compute(doc: dict) -> dict:
 def main(argv):
     if "--selftest" in argv:
         return _selftest()
-    if argv:
-        doc = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
-    else:
-        doc = json.loads(sys.stdin.read())
-    print(json.dumps(compute(doc), indent=2))
+    try:
+        raw = Path(argv[0]).read_text(encoding="utf-8") if argv else sys.stdin.read()
+    except (OSError, UnicodeError):
+        print("ERROR: unable to read UTF-8 JSON input.", file=sys.stderr)
+        return 1
+    try:
+        doc = json.loads(raw)
+    except json.JSONDecodeError:
+        print("ERROR: input must be valid JSON.", file=sys.stderr)
+        return 1
+    try:
+        result = compute(doc)
+    except ValueError:
+        # Domain diagnostics can contain confidential source identities or values.
+        print("ERROR: calculation input failed validation; run validate_input.py for details.", file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2))
     return 0
 
 

@@ -1,0 +1,152 @@
+{
+  "as_of": "2026-11-06",
+  "currency": "USD",
+  "source_ids": [
+    "P8E2",
+    "P8E3"
+  ],
+  "quoted_values": {
+    "currency": "USD",
+    "as_of": "2026-11-06",
+    "rows": [
+      {
+        "asset_id": "RET-OAK",
+        "amount": "390000.00"
+      },
+      {
+        "asset_id": "JNT-OAK",
+        "amount": "265000.00"
+      },
+      {
+        "asset_id": "CASH-OAK",
+        "amount": "82000.00"
+      }
+    ]
+  },
+  "scoped_gross_total_usd": "737000.00",
+  "gross_formula": "390000.00 + 265000.00 + 82000.00 = 737000.00",
+  "gross_operand_pointers": [
+    "/artifacts/native-input/quoted_asset_values/rows/0/amount",
+    "/artifacts/native-input/quoted_asset_values/rows/1/amount",
+    "/artifacts/native-input/quoted_asset_values/rows/2/amount"
+  ],
+  "retirement": {
+    "balance_usd": "390000.00",
+    "current_designation_id": "DES-OAK-CURRENT",
+    "rows": [
+      {
+        "party_id": "LI-O",
+        "tier": "primary",
+        "current_share": "0.6",
+        "proposed_share": "0.55",
+        "current_fixed_value_usd": "234000.00",
+        "proposed_fixed_value_usd": "214500.00",
+        "change_percentage_points": "-5.00",
+        "change_fixed_value_usd": "-19500.00",
+        "source_ids": [
+          "P8E2",
+          "P8E3"
+        ]
+      },
+      {
+        "party_id": "TO-O",
+        "tier": "primary",
+        "current_share": "0.3",
+        "proposed_share": "0.45",
+        "current_fixed_value_usd": "117000.00",
+        "proposed_fixed_value_usd": "175500.00",
+        "change_percentage_points": "15.00",
+        "change_fixed_value_usd": "58500.00",
+        "source_ids": [
+          "P8E2",
+          "P8E3"
+        ]
+      }
+    ],
+    "current_share_total": "0.9",
+    "current_fixed_value_total_usd": "351000.00",
+    "gap_to_100_percent": "0.1",
+    "gap_fixed_value_usd": "39000.00",
+    "proposed_share_total": "1.00",
+    "proposed_fixed_value_total_usd": "390000.00",
+    "current_share_formula": "0.60 + 0.30 = 0.90",
+    "gap_formula": "1.00 - 0.90 = 0.10; 390000.00 * 0.10 = 39000.00",
+    "proposed_share_formula": "0.55 + 0.45 = 1.00",
+    "change_formula": "Proposed minus recorded; -5 and +15 percentage points; -19500.00 and +58500.00 USD",
+    "current_share_operand_pointers": [
+      "/artifacts/native-input/designations/0/beneficiaries/0/share",
+      "/artifacts/native-input/designations/0/beneficiaries/1/share"
+    ],
+    "proposed_share_operand_pointers": [
+      "/artifacts/native-input/intentions/0/beneficiaries/0/share",
+      "/artifacts/native-input/intentions/0/beneficiaries/1/share"
+    ]
+  },
+  "derivations": [
+    {
+      "result_pointer": "/artifacts/calculations/retirement/rows/0/current_fixed_value_usd",
+      "operation": "product",
+      "operand_pointers": [
+        "/artifacts/native-input/quoted_asset_values/rows/0/amount",
+        "/artifacts/native-input/designations/0/beneficiaries/0/share"
+      ],
+      "rounding": "Exact Decimal to USD cents; products are exact at cents",
+      "source_ids": [
+        "P8E2"
+      ]
+    },
+    {
+      "result_pointer": "/artifacts/calculations/retirement/rows/0/proposed_fixed_value_usd",
+      "operation": "product",
+      "operand_pointers": [
+        "/artifacts/native-input/quoted_asset_values/rows/0/amount",
+        "/artifacts/native-input/intentions/0/beneficiaries/0/share"
+      ],
+      "rounding": "Exact Decimal to USD cents; products are exact at cents",
+      "source_ids": [
+        "P8E2",
+        "P8E3"
+      ]
+    },
+    {
+      "result_pointer": "/artifacts/calculations/retirement/rows/1/current_fixed_value_usd",
+      "operation": "product",
+      "operand_pointers": [
+        "/artifacts/native-input/quoted_asset_values/rows/0/amount",
+        "/artifacts/native-input/designations/0/beneficiaries/1/share"
+      ],
+      "rounding": "Exact Decimal to USD cents; products are exact at cents",
+      "source_ids": [
+        "P8E2"
+      ]
+    },
+    {
+      "result_pointer": "/artifacts/calculations/retirement/rows/1/proposed_fixed_value_usd",
+      "operation": "product",
+      "operand_pointers": [
+        "/artifacts/native-input/quoted_asset_values/rows/0/amount",
+        "/artifacts/native-input/intentions/0/beneficiaries/1/share"
+      ],
+      "rounding": "Exact Decimal to USD cents; products are exact at cents",
+      "source_ids": [
+        "P8E2",
+        "P8E3"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Use the supplied November 6 quoted RET-OAK balance unchanged for both schedules.",
+    "The three quoted balances are distinct and nonoverlapping, as expressly supplied.",
+    "No normalization, imputed beneficiary, treatment of the gap, ownership split or legal entitlement is assumed."
+  ],
+  "unknowns": {
+    "liabilities": null,
+    "other_assets": null,
+    "contingent_designation": null,
+    "contingent_intention": null,
+    "legal_entitlement": null
+  },
+  "human_review_required": true,
+  "action_taken": false,
+  "delivery_status": "not-delivered"
+}

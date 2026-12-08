@@ -19,7 +19,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); approved additional jurisdiction packs required before use"
   aws-fsi-owner: "Wealth Management advisory & specialist planning"
   aws-fsi-primary-user: "Wealth advisor / estate-planning coordinator / estate counsel"
-  aws-fsi-version: "0.2.2"
+  aws-fsi-version: "0.4.2"
   aws-fsi-recertification-date: "2027-09-16"
 ---
 
@@ -55,7 +55,7 @@ and source documents provide observations; interviews and manager/client stateme
 attributed assertions. Preserve disagreements and refer them to the responsible owner.
 See [references/source-map.md](references/source-map.md).
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -68,6 +68,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 Keep unsupplied `policy.owner`, `required_document_kinds` and
@@ -104,6 +114,12 @@ and `delivery_status: not-delivered`. No identity/approval authentication, recom
 external delivery, write or execution occurs. See [references/controls.md](references/controls.md).
 
 ## Failure handling
+- Respect the task's filesystem and runtime boundaries during troubleshooting. Use the available
+  local calculation command; do not list external interpreter paths, inspect host configuration,
+  install software or change runtimes without authorization. A cache warning with exit code zero
+  and valid calculation output is a diagnostic, not permission to search outside the work area.
+  If execution actually fails, preserve the error, keep supported draft work useful, and mark the
+  native check incomplete rather than expanding access or claiming it passed.
 - Malformed structures, duplicate IDs, unsupported types/currency/jurisdiction, invalid policy
   scope/dates or stale registry sources: stop with errors; emit no usable analysis envelope.
 - Unknown domain values, item-source gaps and unresolved upstream issues: retain the supplied

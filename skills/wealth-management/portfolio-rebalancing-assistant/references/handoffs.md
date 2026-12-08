@@ -36,3 +36,15 @@ When sending this artifact to investment-recommendation-evidence-reviewer, map e
 into its relevant check's unresolved_issues entry, using origin upstream-artifact and
 upstream_artifact {skill, artifact_id, input_hash} from this output, retaining the cited original facts.
 The receiving review must retain substantive blockers; no handoff authenticates approval or closure.
+
+## Lot bridge to tax review
+
+Carry the source account and lot IDs, before/sold/remaining quantities and unadjusted basis, quote
+dates, explicit allocations, linked trade-level fees/net results, modeled buy keys and every source
+dependency. Retain settlement and upstream lineage even when all lot arithmetic reconciles.
+The tax reviewer's input expects unit basis and a supplied tax term: establish those from the original
+lot and tax evidence, preserving unknown classification rather than inventing it to run that package.
+Do not turn modeled acquisitions into executed replacement purchases or custodian lots. Do not treat
+the new lot's acquisition notional as legally established tax basis, and never charge the same trade
+fee against each selected lot. Cross-account replacement inventory and final tax treatment require
+separate supplied evidence and professional review.

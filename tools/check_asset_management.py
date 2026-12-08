@@ -2,17 +2,58 @@
 """Check ownership, routing and approved migrations and Phase 2 foundations without changing files."""
 import argparse
 import json
+import re
 from pathlib import Path
+
 from resolve_skill import resolve
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def version_errors(root, catalog):
+    """Check installed AM metadata against the catalog without other-domain assumptions."""
+    errors = []
+    rows = {row['name']: row for row in catalog if row['category'] == 'Asset Management'}
+    for entry in sorted((root / 'skills/asset-management').glob('*/SKILL.md')):
+        name = entry.parent.name
+        frontmatter = entry.read_text(encoding='utf-8').split('---', 2)
+        metadata = frontmatter[1] if len(frontmatter) == 3 and not frontmatter[0].strip() else ''
+        versions = re.findall(r'^  aws-fsi-version:\s*[\'\"]?([0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?)[\'\"]?\s*$', metadata, re.MULTILINE)
+        if len(versions) != 1:
+            errors.append('missing or ambiguous installed AM version: ' + name)
+            continue
+        row = rows.get(name)
+        if row is None:
+            errors.append('installed AM package absent from AM catalog: ' + name)
+        elif not isinstance(row.get('version'), str) or not row['version'].strip():
+            errors.append('missing AM catalog version: ' + name)
+        elif row['version'] != versions[0]:
+            errors.append(f'AM version mismatch: {name} (installed {versions[0]}, catalog {row["version"]})')
+    return errors
+
+def handoff_evaluation_errors(root, canonical_names):
+    """Declared receiving packages must use installed canonical identities."""
+    errors = []
+    for path in sorted((root / 'skills/asset-management').glob('*/evals/evals.json')):
+        manifest = json.loads(path.read_text(encoding='utf-8'))
+        for collection in ('evals', 'planned_natural_language_evals'):
+            for case in manifest.get(collection, []):
+                if 'expect_handoff' in case:
+                    target = case['expect_handoff']
+                    # An explicit null is the existing negative-routing contract.
+                    if target is None:
+                        continue
+                    if not isinstance(target, str) or target not in canonical_names:
+                        errors.append(f'noncanonical AM evaluation handoff: {path.parents[1].name}/{case.get("id")} -> {target!r}')
+    return errors
+
 def check(scope_only=False):
     errors=[]
     catalog=json.loads((ROOT/'catalog/skills-catalog.json').read_text())['skills']
+    errors.extend(version_errors(ROOT, catalog))
     names={r['name'] for r in catalog}
     categories={r['name']:r['category'] for r in catalog}
     packages={p.parent.name:p.parent for p in (ROOT/'skills').glob('*/*/SKILL.md')}
+    errors.extend(handoff_evaluation_errors(ROOT, names & set(packages)))
     if scope_only:
         # Explicit domain-only check for independent work in a shared checkout.
         # Default/release validation below still requires the whole-library bijection.

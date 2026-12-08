@@ -12,6 +12,9 @@ COMPONENT_BREAK={'position':'quantity_break','price':'price_break','cash':'cash_
 PRICE_ROUTE='fund-valuation-oversight-reviewer'
 DISCLAIMER=('Tie-out and break packet only; NAV has not been struck, no price has been selected, and no accounting entry has been posted. All resolutions are PROPOSED and require fund-accountant review and authorized action in the systems of record.')
 
+def text(value):
+    return str(value) if value is not None else None
+
 def num(v):
     if v is None or isinstance(v,bool):raise ValueError('known numeric value required')
     literal=str(v).strip()
@@ -55,17 +58,23 @@ def _compute(doc):
         comp,identifier,currency,unit,sclass,basis=key;bl=sides['book'];vl=sides['verifier']
         if len(bl)>1 or len(vl)>1:
             gaps.append({'component':comp,'key':identifier,'reasons':['multiple rows at declared grain require upstream consolidation'],'line_ids':[r['line_id'] for r in bl+vl]});continue
-        bv=num(bl[0]['value']) if bl else Decimal(0);vv=num(vl[0]['value']) if vl else Decimal(0);diff=bv-vv
+        bv=num(bl[0]['value']) if bl else None;vv=num(vl[0]['value']) if vl else None
+        comparable=bool(bl and vl);diff=bv-vv if comparable else None
         tol=num(tolerances[comp])
         if tol<0:raise ValueError('negative tolerance')
-        within=bool(bl and vl) and abs(diff)<=tol
-        impact=Decimal(0) if within else diff
-        tolerated=diff if within else Decimal(0)
+        within=comparable and abs(diff)<=tol
+        impact=(Decimal(0) if within else diff) if comparable else None
+        tolerated=(diff if within else Decimal(0)) if comparable else None
         lineage=[f"{r['source']}:{r.get('source_ref')}@{r.get('as_of')}" for r in bl+vl]
+        if not comparable:
+            gaps.append({'component':comp,'key':identifier,'currency':currency,'unit':unit,
+                         'reasons':['book counterpart missing' if not bl else 'verifier counterpart missing'],
+                         'line_ids':[r['line_id'] for r in bl+vl]})
         controls.append({'component':comp,'key':identifier,'currency':currency,'unit':unit,'share_class':sclass,'position_basis':basis,
-                         'book_total':str(bv),'verifier_total':str(vv),'difference':str(diff),'breaks_impact_sum':str(impact),
-                         'within_tolerance_difference':str(tolerated),'residual':str(diff-impact-tolerated),'ties_out':True,'lineage':lineage})
-        reviewed.add(comp)
+                         'book_total':text(bv),'verifier_total':text(vv),'difference':text(diff),'breaks_impact_sum':text(impact),
+                         'within_tolerance_difference':text(tolerated),'residual':text(diff-impact-tolerated) if comparable else None,
+                         'ties_out':comparable,'lineage':lineage})
+        if comparable:reviewed.add(comp)
         if within:matched+=1;continue
         bid=f'BRK-{len(breaks)+1:04d}';btype=COMPONENT_BREAK[comp] if bl and vl else 'missing_record'
         resolution={'resolution_id':f'PRS-{len(breaks)+1:04d}','break_id':bid,'status':'PROPOSED',
@@ -74,18 +83,20 @@ def _compute(doc):
                     'recommended_action':'Review both source records and identify the supported cause before selecting any accounting correction.'}
         threshold=num(cfg.get('materiality',{}).get(comp,cfg.get('materiality',{}).get('default','100')))
         breaks.append({'break_id':bid,'type':btype,'component':comp,'key':identifier,'currency':currency,'unit':unit,
-                       'share_class':sclass,'impact':str(diff),'material':abs(diff)>=threshold,'lineage':lineage,
+                       'share_class':sclass,'impact':text(diff),'material':abs(diff)>=threshold if comparable else None,'lineage':lineage,
                        'requires_resolution':True,'proposed_resolution':resolution})
     fp=canonical_hash(doc);out={'tie_out_id':f"npt-{doc['fund']}-{doc.get('share_class') or 'NA'}-{doc['as_of']}-{fp[:8]}",
         'fund':doc['fund'],'share_class':doc.get('share_class'),'as_of':doc['as_of'],'base_currency':doc['base_currency'],
         'config_version':doc['config_version'],'input_fingerprint':fp,'not_evaluable':gaps,
         'effective_config':{'component_sources':sources,'tolerances':tolerances},
-        'tie_out':{'control_totals':controls,'residual':'0' if not gaps else None,'out_of_tolerance_count':len(breaks),'captured_break_count':len(breaks),
-                   'components_reconciled':sorted(reviewed),'expected_components':expected,'all_control_totals_tie':True,'ties_out':not gaps,
+        'tie_out':{'control_totals':controls,'residual':'0' if not gaps else None,'out_of_tolerance_count':sum(b['type']!='missing_record' for b in breaks),'captured_break_count':len(breaks),
+                   'components_reconciled':sorted(reviewed-{g['component'] for g in gaps}),'expected_components':expected,
+                   'all_control_totals_tie':bool(controls) and not gaps and all(c['ties_out'] for c in controls),'ties_out':not gaps,
                    'status':'needs_data' if gaps else 'reconciled_with_breaks' if breaks else 'clean_tie_out'},
         'matched_count':matched,'breaks':breaks,'proposed_resolutions':[b['proposed_resolution'] for b in breaks],
         'summary':{'total_breaks':len(breaks),'by_type':{t:sum(b['type']==t for b in breaks) for t in sorted({b['type'] for b in breaks})},
-                   'material_breaks':sum(b['material'] for b in breaks),'resolutions_proposed':len(breaks),'price_breaks_routed':sum(b['component']=='price' for b in breaks)},'disclaimer':DISCLAIMER}
+                   'material_breaks':sum(b['material'] is True for b in breaks),'unknown_materiality_breaks':sum(b['material'] is None for b in breaks),
+                   'resolutions_proposed':len(breaks),'price_breaks_routed':sum(b['component']=='price' for b in breaks)},'disclaimer':DISCLAIMER}
     return attach_source(out,doc)
 
 def compute(doc):

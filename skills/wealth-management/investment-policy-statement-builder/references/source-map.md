@@ -50,7 +50,7 @@ adjudication. A bare resolved label cannot clear a finding. The complete invento
 Required top fields: `ips_id` nonempty, `revision` integer 1..100000,
 `supersedes_artifact_id` explicit null for revision 1 or a required prior artifact ID for revision >1,
 `template`, and `mandate`. Template is `{template_id, version, required_sections, source_ids}`;
-`required_sections` must equal the following 13 keys in order.
+`required_sections` is a source-supplied list of distinct section keys, in supplied order, or null when unknown. The 13 keys below define the local supported drafting outline, not a universal or firm-required policy. A documented subset or explicit empty list is accepted; unknown requirements yield needs-data. Unsupported supplied keys are preserved and flagged for template reconciliation. The local outline still identifies missing substantive draft content without claiming the firm required those sections.
 
 All blocks and every nested substantive row require `source_ids`. Required text must contain
 actual documented content, not merely a citation, a presence boolean or “TBD.”
@@ -68,7 +68,7 @@ actual documented content, not merely a citation, a presence boolean or “TBD.�
 | `allocation` | Nonempty rows `{asset_class, target_pct, min_pct, max_pct, benchmark, source_ids}`; percentages 0..100; asset classes unique after case/whitespace normalization |
 | `rebalancing` | `method`: calendar, threshold or hybrid; `frequency`, `tax_cost_constraints`, `exception_owner`; `threshold_percentage_points` in (0,100] required for threshold/hybrid |
 | `monitoring` | `portfolio_benchmark`, `frequency`, `owner`, nonempty unique string `review_triggers` |
-| `approvals` | Exactly one `{role, party_id, source_ids}` for advisor, supervisor and client; each party/role must match a governance assignment; optional status must be `pending` |
+| `approvals` | Null when assignments are unknown; for complete evidence, exactly one `{role, party_id, source_ids}` for advisor, supervisor and client. Each party/role must match a governance assignment; optional status must be `pending`. Explicit `[]` records no supplied assignments and remains `needs-data`; missing/null is never converted to `[]`. |
 | `disclosures` | Actual `text`, `version` |
 
 Supplied risk assessments and human governing constraint are preserved and attributed; this

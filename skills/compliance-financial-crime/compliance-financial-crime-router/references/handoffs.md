@@ -24,3 +24,5 @@ professional attestations and audit opinions remain with their designated humans
 trusted institutional processes. No catalog alias or router response supplies those.
 
 Phase3 adds explicit same-subject design-to-effectiveness and single-case investigation-to-QA [review projections](review-projection.md). No other cross-object or adjacent native conversion is implemented.
+
+Phase4 adds distinct specialist evidence owners for cross-border cases, trade/PF, correspondent relationships, digital assets and legal arrangements. Market source_bound mode remains with Capital Markets. Supplied sector/activity/entity/jurisdiction profiles are conditional methods; the router registers no automatic Phase4 cross-object or external-disclosure projection.

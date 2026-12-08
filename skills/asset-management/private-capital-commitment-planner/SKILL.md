@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Institutional private-capital allocator"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Roll forward caller-supplied LP call, distribution and new-commitment schedules 
 Cash closes at opening+distributions+other cash flow-calls. Unfunded closes at opening+new commitments+recallable reinstatement-calls. Liquidity headroom=cash-liquidity floor. New commitments create unfunded exposure rather than automatic cash movement. Negative cash headroom and calls beyond unfunded commitments are explicit scenario flags. Each supplied schedule remains an assumption; no economic growth, distribution timing, forecasting probability or probability-weighted recommendation is invented.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Explicit response boundary
+
+Name `institutional-investment-policy-builder` as the policy-input workflow owner. Commitment planning consumes reviewed policy objectives and constraints; it neither establishes the policy nor authorizes a commitment. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

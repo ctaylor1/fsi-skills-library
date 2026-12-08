@@ -23,9 +23,14 @@ REQUEST_SCHEMA = "wealth-audience-request-v1"
 PLAN_SCHEMA = "wealth-audience-plan-v1"
 PROJECTION_SCHEMA = "wealth-audience-projection-v1"
 RECEIPT_SCHEMA = "wealth-audience-receipt-v1"
+ACCESS_SCHEMA = "wealth-artifact-access-manifest-v1"
+ACCESS_RECEIPT_SCHEMA = "wealth-artifact-access-receipt-v1"
+ARTIFACT_CLASSES = frozenset({"recipient-draft", "working-input", "calculation-output", "diagnostic-receipt"})
+_SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 PUBLIC_FAILURE = "Draft unavailable: recipient and evidence checks require review."
 _GENERIC = {"all", "anyone", "everyone", "public", "internal", "staff", "team",
-            "reviewers", "internal-reviewers", "all-audiences", "*"}
+            "reviewers", "internal-reviewers", "all-audiences", "*",
+            "operator", "operators", "operator-only", "internal-only", "internal-team"}
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}\Z")
 _BAD_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]")
 
@@ -105,30 +110,8 @@ def _object(value, required, allowed, label, errors):
     return True
 
 
-def _validate(request, packet, plan):
-    errors = []
-    for name, doc in [("request", request), ("source_packet", packet), ("content_plan", plan)]:
-        try:
-            if not _json_shape(doc):
-                raise ValueError("not JSON")
-            canonical_bytes(doc)
-        except (ValueError, TypeError, OverflowError, RecursionError, UnicodeError):
-            errors.append(f"{name} must be finite serializable JSON")
-    if errors:
-        raise GateError(errors)
-
-    request_keys = {"schema_version", "request_id", "as_of", "recipient_ids"}
-    if not _object(request, request_keys, request_keys, "request", errors):
-        raise GateError(errors)
-    if request.get("schema_version") != REQUEST_SCHEMA:
-        errors.append("unsupported audience request schema")
-    if not _id(request.get("request_id")):
-        errors.append("request_id must be a concrete identifier")
-    if _date(request.get("as_of")) is None:
-        errors.append("request.as_of must be an ISO calendar date")
-    if not _unique_list(request.get("recipient_ids"), _id):
-        errors.append("recipient_ids must be nonempty unique exact person identifiers")
-
+def _packet_registry(packet, errors):
+    """Validate the shared detached permission registry without granting access."""
     packet_keys = {"schema_version", "packet_id", "recipients", "sources"}
     if not _object(packet, packet_keys, None, "source_packet", errors):
         raise GateError(errors)
@@ -150,11 +133,6 @@ def _validate(request, packet, plan):
                 errors.append(f"duplicate recipient_id: {rid}")
             else:
                 people.add(rid)
-    if _unique_list(request.get("recipient_ids"), _id):
-        for rid in request["recipient_ids"]:
-            if rid not in people:
-                errors.append(f"unknown requested recipient: {rid}")
-
     sources = {}
     if not isinstance(packet.get("sources"), list) or not packet["sources"]:
         errors.append("detached packet requires nonempty sources")
@@ -187,6 +165,41 @@ def _validate(request, packet, plan):
             start, end = _date(access.get("effective_date")), _date(access.get("valid_until"))
             if not start or not end or end < start:
                 errors.append(f"{label}.access needs an ordered ISO permission interval")
+    return sources, people
+
+
+def _finite_documents(documents):
+    errors = []
+    for name, doc in documents:
+        try:
+            if not _json_shape(doc):
+                raise ValueError("not JSON")
+            canonical_bytes(doc)
+        except (ValueError, TypeError, OverflowError, RecursionError, UnicodeError):
+            errors.append(f"{name} must be finite serializable JSON")
+    if errors:
+        raise GateError(errors)
+
+
+def _validate(request, packet, plan):
+    _finite_documents([("request", request), ("source_packet", packet), ("content_plan", plan)])
+    errors = []
+    request_keys = {"schema_version", "request_id", "as_of", "recipient_ids"}
+    if not _object(request, request_keys, request_keys, "request", errors):
+        raise GateError(errors)
+    if request.get("schema_version") != REQUEST_SCHEMA:
+        errors.append("unsupported audience request schema")
+    if not _id(request.get("request_id")):
+        errors.append("request_id must be a concrete identifier")
+    if _date(request.get("as_of")) is None:
+        errors.append("request.as_of must be an ISO calendar date")
+    if not _unique_list(request.get("recipient_ids"), _id):
+        errors.append("recipient_ids must be nonempty unique exact person identifiers")
+    sources, people = _packet_registry(packet, errors)
+    if _unique_list(request.get("recipient_ids"), _id):
+        for rid in request["recipient_ids"]:
+            if rid not in people:
+                errors.append(f"unknown requested recipient: {rid}")
 
     if not _object(plan, {"schema_version", "blocks"}, {"schema_version", "blocks"}, "content_plan", errors):
         raise GateError(errors)
@@ -352,6 +365,180 @@ def validate_rendered(request, source_packet, content_plan, rendered_bytes, rece
     except (ValueError, TypeError, OverflowError, RecursionError, UnicodeError):
         errors.append("receipt is not finite serializable JSON")
     return errors
+
+
+def check_artifact_access(manifest, source_packet, artifact_bytes):
+    """Check exact bytes and declared access for a complete working-file inventory.
+
+    The manifest and returned receipt are restricted control artifacts themselves.
+    Their people must be authorized for the full packet and every inventoried
+    artifact. This is declared permission validation, not identity authentication,
+    semantic source discovery, evidence review, filesystem enforcement or delivery.
+    """
+    _finite_documents([("access_manifest", manifest), ("source_packet", source_packet)])
+    errors = []
+    keys = {"schema_version", "manifest_id", "classification", "as_of",
+            "source_packet_sha256", "authorized_recipient_ids", "artifacts"}
+    if not _object(manifest, keys, keys, "access_manifest", errors):
+        raise GateError(errors)
+    if manifest.get("schema_version") != ACCESS_SCHEMA:
+        errors.append("unsupported artifact access manifest schema")
+    if manifest.get("classification") != "artifact-access-manifest":
+        errors.append("access manifest must declare its control-artifact classification")
+    if not _id(manifest.get("manifest_id")):
+        errors.append("manifest_id must be a concrete identifier")
+    as_of = _date(manifest.get("as_of"))
+    if as_of is None:
+        errors.append("access_manifest.as_of must be an ISO calendar date")
+    if manifest.get("source_packet_sha256") != digest(source_packet):
+        errors.append("access manifest does not bind the supplied source packet")
+    sources, people = _packet_registry(source_packet, errors)
+
+    def recipient_set(value, label):
+        if not _unique_list(value, _id):
+            errors.append(f"{label} requires nonempty unique exact person identifiers")
+            return set()
+        result = set(value)
+        if not result <= people:
+            errors.append(f"{label} contains unknown people {sorted(result - people)}")
+        return result
+
+    controls_people = recipient_set(manifest.get("authorized_recipient_ids"), "access_manifest")
+    rows = {}
+    row_people = {}
+    if not isinstance(manifest.get("artifacts"), list) or not manifest["artifacts"]:
+        errors.append("access manifest requires a nonempty artifact inventory")
+    else:
+        row_keys = {"artifact_id", "classification", "content_sha256", "authorized_recipient_ids",
+                    "source_ids", "depends_on_artifact_ids"}
+        for i, row in enumerate(manifest["artifacts"]):
+            label = f"artifacts[{i}]"
+            if not _object(row, row_keys, row_keys, label, errors):
+                continue
+            aid = row.get("artifact_id")
+            valid_id = _id(aid)
+            if not valid_id:
+                errors.append(f"{label}.artifact_id must be a concrete identifier")
+            elif aid in rows:
+                errors.append(f"duplicate artifact_id: {aid}")
+            else:
+                rows[aid] = row
+            classification = row.get("classification")
+            if not isinstance(classification, str) or classification not in ARTIFACT_CLASSES:
+                errors.append(f"{label}.classification is unsupported")
+            sha = row.get("content_sha256")
+            if not isinstance(sha, str) or not _SHA256.fullmatch(sha):
+                errors.append(f"{label}.content_sha256 must hash actual artifact bytes")
+            declared_people = recipient_set(row.get("authorized_recipient_ids"), label)
+            if valid_id:
+                row_people[aid] = declared_people
+            refs = row.get("source_ids")
+            if not _unique_list(refs, _id, allow_empty=True):
+                errors.append(f"{label}.source_ids must be an explicit unique list")
+            else:
+                if not set(refs) <= sources.keys():
+                    errors.append(f"{label} contains unknown source dependencies")
+                if classification == "diagnostic-receipt" and set(refs) != sources.keys():
+                    errors.append(f"{label}: diagnostic receipt must depend on every packet source")
+            if not _unique_list(row.get("depends_on_artifact_ids"), _id, allow_empty=True):
+                errors.append(f"{label}.depends_on_artifact_ids must be explicit unique identifiers")
+
+    if not isinstance(artifact_bytes, dict) or not all(_id(k) and isinstance(v, bytes)
+                                                     for k, v in artifact_bytes.items()):
+        errors.append("artifact_bytes must map exact artifact IDs to actual bytes")
+    elif set(artifact_bytes) != set(rows):
+        errors.append("actual artifact inventory differs from manifest inventory")
+    else:
+        for aid, row in rows.items():
+            if hashlib.sha256(artifact_bytes[aid]).hexdigest() != row.get("content_sha256"):
+                errors.append(f"artifact {aid} actual content hash differs from manifest")
+    if errors:
+        raise GateError(errors)
+
+    waiting = {aid: len(row["depends_on_artifact_ids"]) for aid, row in rows.items()}
+    dependants = {aid: [] for aid in rows}
+    for aid, row in rows.items():
+        for dep in row["depends_on_artifact_ids"]:
+            if dep not in rows:
+                errors.append(f"artifact {aid} has unknown dependency {dep}")
+            else:
+                dependants[dep].append(aid)
+    if errors:
+        raise GateError(errors)
+    ready = deque(aid for aid, count in waiting.items() if count == 0)
+    closures = {}
+    while ready:
+        aid = ready.popleft()
+        refs = set(rows[aid]["source_ids"])
+        for dep in rows[aid]["depends_on_artifact_ids"]:
+            refs.update(closures[dep])
+            if not row_people[aid] <= row_people[dep]:
+                errors.append(f"artifact {aid} broadens dependency {dep}'s declared audience")
+        closures[aid] = refs
+        if not refs:
+            errors.append(f"artifact {aid} has no declared source dependency")
+        for dependant in dependants[aid]:
+            waiting[dependant] -= 1
+            if waiting[dependant] == 0:
+                ready.append(dependant)
+    if len(closures) != len(rows):
+        errors.append("cyclic artifact dependency")
+    if errors:
+        raise GateError(errors)
+
+    def check_grants(recipients, refs, label):
+        for sid in sorted(refs):
+            grant = sources[sid]["access"]
+            if not recipients <= set(grant["allowed_recipient_ids"]):
+                errors.append(f"{label} has unauthorized people for source {sid}")
+            if not _date(grant["effective_date"]) <= as_of <= _date(grant["valid_until"]):
+                errors.append(f"{label} lacks a current permission for source {sid}")
+
+    for aid in sorted(rows):
+        check_grants(row_people[aid], closures[aid], f"artifact {aid}")
+        if not controls_people <= row_people[aid]:
+            errors.append(f"manifest audience exceeds artifact {aid}'s declared audience")
+    # Control hashes/identifiers expose whole-packet change signals. A generic
+    # operator label cannot declassify them or combine disjoint subject scopes.
+    check_grants(controls_people, set(sources), "manifest and access receipt")
+    if errors:
+        raise GateError(errors)
+    return {
+        "schema_version": ACCESS_RECEIPT_SCHEMA,
+        "classification": "diagnostic-receipt",
+        "status": "declared-artifact-access-checked",
+        "manifest_sha256": digest(manifest),
+        "source_packet_sha256": digest(source_packet),
+        "as_of": manifest["as_of"],
+        "authorized_recipient_ids": sorted(controls_people),
+        "source_ids": sorted(sources),
+        "artifacts": [{"artifact_id": aid, "classification": rows[aid]["classification"],
+                       "content_sha256": rows[aid]["content_sha256"],
+                       "authorized_recipient_ids": sorted(row_people[aid]),
+                       "source_ids": sorted(closures[aid]),
+                       "depends_on_artifact_ids": sorted(rows[aid]["depends_on_artifact_ids"])}
+                      for aid in sorted(rows)],
+        "human_review_required": True, "action_taken": False, "delivery_status": "not-delivered",
+        "permission_authentication": "not-established",
+        "semantic_dependency_completeness": "not-established",
+        "deployment_access_enforcement": "not-established",
+    }
+
+
+_NO_ACCESS_RECEIPT = object()
+
+
+def validate_artifact_access(manifest, source_packet, artifact_bytes, receipt=_NO_ACCESS_RECEIPT):
+    """Return restricted diagnostics; optionally reconstruct an existing receipt."""
+    try:
+        expected = check_artifact_access(manifest, source_packet, artifact_bytes)
+        if receipt is not _NO_ACCESS_RECEIPT:
+            _finite_documents([("access_receipt", receipt)])
+            if canonical_bytes(receipt) != canonical_bytes(expected):
+                return ["artifact access receipt differs from reconstructed binding"]
+    except GateError as exc:
+        return exc.errors
+    return []
 
 
 def _load(path):

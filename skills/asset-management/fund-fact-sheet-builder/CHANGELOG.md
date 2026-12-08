@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- Retain citations and fact IDs for nonrestricted stale/identity-unresolved gaps and include their sources in the index while withholding values. Count those gaps from open items. Correct the render guidance to allow only included facts in content sections, and make the future-results warning explicit in refusals.
+- Preserve the original acceptance failures; no institutional approval implied.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

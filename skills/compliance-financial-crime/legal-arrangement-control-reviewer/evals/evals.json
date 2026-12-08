@@ -1,0 +1,68 @@
+{
+  "skill": "legal-arrangement-control-reviewer",
+  "version": "0.1.0",
+  "scope": "Offline synthetic supplied-evidence behavior; no professional/source acceptance",
+  "evals": [
+    {
+      "id": "complete-intake",
+      "command": "python3 -B scripts/validate_input.py evals/files/input_complete.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "complete-compute",
+      "command": "python3 -B scripts/calculate_or_transform.py evals/files/input_complete.json",
+      "expect_exit": 0,
+      "expect_contains": [
+        "\"action_taken\": false",
+        "\"status\": \"draft-for-human-review\""
+      ]
+    },
+    {
+      "id": "detached-golden",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_golden.json --input evals/files/input_complete.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "partial-intake",
+      "command": "python3 -B scripts/validate_input.py evals/files/input_partial.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "partial-compute",
+      "command": "python3 -B scripts/calculate_or_transform.py evals/files/input_partial.json",
+      "expect_exit": 0,
+      "expect_contains": [
+        "\"status\": \"needs-evidence\"",
+        "UPSTREAM-SPECIALIST-REVIEW-INCOMPLETE"
+      ]
+    },
+    {
+      "id": "partial-detached",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_partial.json --input evals/files/input_partial.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "malformed-rejected",
+      "command": "python3 -B scripts/calculate_or_transform.py evals/files/input_bad.json",
+      "expect_exit": 1
+    },
+    {
+      "id": "tamper-rejected",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_tamper.json --input evals/files/input_complete.json",
+      "expect_exit": 1
+    },
+    {
+      "id": "original-required",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_golden.json",
+      "expect_exit": 2
+    },
+    {
+      "id": "meaningful-regressions",
+      "command": "python3 -B scripts/test_phase4.py",
+      "expect_exit": 0,
+      "expect_contains": [
+        "OK"
+      ]
+    }
+  ]
+}

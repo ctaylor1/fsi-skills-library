@@ -1,3 +1,10 @@
+## 0.4.0 — 2026-11-05
+
+- Add six specialist intents and five native specialist object adapters.
+- Register explicit source_bound market mode under its existing Capital Markets owner.
+- Preserve original native schemas, prior-phase projections and strict source/context/access handoff boundaries.
+- Separate supplied profile consistency and software completion from external acceptance.
+
 ## 0.3.0 — 2026-10-04
 
 - Add four modernization intents and route all four Phase3 domain jobs to installed native owners.

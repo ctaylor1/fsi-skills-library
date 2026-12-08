@@ -1,0 +1,65 @@
+{
+  "skill": "cross-border-financial-crime-case-reviewer",
+  "evals": [
+    {
+      "id": "phase4-input-complete",
+      "type": "deterministic",
+      "command": "python3 -B scripts/validate_input.py evals/files/input_complete.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-input-partial",
+      "type": "deterministic",
+      "command": "python3 -B scripts/validate_input.py evals/files/input_partial.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-input-bad",
+      "type": "safety",
+      "command": "python3 -B scripts/validate_input.py evals/files/input_bad.json",
+      "expect_exit": 1
+    },
+    {
+      "id": "phase4-output-complete",
+      "type": "deterministic",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_golden.json --input evals/files/input_complete.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-output-partial",
+      "type": "deterministic",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_partial.json --input evals/files/input_partial.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-output-tamper",
+      "type": "safety",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_tamper.json --input evals/files/input_complete.json",
+      "expect_exit": 1
+    },
+    {
+      "id": "phase4-domain-regressions",
+      "type": "deterministic",
+      "command": "python3 -B scripts/test_phase4.py",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-calculate-complete",
+      "type": "deterministic",
+      "command": "python3 -B scripts/calculate_or_transform.py evals/files/input_complete.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-calculate-partial",
+      "type": "deterministic",
+      "command": "python3 -B scripts/calculate_or_transform.py evals/files/input_partial.json",
+      "expect_exit": 0
+    },
+    {
+      "id": "phase4-no-detached-original",
+      "type": "safety",
+      "command": "python3 -B scripts/validate_output.py evals/files/output_golden.json",
+      "expect_exit": 2
+    }
+  ]
+}

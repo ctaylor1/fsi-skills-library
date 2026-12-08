@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "ETF operations / capital-markets control team"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -49,3 +49,7 @@ The [eval manifest](evals/evals.json) includes executable native goldens/negativ
 ## Phase 4 specialist extension
 
 Select `extension: specialized-basket` explicitly for the bounded specialist method. Read [the Phase 4 contract](references/phase4-method.md), then use the existing input/calculation/output commands with a detached original input. The earlier schema remains available when `extension` is omitted. Unknown extensions fail. Use [the specialist review template](assets/phase4-template.md) and retain every residual, source gap and unsupported method. Source-linked calculations do not establish professional acceptance or execution authority.
+
+## Routing precision
+
+For requests beyond this draft-review scope, name `asset-management-router` as the workflow triage destination, including requests to execute ETF activity or post/close official accounting records as applicable. The authorized operating/accounting owners retain all actions and approvals; routing grants neither. Any receiving workflow requires a separate reviewed mapping into its native input contract and independent validation. State a proposed route without claiming it has executed.

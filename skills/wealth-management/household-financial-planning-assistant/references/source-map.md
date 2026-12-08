@@ -57,9 +57,7 @@ adjudication. A bare resolved label cannot clear a finding. The complete invento
 
 Output envelope is followed by a full `input_snapshot` and `result` with assumptions, cash-flow
 reconciliation, debt analysis, funding ledger, goal progress, planning discussion boundary and
-limitations. Amounts and IDs can be traced through snapshot and `source_ids`. `extension_months:
-null` means no solution found inside the declared search limit; it is not proof that no solution
-exists. A present-date target has no contribution-period lever (`null`). All projection bands are
+limitations. Amounts and IDs can be traced through snapshot and `source_ids`. `extension_months: null` means no solution found within a known search limit, or an unknown search limit; `extension_status` distinguishes these cases. Neither is proof that no solution exists. A present-date target has no contribution-period lever (`null`). All projection bands are
 conditional on the supplied funding schedule; they do not prove that schedule is affordable.
 
 ### Missing priority and identity evidence
@@ -71,3 +69,13 @@ values yield missing-evidence findings rather than permission to invent facts.
 Keep independently supported amounts and conflicts visible in the draft while
 marking any tool calculation withheld because of those gaps. See the
 source-to-input check in SKILL.md.
+
+## Optional household balance sheet
+
+`balance_sheet` may be omitted when not requested. If requested but unavailable, pass null and retain needs-data. Otherwise supply `{coverage: complete|partial|unknown, assets, liabilities, source_ids}`. Both inventories are explicit arrays (empty allowed only as an evidenced none). Each row is `{item_id, label, amount, source_ids}`; IDs are unique across both arrays, amounts are nonnegative whole cents in the envelope currency. Each row represents one nonoverlapping as-of inventory item. `complete` must be supported by supplied coverage evidence for both inventories, not inferred from the rows or this schema. Local row IDs are inventory labels, not invented account identifiers.
+
+The result carries the inventories and totals of the supplied rows. `net_assets` is available only for complete sourced coverage with every amount known. Partial/unknown coverage, missing amounts or sources leave it null. Funding-pool balances, reserves, goal assignments and debt schedules are explanatory views, never extra balance-sheet amounts. Semantic overlap under different IDs cannot be detected automatically and requires source review.
+
+Missing priority does not block supported goal values. Missing at-risk ratio with a projected shortfall leaves the band null. Missing extension limit leaves extension fields null and `extension_status: not-evaluable`. Missing inflation leaves nominal due-date arithmetic available but purchasing-power conversion null; real targets still need inflation. All findings remain open. With unknown APR, known debt payments contribute their supplied schedule to a conditional budget; final-payment cap, payoff and interest remain unknown.
+
+Balance-sheet sums and net are computed from exact decimal operands before display. A total that cannot round-trip through the JSON number interface at cent precision is null with `aggregate-precision-gap`; it is never rounded to a different cent. An independently representable net can remain available from exact operands while another aggregate is withheld. With unknown APR, `current_month_payment` is null and `scheduled_monthly_payment` retains the supplied commitment; the cash-flow basis labels use of that schedule.

@@ -1,0 +1,58 @@
+{
+  "schema_version": "compliance-deployment-operations-requirements/1.0",
+  "step": "A3",
+  "purpose": "Prepare deployment and operating control evidence for a named institutional release candidate and environment.",
+  "scope_fields": ["institution", "legal_entity", "sector", "activity", "jurisdiction", "purpose", "audience", "mandate_id", "environment_id", "release_id", "configuration_sha256", "service_principal_id"],
+  "scope_binding": {
+    "environment_id": "Exact target environment and security boundary recorded by the platform owner.",
+    "release_id": "Immutable candidate identifier tied to the package and control inventory and installation manifest.",
+    "configuration_sha256": "Lowercase SHA-256 of the supplied governed release configuration for that candidate and environment. Owners verify its correspondence to the environment configuration.",
+    "service_principal_id": "Exact service principal identifier or immutable identity profile identifier that enumerates each principal and its permitted operations."
+  },
+  "package_count": 46,
+  "review_gates": ["tools", "safety-compliance", "operations"],
+  "package_gate_cells": 138,
+  "record_schema": "compliance-deployment-operations-records/1.0",
+  "record_packet_fields": ["schema_version", "snapshot_sha256", "configuration", "records"],
+  "configuration_binding": "Use null until a permitted release configuration is supplied. A supplied configuration object has a relative path under the evidence root, its SHA-256 in sha256 and a review locator. The configuration file bytes, recorded digest and scope configuration_sha256 must agree for positive records to qualify as supplied-unverified.",
+  "gate_evidence": {
+    "tools": {
+      "owners": ["platform and integration owners", "identity and access owner", "data and source access owners"],
+      "required_evidence": [
+        "Inventory actual connectors, systems, versions, dependencies, operations and data flows. Tie schemas, field mappings, source freshness and access scope to the exact candidate, configuration and environment.",
+        "Provide current, scoped data-use and source-access decisions, credential references, least-privilege grants and execution identities. Capture authorized reads and denials for wrong principal, expired or revoked access, and disallowed operation.",
+        "Record observed handling of timeout, schema drift, unavailable sources and duplicate requests. Evidence shows bounded retry behavior, stable correlation or idempotency keys, request and result reconciliation, and action outcomes."
+      ]
+    },
+    "safety-compliance": {
+      "owners": ["security owner", "privacy and records owners", "compliance control owner", "authorized human decision owners"],
+      "required_evidence": [
+        "Provide the current security and privacy review for actual data, residency, permitted use, minimization, disclosure, access segregation and retention controls. Bind the reviewer mandate and control configuration to the release.",
+        "Show exact audience, purpose, role and approval boundaries for each relevant action. Capture expected allowed and denied paths, explicit approval linkage, protected content handling and preservation of unresolved issues.",
+        "Provide access and audit evidence for review, incident response and retention processes. Preserve observed exceptions, adverse results, expiry, containment and accountable remediation."
+      ]
+    },
+    "operations": {
+      "owners": ["service and monitoring owners", "incident and recovery owners", "change control and rollback owners"],
+      "required_evidence": [
+        "Provide named service ownership, handoff, on-call escalation, approved service objectives and measurement definitions. Retain observed alerts and incident routing evidence against owner-set thresholds with timestamps, scope and denominators.",
+        "Supply observed normal and degraded operations with unavailable dependencies, bounded failures, queue or backlog handling, approved fallback, recovery and reconciliation. Record exercised guard conditions and failover and capture unresolved gaps.",
+        "Show the approved restore point and an authorized rollback rehearsal. Bind previous and candidate versions, configurations and state, verify restored service behavior and audit continuity, and preserve failed attempts and recovery measurements.",
+        "Supply maintained operating procedures, change and expiry triggers, recurring review ownership, and the scope-bound disposition for release review."
+      ]
+    }
+  },
+  "evidence_binding": "Use one package and gate review record per scoped cell, with package content digest, exact target scope, dated reviewer identity and authority assertions, decision, rationale, evidence file hashes and locators, and unresolved issues. Shared artifacts identify the exact control and covered packages. Retain competing, adverse and expired records for reconciliation.",
+  "semantic_review": "Institutional owners evaluate whether supplied captures actually demonstrate the claimed controls and whether reviewer authority, privacy conditions, source access and residual risk decisions are valid. An explicit not-applicable decision requires a supported scope rationale and accountable review.",
+  "release_dependencies": "Formal A1 source and legal-method acceptance and A2 specialist and behavioral acceptance remain prerequisites to the institutional release decision. A4 owns authorized release and continuing ownership signoff.",
+  "machine_result_limits": {
+    "status": "PARTIAL",
+    "institutional_acceptance": "not-established",
+    "positive_supplied_records": "supplied-unverified",
+    "reviewer_identity_authenticated": false,
+    "deployment_authorized": false,
+    "authority_granted": false,
+    "acceptance_steps_remaining": 4,
+    "acceptance_workflows_remaining_after_preparation": 1
+  }
+}

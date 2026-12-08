@@ -75,11 +75,12 @@ def inspect(doc):
     template = c.obj(doc.get("template"), "template")
     for key in ["template_id", "version"]:
         c.text(template.get(key), "template." + key)
-    keys = c.strings(template.get("required_sections"), "template.required_sections")
-    if keys and keys != [k for k, _ in SECTIONS]:
+    keys = c.strings(template.get("required_sections"), "template.required_sections", True)
+    unsupported = [key for key in keys if key not in dict(SECTIONS)]
+    if unsupported:
         c.gap(
             "template.required_sections",
-            "Template must declare the 13 supported sections in order; reconcile with its owner",
+            "Supplied template requirements have no supported draft section: " + ", ".join(unsupported),
             "template-mismatch",
         )
     c.sources(template, "template")
@@ -254,7 +255,11 @@ def inspect(doc):
                 "Targets must total 100% (tolerance 0.000001 percentage points) and remain within supplied bands",
                 "allocation-inconsistent",
             )
-    draft_approvals = [{**row, "status": "pending", "effective_date": None} for row in approvals]
+    draft_approvals = (
+        None
+        if mandate.get("approvals") is None
+        else [{**row, "status": "pending", "effective_date": None} for row in approvals]
+    )
     sections = []
     for key, title in SECTIONS:
         content = draft_approvals if key == "approvals" else mandate.get(key)
@@ -268,6 +273,8 @@ def inspect(doc):
             }
         )
     markdown = f"# Draft Investment Policy Statement — {doc.get('ips_id', 'unknown')}\n\nHuman review required. This draft has no effective date and conveys no approval.\n"
+    markdown += "\nThe 13 sections below are the local drafting outline, not evidence of firm requirements.\n"
+    markdown += "\nSupplied template required sections: " + describe(template.get("required_sections")) + "\n"
     for section in sections:
         markdown += (
             f"\n## {section['title']}\n\nEvidence state: {section['state']}\n\n" + describe(section["content"]) + "\n"
@@ -281,6 +288,9 @@ def inspect(doc):
             "revision": doc.get("revision"),
             "supersedes_artifact_id": doc.get("supersedes_artifact_id"),
             "template": template,
+            "template_requirement_status": "documented-for-review"
+            if c.ready("template") else "needs-data",
+            "local_draft_outline": [key for key, _ in SECTIONS],
             "draft_status": "draft",
             "effective_date": None,
             "sections": sections,

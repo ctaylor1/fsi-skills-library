@@ -65,3 +65,5 @@ source registry and input snapshot. A complete draft remains subject to professi
 Show every `result.upstream_issues` record with its originating artifact, original code/message,
 status and source IDs. Include attributed external resolution evidence where supplied. An absent
 inventory is unknown, and an unresolved issue prevents review-ready regardless of arithmetic.
+
+Show supplied template requirements separately from the local draft outline. Unknown requirements stay unknown; the local outline does not prove a firm policy obligation.

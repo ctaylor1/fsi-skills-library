@@ -7,7 +7,7 @@ push checks in every clone with `git config --local core.hooksPath .githooks`.
 Agent Skills for the Financial Services Industry, built for general-purpose AI agent platforms/agentic AI assistant applications, such as Amazon Quick Desktop, Claude Desktop, ChatGPT Desktop, Microsoft Copilot, Google Gemini, Perplexity, and Amazon Kiro.
 It is conformant with the [Agent Skills specification](https://agentskills.io/specification).
 
-This repository implements a governed catalog of **395 skills** across **15 functional categories**,
+This repository implements a governed catalog of **400 skills** across **15 functional categories**,
 each authored to a common standards-based lifecycle with explicit risk tiers, action
 boundaries, human-approval gates, adjacent-skill handoffs, and evaluation packs.
 
@@ -17,15 +17,16 @@ boundaries, human-approval gates, adjacent-skill handoffs, and evaluation packs.
 > [catalog/skills-catalog.json](catalog/skills-catalog.json). Package presence and passing
 > deterministic checks are separate from institutional deployment acceptance.
 
-Compliance & Financial Crime Phase 3 adds screening-control evaluation, monitoring
-scenario design/effectiveness and case QA, bringing the domain to **38 packages including
-its router**. All **36 target workflows** have bounded native methods, with **41 declared
-router intents** and two scoped review projections. Existing data, architecture,
-AI/model, privacy, vendor and automation owners retain their jobs. Source authentication,
-professional/institutional acceptance and production use remain open; Phase4 is pending.
-See [Phase3 implementation](docs/compliance-financial-crime/PHASE3-IMPLEMENTATION.md),
-[composition](docs/compliance-financial-crime/MODERNIZATION-COMPOSITION.md) and
-[validation](docs/compliance-financial-crime/phase3-validation/README.md).
+Compliance & Financial Crime Phase4 adds five specialist packages and source_bound
+market surveillance under the existing Capital Markets owner. CFC now has **43 packages
+including its router**, with **47 declared intents**; the original **36 target workflows**
+remain supported by bounded native methods. Specialist profiles explicitly retain
+sector/activity, legal entity, affected jurisdictions, dates and source/method versions.
+The four-phase software roadmap is followed by four externally owned acceptance steps.
+See [Phase4 implementation](docs/compliance-financial-crime/PHASE4-IMPLEMENTATION.md),
+[specialist scope](docs/compliance-financial-crime/SPECIALIST-SUPPORT-MATRIX.md),
+[verification](docs/compliance-financial-crime/phase4-validation/README.md) and
+[remaining work](docs/compliance-financial-crime/REMAINING-WORK.md).
 
 The wealth-management work includes all eight P0, thirteen P1, four P2 and two P3 practitioner
 workflows, plus the router. P3 adds family wealth governance preparation and trust administration
@@ -92,7 +93,41 @@ and four shared dependencies. Portable checks, exact package snapshots and
 institution-scoped review records feed a readable dossier; successful software
 checks never grant professional or deployment approval. See the
 [review guide](docs/insurance/acceptance/README.md) and
-[current dossier](docs/insurance/phase6-validation/reviewed-dossier/report.md).
+[current dossier](docs/insurance/phase8-validation/dossier/report.md).
+
+Insurance Phase 7 adds a **behavioral-evidence workflow** and retains 32 first
+responses across the five specialist packages. Separate review records 27 passes,
+one incomplete-draft failure and four unassessed accessibility/performance cases.
+This prompt-only trial supplies no raw insurance records and establishes no
+professional acceptance or measured uplift. See the
+[workflow guide](docs/insurance/acceptance/behavioral-evaluation.md) and
+[retained results](docs/insurance/phase7-validation/README.md).
+
+Insurance Phase 8 corrects **missing-source draft delivery** in utilization v0.1.1.
+Fresh review of 34 responses records 30 passes, zero failures and four unassessed
+empirical cases. The accessibility/performance protocol now defines the actual
+observations and scoped measurement records required to complete those tests.
+See [implementation and limits](docs/insurance/PHASE8-IMPLEMENTATION.md) and
+[validation](docs/insurance/phase8-validation/README.md).
+
+Insurance Phase 9 adds an **empirical evidence checker** for expected assignments,
+exact timing and cost calculations, complete-review correction rates and accessibility
+task coverage. Missing evidence and failures remain visible; supplied records never
+grant acceptance. All 262 Insurance tests pass, including 55 new checker tests.
+See the [operator guide](docs/insurance/acceptance/empirical-checker.md) and
+[validation](docs/insurance/phase9-validation/README.md). The four real empirical
+evaluations still require actual sessions and reviewer evidence.
+
+Insurance Phase 10 completes **actual source-workbook reconciliation**. All 69
+Insurance records and four shared dependencies match the source plus approved local
+changes in two independent reconstructions. Its source-maintenance proposal was
+subsequently applied to the original workbook on November 5, 2026: both source tables
+now contain all 69 Insurance records, and regeneration matches all 395 current
+catalog records. See the [applied maintenance record](docs/insurance/workbook-maintenance-2026-11-05/README.md).
+**Zero currently planned
+implementation phases remain.** See the [closeout checklist](docs/insurance/IMPLEMENTATION-CLOSEOUT.md)
+and [validation](docs/insurance/phase10-validation/README.md) for remaining empirical,
+professional/institutional and deployment gates.
 
 Asset Management Phase 1 establishes **25 AM packages**, a dedicated Investment
 Research category with **18 packages**, and Investment Banking with **nine packages**.
@@ -156,6 +191,14 @@ shocks or causality. See [Phase 4 implementation](docs/investment-research/phase
 and [validation](docs/investment-research/phase4-validation/README.md). Institutional
 acceptance and live integration remain separate.
 
+Asset Management Phase 5 adds version-bound acceptance dossiers and stronger portable validation for the existing **64 AM packages**. Shared evidence and execution mechanics preserve separate professional ownership. The current checkpoint passes **783 commands across 93 affected packages**; **899 nonexecuted cases** and **576 missing institutional gate records** stay explicit. See [delivery](docs/asset-management/PHASE5-IMPLEMENTATION.md), [acceptance guide](docs/asset-management/acceptance/README.md) and [validation](docs/asset-management/phase5-validation/README.md).
+
+Asset Management Phase 6 adds frozen source-grounded task packets, bound response/review records and a six-case diagnostic pilot with **40 criteria**. The first trial records **5/6 passing cases and 39/40 passing criteria**; a derivatives completion-checklist gap remains open. It preserves the 64 packages and all earlier evidence. Synthetic-source behavior remains separate from institutional acceptance and measured skill uplift. See [delivery](docs/asset-management/PHASE6-IMPLEMENTATION.md), [behavioral protocol](docs/asset-management/acceptance/behavioral-evaluation.md) and [validation](docs/asset-management/phase6-validation/README.md).
+
+Asset Management Phase 7 repairs the observed derivatives gaps, passes **14/14 fresh criteria**, aligns catalog versions and reconciles all **64 AM packages plus four migrated owners** with the actual planning workbook and approved changes. The current checkpoint passes **784 portable commands and 1,779 repository tests**. **Zero planned local implementation/closeout tasks remain; four acceptance workstreams remain open.** See [delivery](docs/asset-management/PHASE7-IMPLEMENTATION.md), [remaining work](docs/asset-management/REMAINING-WORK.md) and [validation](docs/asset-management/phase7-validation/README.md). The workbook maintenance proposal is retained but not applied.
+
+The subsequent [AM local acceptance campaign](docs/asset-management/acceptance-completion-2026-11-05/README.md) records **536 first responses**, separate reviews, **48 synthetic native variants**, repairs and fresh retests. Four native defects and routing/authorization gaps were corrected; original failures remain visible. Empirical and external acceptance protocols and evidence checkers are ready. The [remaining work](docs/asset-management/REMAINING-WORK.md) requires institution-specific sources, access, reviewers and a pilot environment; none is inferred from local test success.
+
 ## Repository layout
 
 ```
@@ -216,7 +259,7 @@ Every skill is classified along the dimensions the portfolio plan defines:
 - **Delivery wave** — the rollout order (W1 stabilize/platform/low-risk → W2 analytical
   → W3 regulated casework → W4 gated orchestration).
 
-Current catalog: **7 × R1**, **126 × R2**, **224 × R3**, **7 × R4** across 15 categories. Risk tiers and catalog status are not proof of operational certification. The source workbook remains separately maintained and unreconciled with local provisional additions.
+Current catalog: **7 × R1**, **151 × R2**, **235 × R3**, **7 × R4** across 15 categories. Risk tiers and catalog status do not establish institutional or deployment acceptance. The external source workbook remains separately maintained and requires reconciliation with provisional additions.
 
 ## Design constraints (Amazon Quick Desktop)
 

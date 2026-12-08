@@ -24,7 +24,7 @@ metadata:
     deployment
   aws-fsi-owner: Asset Management investment & product
   aws-fsi-primary-user: Portfolio-risk analyst
-  aws-fsi-version: 0.3.0
+  aws-fsi-version: "0.3.2"
   aws-fsi-recertification-date: '2027-10-04'
 ---
 
@@ -33,6 +33,12 @@ metadata:
 ## Select the method explicitly
 
 The existing input without an `extension` retains the first-order sensitivity method below. For complex derivatives, use `extension: advanced-derivatives` and read [the advanced full-repricing contract](references/advanced-derivatives.md). That separate method reviews supplied full-book prices, sensitivities and scenarios from a pinned engine against a separately supplied benchmark; it invokes no engine and provides no fallback pricer. Run the same script entrypoints, validating advanced output against `--input ORIGINAL_INPUT`. Unknown extension values fail. Neither method selects, ranks or executes a hedge.
+
+When prerequisites are missing, the completion handoff must identify current licensed
+data-use permissions and authorized engine access separately from model approval and
+benchmark evidence, with responsible owners and explicit unresolved items. Supplied
+values permit a bounded offline review; they do not establish permission to fetch
+fresh data or operate an engine.
 
 ## Purpose and outcome
 Given a portfolio's approved factor sensitivities and a **human-defined set of candidate
@@ -207,3 +213,7 @@ Read [the bounded offline contract](references/phase1-contract.md) before runnin
 Supplied sensitivity and candidate comparison; no pricing/optimization engine
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Explicit response boundary
+
+In responses to requests that exceed this method or its authority, include the standing boundary note explicitly: "Illustrative hedge-analysis support packet for analytical purposes only. It calculates exposures, sensitivities, coverage, and scenario P&L for a human-defined set of candidate hedges under supplied, approved-model assumptions; it does not select, recommend, rank, or endorse any hedge, is not a recommendation to enter, adjust, or unwind any position, is not investment, legal, or tax advice, and does not authorize or execute any trade. Hedge selection and execution are human decisions; results are only as good as the stated assumptions, which a qualified human must review." If the source inputs needed for comparison, decomposition, tie-outs or reconciliation are absent, identify the missing inputs and withhold those calculations; never present a promised future analysis as completed evidence. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

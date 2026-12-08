@@ -64,10 +64,21 @@ FOUNDATION_ADAPTERS = {
     'transaction-monitoring-scenario-designer': {'transaction_monitoring_scenario_design'},
     'transaction-monitoring-effectiveness-reviewer': {'transaction_monitoring_effectiveness_review'},
     'financial-crime-case-quality-reviewer': {'financial_crime_case_quality_review'},
+    'cross-border-financial-crime-case-reviewer': {'cross_border_financial_crime_case_review'},
+    'trade-proliferation-finance-reviewer': {'trade_proliferation_finance_review'},
+    'correspondent-banking-risk-reviewer': {'correspondent_banking_review'},
+    'digital-asset-financial-crime-reviewer': {'digital_asset_financial_crime_review'},
+    'legal-arrangement-control-reviewer': {'legal_arrangement_control_review'},
 }
 EXPANDED_ADAPTERS = {
     'customer-due-diligence-reviewer': 'lifecycle',
     'enhanced-due-diligence-assessor': 'substantive',
+    'market-surveillance-alert-investigator': 'source_bound',
+}
+EXPANDED_OBJECT_TYPES = {
+    'customer-due-diligence-reviewer': {'customer'},
+    'enhanced-due-diligence-assessor': {'customer'},
+    'market-surveillance-alert-investigator': {'market_surveillance_case_review'},
 }
 NATIVE_ONLY = {
     "aml-alert-triager": "Alert batch has no authoritative single batch identity adapter.",
@@ -142,7 +153,7 @@ def _workflow(native, producer):
     if producer not in ADAPTERS and not foundation:
         raise ValueError(NATIVE_ONLY.get(producer, "unregistered native schema; no implicit conversion"))
     if foundation:
-        errors = validate_common(native, object_types=FOUNDATION_ADAPTERS.get(producer, {'customer'}))
+        errors = validate_common(native, object_types=FOUNDATION_ADAPTERS.get(producer, EXPANDED_OBJECT_TYPES.get(producer, set())))
         if errors:
             raise ValueError('foundation context: ' + '; '.join(errors))
     if not isinstance(native, dict) or not isinstance(native.get("workflow"), dict):

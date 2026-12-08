@@ -180,7 +180,9 @@ def _native_assemble(doc: dict) -> dict:
 
         if status in {"stale", "unresolved"}:
             open_items.append({"item": f"{sec}: {label}", "type": "stale-data" if status == "stale" else "identity-unresolved",
+                               "fact_id": f.get("fact_id"), "citation": entry["citation"],
                                "reason": reason, "action": "resolve identity or date before asserting this fact"})
+            citations.append(entry["citation"])
             continue
         # Only eligible facts are asserted.
         if sec in CONTENT_SECTIONS:
@@ -263,8 +265,8 @@ def _native_assemble(doc: dict) -> dict:
         "required_sections": required,
         "counts": {
             "included": _count("included"),
-            "stale": _count("stale"),
-            "unresolved": _count("unresolved"),
+            "stale": _open_count("stale-data"),
+            "unresolved": _open_count("identity-unresolved"),
             "excluded_mnpi": _open_count("mnpi-exclusion"),
             "unsupported": _open_count("unsupported-claim"),
             "reconcile_break": _open_count("reconcile-break"),

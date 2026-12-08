@@ -1,7 +1,7 @@
 ---
 name: investment-research-router
 description: >-
-  Route declared investment-research jobs to bounded native methods, shared owners or explicit capability gaps using a supplied installation inventory. Use to choose research workflows and review dependencies; returns a plan without launching skills.
+  Route declared investment-research jobs to bounded native methods, shared owners or explicit capability gaps using a supplied installation inventory. Choose research workflows, review dependencies, or run the separately invoked offline event-to-credit, surveillance and thesis transition with retained native artifacts. Route planning itself launches no skills.
 license: MIT
 compatibility: Offline Python 3.10+ with supplied JSON. Optional enterprise services are separately provisioned; no credentials, licensed data or live connectors are bundled.
 metadata:
@@ -19,8 +19,8 @@ metadata:
   aws-fsi-jurisdictions: "Deployment-specific applicability review required"
   aws-fsi-owner: "Investment Research"
   aws-fsi-primary-user: "Research analyst"
-  aws-fsi-version: "0.4.2"
-  aws-fsi-recertification-date: "2027-10-20"
+  aws-fsi-version: "0.5.0"
+  aws-fsi-recertification-date: "2027-11-05"
 ---
 
 # Investment Research Router
@@ -97,3 +97,27 @@ package inventory does not imply every market, instrument or waterfall is suppor
 The macro-observations-to-theme handoff requires an explicit observation ID subset
 and the same economy context; it transfers vintage evidence without creating a
 shock, causal coefficient, forecast probability or portfolio instruction.
+
+## Event-driven version transitions
+
+For a supplied corporate event that must flow into credit research, surveillance
+and a thesis version, read [event transitions](references/event-transitions.md).
+Invoke `python3 -B scripts/review_event_transition.py REQUEST.json --library-root LIBRARY_ROOT`
+only with the fixed workflow's separately retained native inputs and outputs,
+installed version/manifest pins, previous versions, reviewed associations and
+processed-event ledger. This explicit invocation executes local native checks and
+calculations; ordinary routing retains its planning-only behavior.
+
+Pending events create conditional review triggers and thesis scenarios. They never
+replace reported credit balances, surveillance observations or thesis falsifier
+observations. Completed events require separately supplied observed stock evidence
+and exact financial-basis reconciliation before a candidate version is produced.
+Optional DCF stock updates reuse the existing model-update preparer and reviewed
+native DCF adapter. Operating model revisions require separately prepared native
+statements; a single-event bridge does not establish annual historicals. No forecast
+mechanics, live storage lock, persistence or approval
+is inferred. Exact replay and status regressions reject before native execution.
+A pending event may advance once to completed only with the exact prior transition
+and candidate-version bindings; prior artifacts remain immutable. Interrupted runs
+release neither candidate records nor an advanced ledger. Reconstruct a saved
+result with `OUTPUT.json --input REQUEST.json --library-root LIBRARY_ROOT`.

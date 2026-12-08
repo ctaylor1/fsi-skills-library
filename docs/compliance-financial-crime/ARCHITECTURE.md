@@ -55,3 +55,7 @@ supervision/archive specialist. At that checkpoint four target workflows remaine
 ## Phase3 modernization — 2026-10-04
 
 Four bounded domain methods now cover screening controls, monitoring design/effectiveness and case QA; all 36 target jobs have native scope. The router declares 41 intents. Two explicit actual-validator review projections retain underlying subject/version links, source facts, cutoff, context and audience; original general handoffs remain strict. Existing data/identity architecture, vendor, economics, AI/model and automation owners are reused through [composition boundaries](MODERNIZATION-COMPOSITION.md). See [implementation](PHASE3-IMPLEMENTATION.md). Production, practitioner and institutional acceptance remain separate.
+
+## Phase4 specialist extensions — 2026-11-05
+
+Five distinct specialist artifacts supplement the original36 target jobs; market surveillance remains in Capital Markets with explicit source_bound mode. A shared supplied-profile contract binds sector/activity/legal entity, affected jurisdictions, dates and method/source versions without authenticating legal or institutional acceptance. Original native modes and strict handoff/projection boundaries remain preserved. See [implementation](PHASE4-IMPLEMENTATION.md), [specialist matrix](SPECIALIST-SUPPORT-MATRIX.md) and [remaining work](REMAINING-WORK.md).

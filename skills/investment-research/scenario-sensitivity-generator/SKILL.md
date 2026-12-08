@@ -27,11 +27,22 @@ metadata:
   aws-fsi-jurisdictions: "Select applicable reporting, geography and institutional profiles; no universal conduct regime"
   aws-fsi-owner: "Investment Research"
   aws-fsi-primary-user: "Research analyst / research model reviewer"
-  aws-fsi-version: "0.3.0"
+  aws-fsi-version: "0.4.0"
   aws-fsi-recertification-date: "2027-07-17"
 ---
 
 # Scenario & Sensitivity Generator
+
+## Select the scenario method
+
+For scenarios that must rerun installed operating, valuation and credit engines, use
+[scripts/integrated_scenarios.py](scripts/integrated_scenarios.py) with an explicit
+library root and [the integrated contract](references/integrated-scenarios.md). It
+executes the canonical three-statement engine, the reviewed forecast-to-DCF handoff,
+and separately supplied issuer-credit sensitivities under shared scenario IDs.
+Native package versions, original inputs, claim versions, periods and unresolved
+issues remain explicit. No forecast-to-reported-credit conversion is inferred.
+The following arithmetic-graph and bundled DCF modes remain separately supported.
 
 ## Phase 1 method and validation boundary
 

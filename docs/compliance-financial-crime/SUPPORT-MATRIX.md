@@ -1,6 +1,6 @@
 # Compliance support matrix
 
-Phase3 support is bounded offline review of supplied institutional evidence and
+Phase1–4 support is bounded offline review of supplied institutional evidence and
 explicit criteria. A package, check, citation or matched fact is not source truth,
 legal/professional acceptance, a live integration or operational authority.
 
@@ -48,8 +48,8 @@ legal/professional acceptance, a live integration or operational authority.
 
 All 36 target workflow rows have bounded native methods. X1 is the retained
 transitional scenario evaluator, X2 the adjacent privacy job, and Z1 the router.
-CFC contains 38 packages including its router; privacy is separately owned.
-Phase4 overlays and institutional/professional acceptance remain pending.
+CFC contains 43 packages including its router; privacy is separately owned.
+Phase4 adds five specialist extensions and one explicit source_bound market mode; institutional/professional acceptance remains pending. See [specialist matrix](SPECIALIST-SUPPORT-MATRIX.md).
 
 Common adapters cover 11 preserved original schemas, 23 new domain objects and two
 explicit customer modes. Four original schemas remain native-only: AML alert batch,

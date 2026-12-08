@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Performance analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -45,3 +45,7 @@ The eval manifest contains executable regression checks and declarative workflow
 Monthly supplied membership review; no complete composite/GIPS compliance assessment
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Acceptance clarification
+
+The stale-inclusion explanation identifies a termination-based last possible complete month, not a certification of actual historical membership. A midmonth termination excludes that month; month-end termination may include it under the documented through-close convention. Actual membership also requires all applicable inception and rule conditions. Any proposed receiving workflow requires a separate reviewed native-input mapping and validation; no handoff is claimed complete.

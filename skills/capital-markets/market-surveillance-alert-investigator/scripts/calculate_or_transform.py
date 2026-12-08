@@ -311,6 +311,13 @@ def investigate_case(case, cfg):
 
 
 def investigate(doc):
+    if isinstance(doc,dict) and doc.get("object_type") == "market_surveillance_case_review" and doc.get("mode") != "source_bound":
+        raise ValueError("source-bound market object requires explicit mode")
+    if isinstance(doc,dict) and "mode" in doc and doc["mode"] != "source_bound":
+        raise ValueError("unsupported explicit market mode")
+    if isinstance(doc, dict) and doc.get('mode') == 'source_bound':
+        from phase4_market import compute
+        return compute(doc)
     cfg = _cfg(doc)
     cases = [investigate_case(c, cfg) for c in doc.get("cases", [])]
     disp = lambda d: sum(1 for c in cases if c["disposition_recommendation"] == d)
@@ -334,12 +341,20 @@ def main(argv):
         p = Path(__file__).resolve().parents[1] / "evals" / "files" / "case_example.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
     elif argv:
-        doc = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+        from foundation_contract import _read
+        doc = _read(argv[0])
     else:
-        doc = json.loads(sys.stdin.read())
-    print(json.dumps(investigate(doc), indent=2))
+        from foundation_contract import _read
+        doc = _read(None)
+    try:
+        print(json.dumps(investigate(doc), indent=2, allow_nan=False))
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError) as exc:
+        print(json.dumps({"errors": [str(exc)]})); return 1
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError, OSError) as exc:
+        print(json.dumps({"errors": [str(exc)]})); raise SystemExit(1)

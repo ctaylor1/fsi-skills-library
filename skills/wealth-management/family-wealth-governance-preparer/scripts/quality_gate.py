@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 from collections import deque
+from copy import deepcopy
 from datetime import datetime
 import hashlib
 import json
@@ -17,6 +18,35 @@ import audience_gate
 import evidence_gate
 
 CRITERIA = ("content-supported", "dependencies-complete", "recipient-scope-correct")
+
+
+def expand_plan_claims(candidate, inventory, plan):
+    """Expand explicit container references into exact inventoried leaf addresses.
+
+    This prepares a new plan before review. It grants no source support and never
+    searches other artifacts, guesses aliases or transfers an earlier review.
+    """
+    if inventory.get("candidate_sha256") != evidence_gate.hash_object(candidate):
+        raise ValueError("Claim expansion requires the exact inventoried candidate.")
+    leaves = evidence_gate._leaves(candidate)
+    expected = [{"claim_id": p, "value_sha256": evidence_gate.hash_object(v)}
+                for p, v in leaves.items()]
+    if inventory.get("fields") != expected:
+        raise ValueError("Claim inventory does not cover the exact candidate leaves.")
+    expanded = deepcopy(plan)
+    for block in expanded["blocks"]:
+        refs = block["claim_ids"]
+        if not isinstance(refs, list) or not refs:
+            raise ValueError("Every block needs explicit claim addresses.")
+        mapped = set()
+        for ref in refs:
+            evidence_gate.value_at(candidate, ref)
+            children = [p for p in leaves if p == ref or p.startswith(ref + "/")]
+            if not children:
+                raise ValueError("Claim address is absent from the complete inventory.")
+            mapped.update(children)
+        block["claim_ids"] = sorted(mapped)
+    return expanded
 
 
 def assemble(candidate, packet, inventory, field_review, request, plan, draft_review=None):

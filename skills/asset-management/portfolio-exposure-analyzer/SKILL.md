@@ -28,7 +28,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Portfolio manager / risk analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -165,3 +165,7 @@ Read [the bounded offline contract](references/phase1-contract.md) before runnin
 Supplied NAV and market-value exposures; bounded one-level look-through
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Explicit response boundary
+
+External delivery or any system-of-record change requires explicit human approval before the action. Human review by itself is not approval or release authorization. This analytical package performs neither delivery nor a record change. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

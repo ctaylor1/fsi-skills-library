@@ -8,7 +8,7 @@ import statistics
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from wealth_contract import make_output, source_errors, validate_envelope
+from wealth_contract import make_output, source_errors, validate_envelope, nonempty, iso_date
 
 SKILL = "senior-investor-protection-screener"
 SIGNALS = (
@@ -56,11 +56,75 @@ def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def upstream(doc):
+    """Validate received issues without replacing their originating identity or assignment."""
+    errors, findings = [], []
+    if "unresolved_issues" in doc:
+        errors.append("Map unresolved_issues explicitly to upstream_issues, preserving original identities and assignees")
+    issues = doc.get("upstream_issues")
+    if issues is None:
+        return errors, [{"code": "upstream-inventory-unknown", "message": "Received issue inventory is unknown; record [] only after reviewing handoffs."}]
+    if not isinstance(issues, list) or any(not isinstance(row, dict) for row in issues):
+        return ["upstream_issues must be a list of objects or null"], findings
+    seen = set()
+    for i, row in enumerate(issues):
+        path = f"upstream_issues[{i}]"
+        for key in ("artifact_id", "code", "message"):
+            if row.get(key) is None:
+                findings.append({"code": "upstream-field-unknown", "message": f"{path}.{key}: preserve the original supplied value; unknown until obtained."})
+            elif not nonempty(row[key]):
+                errors.append(f"{path}.{key} must be nonempty text or null")
+        if nonempty(row.get("artifact_id")) and nonempty(row.get("code")):
+            identity = (row["artifact_id"], row["code"])
+            if identity in seen:
+                errors.append(f"{path}: duplicate originating artifact/code")
+            seen.add(identity)
+        if row.get("assignee") is not None and not nonempty(row["assignee"]):
+            errors.append(f"{path}.assignee must be nonempty text or null")
+        if row.get("assignee") is None:
+            findings.append({"code": "upstream-assignee-unknown", "message": f"{path}: follow-up assignee is unknown; no assignment has been made."})
+        for key in ("due_date", "completion_date"):
+            if row.get(key) is not None and iso_date(row[key]) is None:
+                errors.append(f"{path}.{key} must be an ISO date or null")
+        status = row.get("status")
+        if status is not None and status not in ("unresolved", "resolved"):
+            errors.append(f"{path}.status must be unresolved, resolved or null")
+        gaps = source_errors(row.get("source_ids"), doc)
+        if status == "resolved":
+            resolution = row.get("resolution")
+            if not isinstance(resolution, dict):
+                gaps.append("A resolved label needs attributed dated resolution evidence")
+            else:
+                for key in ("owner", "reference"):
+                    if not nonempty(resolution.get(key)):
+                        gaps.append("Resolution " + key + " is unknown")
+                when = iso_date(resolution.get("as_of"))
+                if when is None or when > iso_date(doc["as_of"]):
+                    gaps.append("Resolution date must be known and no later than as_of")
+                gaps.extend(source_errors(resolution.get("source_ids"), doc))
+        if status != "resolved" or gaps:
+            findings.append({
+                "code": "upstream-unresolved" if status == "unresolved" else "upstream-not-cleared",
+                "message": row.get("message") or "Upstream concern description is unknown",
+                "origin_artifact_id": row.get("artifact_id"),
+                "origin_code": row.get("code"),
+                "origin_status": status,
+                "assignee": row.get("assignee"),
+                "source_ids": row.get("source_ids"),
+            })
+        for gap in gaps:
+            findings.append({"code": "upstream-evidence-gap", "message": f"{path}: {gap}"})
+    return errors, findings
+
+
 def assess(doc):
     errors = validate_envelope(doc)
     findings = []
     if errors:
         return errors, findings
+    upstream_errors, upstream_findings = upstream(doc)
+    errors.extend(upstream_errors)
+    findings.extend(upstream_findings)
 
     def gap(code, message):
         findings.append({"code": code, "message": message})
@@ -310,11 +374,29 @@ def compute(doc):
     changes = doc.get("recent_changes")
     if config_ok and txn_ok and isinstance(changes, list) and all(valid(c) for c in changes):
         recent = [c for c in changes if (asof - date.fromisoformat(c["date"])).days < cfg["change_window_days"]]
+        change_start = asof - timedelta(days=cfg["change_window_days"] - 1)
+        coverage = doc.get("history_coverage") or {}
+        try:
+            change_coverage_ok = (
+                valid(coverage)
+                and date.fromisoformat(coverage.get("start", "")) <= change_start
+                and date.fromisoformat(coverage.get("end", "")) >= asof
+            )
+        except (ValueError, TypeError):
+            change_coverage_ok = False
+        observed = bool(recent) and any(t["direction"] == "debit" for t in focal)
+        state = True if observed else False if change_coverage_ok else None
         add(
             SIGNALS[3],
-            bool(recent) and any(t["direction"] == "debit" for t in focal),
-            "Recent sourced account changes coincident with a requested or executed focal debit; see lifecycle",
-            recent + focal,
+            state,
+            "Recent sourced account changes coincident with a requested or executed focal debit; see lifecycle"
+            if observed else
+            "No account-change and focal-debit combination observed in the sourced declared change window; not a lifetime absence claim"
+            if change_coverage_ok else
+            "No positive combination established; sourced account-change coverage is incomplete, so absence is not assessed",
+            recent + focal + ([coverage] if valid(coverage) else []),
+            {"change_window_start": change_start.isoformat(), "as_of": doc["as_of"],
+             "change_history_coverage_complete": change_coverage_ok},
         )
     else:
         add(SIGNALS[3], None, "Account change evidence or configuration incomplete", [])
@@ -366,6 +448,14 @@ def compute(doc):
         elif isinstance(client.get("impairment_flag"), bool):
             specified = client["impairment_flag"]
     result = {
+        "upstream_issues": doc.get("upstream_issues"),
+        "handoff_context": {
+            "household_id": doc["household_id"],
+            "as_of": doc["as_of"],
+            "engagement": doc["engagement"],
+            "upstream_issues": doc.get("upstream_issues"),
+            "action_taken": False,
+        },
         "screening_context": {
             "adult": adult,
             "specified_adult_context": specified,

@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Private-credit investment analyst"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Review supplied private-credit debt-service scenarios, definition-scoped covenan
 Net leverage=(debt-cash)/positive EBITDA; interest coverage=EBITDA/positive cash interest; DSCR=cash available for debt service/(cash interest+scheduled principal), with positive denominator. Definitions must match active supplied covenant terms. Exact cross-products determine threshold flags; displayed ratios/headroom round to 12 places. A threshold exception does not establish enforceable default or waiver. Maturity within the supplied day horizon requires refinancing review; balloon evidence remains supplied.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Explicit response boundary
+
+Name `credit-document-terms-reviewer` as the neutral contractual-terms research owner. This package consumes separately validated evidence for principal lender scenarios; counsel retains interpretation and default conclusions, and the credit committee retains commitment decisions. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

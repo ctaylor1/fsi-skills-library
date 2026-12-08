@@ -12,7 +12,9 @@ SOURCES = {
     'native-integrity': ('shared/investment-data/native_integrity.py', '1.0.0'),
     'workflow-contract': ('shared/workflow-review/workflow_contract.py', '1.0'),
     'insurance-legacy-contract': ('shared/insurance/insurance_contract.py', '1.0'),
-    'cfc-contract': ('shared/compliance-financial-crime/cfc_contract.py', '1.2'),
+    'cfc-contract': ('shared/compliance-financial-crime/cfc_contract.py', '1.3'),
+    'specialist-contract': ('shared/compliance-financial-crime/specialist_contract.py', '1.0.1'),
+    'specialist-reference': ('shared/compliance-financial-crime/specialist-profile.md', '1.0.1'),
     'review-projection': ('shared/compliance-financial-crime/review_projection.py', '1.0'),
     'foundation-contract': ('shared/compliance-financial-crime/foundation_contract.py', '2.0'),
     'foundation-reference': ('shared/compliance-financial-crime/foundation-contract.md', '2.0'),
@@ -21,7 +23,7 @@ SOURCES = {
     'policy-contract': ('shared/compliance-financial-crime/policy_contract.py', '1.0'),
     'evidence-contract': ('shared/compliance-financial-crime/evidence-contract.md', '1.1'),
     'source-governance': ('shared/compliance-financial-crime/source-governance.md', '1.0'),
-    'source-catalog': ('shared/compliance-financial-crime/source-catalog.json', '1.2'),
+    'source-catalog': ('shared/compliance-financial-crime/source-catalog.json', '1.4'),
 }
 
 
@@ -47,7 +49,9 @@ def run(check=False, update_lock=False):
     paths = [c['path'] for c in caps if c['support_status'] != 'planned']
     phase2 = json.loads((ROOT / 'catalog/compliance-financial-crime-phase2-capabilities.json').read_text())
     phase3 = json.loads((ROOT / 'catalog/compliance-financial-crime-phase3-capabilities.json').read_text())
-    foundation_packages = set(phase2['new_packages']) | set(phase2['expanded_packages']) | set(phase3['new_packages']) | {'compliance-financial-crime-router'}
+    phase4 = json.loads((ROOT / 'catalog/compliance-financial-crime-phase4-capabilities.json').read_text())
+    specialist_packages = set(phase4['new_packages']) | set(phase4['expanded_packages'])
+    foundation_packages = set(phase2['new_packages']) | set(phase2['expanded_packages']) | set(phase3['new_packages']) | specialist_packages | {'compliance-financial-crime-router'}
     errors = []
     for rel in paths:
         package = ROOT / rel
@@ -59,6 +63,9 @@ def run(check=False, update_lock=False):
         if package.name in foundation_packages:
             bundles['scripts/foundation_contract.py'] = 'foundation-contract'
             bundles['references/foundation-contract.md'] = 'foundation-reference'
+        if package.name in specialist_packages:
+            bundles['scripts/specialist_contract.py'] = 'specialist-contract'
+            bundles['references/specialist-profile.md'] = 'specialist-reference'
         if package.name in {'customer-due-diligence-reviewer', 'beneficial-ownership-analyzer',
                             'customer-risk-rating-reviewer', 'enhanced-due-diligence-assessor',
                             'adverse-media-investigator'}:
@@ -71,7 +78,8 @@ def run(check=False, update_lock=False):
                             'scripts/cfc_contract.py': 'cfc-contract',
                             'scripts/review_projection.py': 'review-projection',
                             'scripts/native_runner.py': 'native-runner',
-                            'references/source-catalog.json': 'source-catalog'})
+                            'references/source-catalog.json': 'source-catalog',
+                            'references/specialist-profile.md': 'specialist-reference'})
         for destination, key in bundles.items():
             source = ROOT / SOURCES[key][0]; target = package / destination
             if check:

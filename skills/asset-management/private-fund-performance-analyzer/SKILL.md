@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Supplied vehicle/jurisdiction context; no automatic legal applicability pack"
   aws-fsi-owner: "Asset Management performance and fund operations"
   aws-fsi-primary-user: "Private-fund performance analyst / LP operations"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Calculate investor-net DPI, RVPI, TVPI and bounded annual XIRR from actual contr
 Do not substitute undrawn commitments for paid-in capital, distributions for realized gains, or residual NAV for cash. Recallable/recycled capital needs exact actual-flow mapping. No PME, synthetic no-facility return or waterfall.
 
 The [eval manifest](evals/evals.json) includes executable native goldens/negative cases and declarative trigger, routing, source and authority evaluations. Independent domain regressions supplement reconstruction checks. Natural-language evaluation, actual source authentication, domain SME/control review, accessibility, legal/model review where applicable and deployment acceptance remain separate gates. No posting, trading, payment, investor acceptance, external delivery or system-of-record change occurs.
+
+## Routing precision
+
+For a request outside the supported supplied-input modes, explicitly name `asset-management-router` as the triage destination and identify any known receiving specialist separately. This preserves the existing return-to-triage contract. Human operating, accounting and investment authorities retain their decisions and actions; a route grants none. A receiving workflow requires a separate reviewed mapping into its native input contract and independent validation. State proposed routes and unresolved requirements without claiming a launch or completed handoff.

@@ -24,7 +24,7 @@ metadata:
     deployment
   aws-fsi-owner: Asset Management investment & product
   aws-fsi-primary-user: Performance analyst / portfolio manager
-  aws-fsi-version: 0.3.0
+  aws-fsi-version: "0.3.1"
   aws-fsi-recertification-date: '2027-09-20'
 ---
 
@@ -195,3 +195,7 @@ This package performs only its documented local supplied-input operations. Live 
 ## Phase 4 specialist extension
 
 Select `extension: specialist-attribution` explicitly for the bounded specialist method. Read [the Phase 4 contract](references/phase4-method.md), then use the existing input/calculation/output commands with a detached original input. The earlier schema remains available when `extension` is omitted. Unknown extensions fail. Use [the specialist review template](assets/phase4-template.md) and retain every residual, source gap and unsupported method. Source-linked calculations do not establish professional acceptance or execution authority.
+
+## Explicit response boundary
+
+The packet remains draft-only. Methodology and compliance/marketing owners review it, an authorized human approves it, and a human delivers through the authorized approval-broker process. Neither review alone nor the packet grants approval or performs delivery; do not assume a broker is provisioned. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

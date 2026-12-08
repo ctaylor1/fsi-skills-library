@@ -6,9 +6,26 @@ Select `extension: advanced-derivatives` explicitly. The existing input without 
 
 Scope the unchanged portfolio, human-defined candidate full books, contract versions, valuation date and currency. The accountable model owner supplies the pricing/risk engine and its accepted product/method scope. Retain payoff terms, position quantity units, calendar, market/curve/volatility snapshots, valuation adjustments and known model limitations. Describe omitted funding, collateral, counterparty and basis risks explicitly.
 
+Before requesting fresh data or an engine run, identify two separate access
+dependencies in the completion handoff. The data owner must establish current
+licensed use of the market, curve and volatility sources for the intended purpose
+and audience, including applicable scope and expiry. The engine/service access
+owner must establish provisioned, authorized access for the intended identity,
+environment and engine operation. Retain the supporting references or mark each
+dependency unverified, with its owner and required next action. Model acceptance,
+a snapshot identifier, a benchmark or possession of supplied values does not grant
+either permission. Do not invent entitlements or initiate a live read/run from an
+offline workpaper. Review of already supplied records remains a bounded draft;
+missing live access is recorded separately from the arithmetic those records support.
+
 Obtain full-book base and stress present values and the explicitly defined sensitivities from that engine. Do not derive nonlinear option prices, Greeks, XVA or combined-book netting effects using the package's original linear method. Specify all relevant book/scenario/measure identities and exact units before receiving values. Obtain a separately sourced independent benchmark with method/version, input binding and tolerances. Matching supplied labels and hashes does not authenticate either institutional acceptance or benchmark independence.
 
-Run the bounded review. Version, context, hash, coverage or unit contradictions fail validation. An unavailable, partial, unsupported, failed or unreconciled engine withholds dependent comparison values; no alternative pricer is selected. A complete consistent result still needs a specialist to assess calibration, assumptions, missing risks and fitness for the actual book.
+Run input validation before calculation and stop on input errors, retaining the
+diagnostic and missing prerequisites. Version, context, hash, coverage or unit
+contradictions fail validation. An unavailable, partial, unsupported, failed or
+unreconciled engine withholds dependent comparison values; no alternative pricer is
+selected. A complete consistent result still needs a specialist to assess
+calibration, assumptions, missing risks and fitness for the actual book.
 
 Present candidate books neutrally using [the advanced output template](../assets/advanced-derivatives-template.md). No candidate ranking, sizing, recommendation, order staging or execution is authorized.
 

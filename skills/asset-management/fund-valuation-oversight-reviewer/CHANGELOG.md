@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- Separate observed and estimated prices in evidence summaries. Clarify that comparable observed prices and explicitly approved estimates may enter dispersion, while estimates retain their evidence kind.
+- Retain original failed acceptance observations and detached-input reconstruction; no institutional acceptance implied.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

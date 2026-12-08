@@ -276,7 +276,8 @@ def investigate(ins, doc, as_of):
         "chronology": chronology,
         "parties": parties,
         "amounts": {
-            "observed_prices": [o["price"] for o in observations],
+            "observed_prices": [o["price"] for o in observations if o['price_type']=='observation'],
+            "estimated_prices": [o["price"] for o in observations if o['price_type']=='estimate'],
             "hypotheses": [h["price"] for h in hypotheses],
             "market_value": ins.get("market_value"),
         },

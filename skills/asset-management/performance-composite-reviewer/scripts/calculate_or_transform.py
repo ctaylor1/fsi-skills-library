@@ -19,7 +19,7 @@ Prints the exception-queue JSON to stdout.
 from __future__ import annotations
 import json, sys, hashlib
 import calendar, math
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 DISCLAIMER = ("Composite-membership exceptions are evidence for analyst adjudication only; "
@@ -41,6 +41,17 @@ def _parse_date(s: str) -> datetime:
 def _period_key(d: datetime) -> int:
     """Ordinal month key so period comparisons ('last full period') are exact."""
     return d.year * 12 + d.month
+
+
+def _last_complete_month(termination: datetime) -> str:
+    """Termination-only bound, not a determination of actual historical eligibility."""
+    if termination.day == calendar.monthrange(termination.year, termination.month)[1]:
+        end = termination
+    elif termination.year == 1 and termination.month == 1:
+        return "no earlier representable month"
+    else:
+        end = termination.replace(day=1) - timedelta(days=1)
+    return f"{end.year:04d}-{end.month:02d}"
 
 
 def _months_between(d0: datetime, d1: datetime) -> int:
@@ -187,7 +198,7 @@ def _compute_native(doc: dict) -> dict:
             elif terminated_past:
                 add_exc(p, cid, "stale_inclusion",
                         f"Terminated {p.get('termination_date')} yet still assigned to {cid} after its "
-                        f"last full measurement period ({term.strftime('%Y-%m')}); "
+                        f"termination-based last possible complete month ({_last_complete_month(term)}); "
                         f"flagged as a potential stale inclusion for analyst adjudication.",
                         "excluded", "assigned", rule,
                         [_pcite(p, "termination_date", p.get("termination_date"))])

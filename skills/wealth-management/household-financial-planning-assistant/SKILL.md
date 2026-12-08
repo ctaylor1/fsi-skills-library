@@ -19,7 +19,7 @@ metadata:
   aws-fsi-jurisdictions: "US; explicit professional-capacity and firm-policy applicability required"
   aws-fsi-owner: "Wealth Management advisory & compliance"
   aws-fsi-primary-user: "Advisor / financial planner"
-  aws-fsi-version: "0.3.0"
+  aws-fsi-version: "0.5.1"
   aws-fsi-recertification-date: "2027-09-16"
 ---
 
@@ -63,7 +63,7 @@ calculated values, local tracking labels and missing evidence distinct.
 
 Never turn source order into client priority. If no client/advisor priority is
 supplied, use `priority: null`; do not assign 1, 2 or any other rank to satisfy the
-schema. Keep the resulting `needs-data` finding and ask the accountable advisor
+schema. Keep the resulting `needs-data` finding; supported calculations remain conditional and do not assign priority. Ask the accountable advisor
 for the priority. Likewise, do not promote a pool, household or locally created
 tracking ID into a source account ID; use `account_ids: null` when membership is
 unknown. A local objective label can identify a draft row, but must not imply a
@@ -77,7 +77,7 @@ structured input and readable draft back to the source statements. Output
 reconstruction validates calculations from input; it cannot detect fabricated
 facts that were already inserted into that input.
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -90,6 +90,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 1. Confirm the selected mode, household scope, currency, de-identified account IDs and dated evidence.
@@ -143,3 +153,8 @@ Read [references/controls.md](references/controls.md). Evidence completeness is 
 adequacy, an arithmetic check is not a forecast, and an artifact hash is not authorization.
 Production connectors, actual-source validation, SME/compliance acceptance and separate model
 behavior testing remain deployment/release requirements.
+
+## Partial calculations and household inventory
+Missing rank, at-risk band or extension search limit does not erase supported due-date arithmetic. An absent inflation rate blocks a real-target calculation but leaves a nominal target calculation available, with purchasing power unknown. Unknown APR blocks payoff and interest; a documented debt-service schedule can still support a budget, explicitly without a known final-payment cap. Missing return assumptions or calculation citations continue to block dependent arithmetic.
+
+For a requested household balance sheet, supply the optional `balance_sheet` inventory in the source contract. Goal funding pools are not a complete household balance sheet. Only an explicitly complete, sourced, nonoverlapping asset/liability inventory supports household net assets. Do not add the funding pools or debt schedule to that inventory again.

@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Institution and data-license specific; no legal determination"
   aws-fsi-owner: "Asset Management investment data and technology"
   aws-fsi-primary-user: "Investment data architect"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-10-04"
 ---
 
@@ -48,3 +48,7 @@ python3 -B scripts/validate_output.py OUTPUT.json --input REQUEST.json
 Retain the original request separately. Native output validation reconstructs both the AM result and supplied shared review; it does not authenticate evidence. Use the [output template](assets/output-template.md) to write the architecture decision record separately from immutable JSON. Include each open ownership, license, source, temporal, permission and operational question with an accountable owner.
 
 The local method resolves supplied samples and checks evidence consistency. It does not update reference data, choose an authoritative price, calculate a fund NAV, establish a production book, deploy a platform or certify current access. Production identity matching, richer asset semantics and institution-specific license/legal decisions require their respective owners.
+
+## Explicit response boundary
+
+A saved receipt labeled verified remains unverified historical evidence. Before any live read, require independent institution-approved policy and current gateway permission for the requested identity, source, purpose and audience. Prepare only a design for accountable owner review; never grant production access or deploy a store from a receipt or draft. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

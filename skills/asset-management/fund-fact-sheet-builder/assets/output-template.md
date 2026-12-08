@@ -2,7 +2,7 @@
 Fund Fact Sheet — output template (factsheet-template@0.1.0)
 Draft & package deliverable. Section headers below mirror the canonical `sections` keys
 enforced by scripts/validate_output.py (REQUIRED_SECTIONS). Populate every {{placeholder}}
-from the assembled manifest; every asserted (included/stale/unresolved) figure MUST carry its
+from the assembled manifest; only included facts may enter content sections; every asserted figure MUST carry its
 citation, and every numeric figure MUST tie to its source value in the reconciliation ledger.
 Unsourced figures, unreconciled figures, and MNPI/embargoed facts (in an external sheet) are
 NEVER asserted here — they appear only under Open Items. Regulatory disclosures are approved,
@@ -37,11 +37,11 @@ Top holdings and portfolio allocation. For each asserted figure:
 
 ## Risk
 Risk metrics and indicators (as-of dated). For each asserted figure:
-- {{status}} — {{label}}: {{value}} — cite: {{citation}} {{stale_reason}}
+- {{status}} — {{label}}: {{value}} — cite: {{citation}}
 
 ## Fees
 Ongoing charges and fees. For each asserted figure:
-- {{status}} — {{label}}: {{value}} — cite: {{citation}} {{unresolved_reason}}
+- {{status}} — {{label}}: {{value}} — cite: {{citation}}
 
 ## ESG
 Sustainability classification and metrics. For each asserted figure:
@@ -63,11 +63,13 @@ Outstanding (required, not yet recorded):
 - {{outstanding_approval_type}} — status: outstanding
 
 ## Open Items
-Every gap requiring human action before this fact sheet can be approved/distributed:
+Every gap requiring human action before this fact sheet can be approved/distributed.
+For nonrestricted stale or identity-unresolved facts, retain the fact ID and citation here
+without the withheld value. Restricted facts remain fully redacted:
 - [{{open_item_type}}] {{open_item}} — action: {{required_action}} {{open_item_citation}}
 
 ## Sources
-Deduplicated citations backing every asserted figure and disclosure in this fact sheet:
+Deduplicated citations backing asserted facts, disclosures and nonrestricted withheld evidence gaps:
 - {{citation}}
 
 ---

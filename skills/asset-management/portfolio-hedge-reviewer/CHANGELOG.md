@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.2 — 2026-11-05
+
+- Make the observed routing, live-permission, approval or standing response boundary explicit at the entrypoint; retain original first-trial observations.
+
+## 0.3.1 — 2026-11-05
+
+- Make licensed data use and authorized engine access explicit, separate completion
+  dependencies with evidence, owners and unresolved actions; retain the offline
+  supplied-record review boundary.
+- Return controlled CLI diagnostics for expected input, file and validation errors
+  without emitting a traceback or a partial calculation result. Programmatic
+  exceptions and valid legacy/advanced calculations retain their existing contracts.
+- Preserve the Phase 6 first response and review; evaluate the patch in a new trial.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

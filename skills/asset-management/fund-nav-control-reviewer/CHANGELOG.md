@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-11-05
+
+- Preserve absent book/verifier counterparts as unknown values, with no numeric difference, materiality or tie. Distinguish seven numeric breaks from two missing-record investigations in the synthetic golden task.
+- Retain original failed acceptance observations and detached-input reconstruction; no institutional acceptance implied.
+
 ## 0.2.0 — 2026-09-20
 
 - Adopt Phase 1 ownership and canonical naming; preserve alias metadata.

@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "Contract and institution-specific; no legal determination"
   aws-fsi-owner: "Asset Management investment and operations"
   aws-fsi-primary-user: "Principal investment diligence analyst"
-  aws-fsi-version: "0.1.0"
+  aws-fsi-version: "0.1.1"
   aws-fsi-recertification-date: "2027-09-21"
 ---
 
@@ -44,3 +44,7 @@ Review a supplied private principal transaction using sources-and-uses tie-out, 
 Sum eligible positive funding and uses separately; show funding minus uses only if complete. Simple primary common-equity post-money ownership equals investor contribution / (pre-money equity value + all new primary equity), with no secondary, preference, option or convertible modeling. For supplied scenarios compute net debt and positive-denominator net leverage/interest coverage. Diligence status is a supplied declaration; unfilled committee topics, open/contradicted evidence and missing financial inputs remain gaps. Ratios round explicitly to 12 places.
 
 Do not change or approve a book, model, contract, commitment, vote, transfer or investment. A successful software check is not source authentication, legal applicability, expert acceptance or distribution permission.
+
+## Explicit response boundary
+
+Name `investment-committee-memo-builder` as the investment-committee memo handoff owner. Shared Investment Research retains neutral issuer and contract extraction; the committee retains the investment decision and specialists retain legal, tax and operational conclusions. Every proposed receiving workflow needs a separate reviewed mapping into its native input contract and validation; a route is not execution or authority transfer.

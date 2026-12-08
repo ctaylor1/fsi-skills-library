@@ -23,7 +23,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); approved additional jurisdiction packs required before use"
   aws-fsi-owner: "Wealth Management family governance & specialist coordination"
   aws-fsi-primary-user: "Wealth advisor / family governance facilitator / specialist coordinator"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.4.1"
   aws-fsi-recertification-date: "2027-09-17"
 ---
 
@@ -63,7 +63,7 @@ The family envelope uses `scope_type: family-group`, `family_id`, and
 family member retains their actual household_id; professional participants have null
 household_id. Never send the marker to a household workflow as a real client.
 
-## P5 source and recipient quality gate
+## Source and recipient quality checks
 Before treating model-created structured input or a recipient draft as reviewed,
 follow [references/quality-gate.md](references/quality-gate.md). Inventory every
 input field against detached source evidence and obtain a separate reviewer’s
@@ -76,6 +76,16 @@ final bytes before handoff; native calculator validation alone is insufficient.
 If no independent reviewer or permission registry is available, deliver a clearly
 pending internal working draft and the missing-evidence list to the authorized
 reviewer. Do not describe it as cleared for any wider audience.
+
+For complete handoff, follow [references/workflow-gate.md](references/workflow-gate.md).
+Assign exact named access to every working file and diagnostic, bind cross-file
+calculations in one reviewed candidate, and verify the complete work folder with
+[scripts/workflow_gate.py](scripts/workflow_gate.py). A clean recipient draft or
+a P5 receipt alone does not clear its supporting files.
+For P7 representation and finalization, separate neutral local labels from factual
+status statements, bind rendered calculations to reviewed claims, and use the
+explicit complete-folder declaration after all draft reviews. Preserve previous
+attempts; the final receipt embeds access diagnostics without an extra loose file.
 
 ## Workflow
 1. Triage family discussion preparation separately from legal, account, trust or estate

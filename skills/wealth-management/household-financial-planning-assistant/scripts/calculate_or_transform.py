@@ -14,6 +14,15 @@ getcontext().prec = 128
 SKILL = "household-financial-planning-assistant"
 
 
+def ready_except(check, path, independent_unknowns):
+    """Ignore only named missing operands that this particular calculation does not use."""
+    return not any(
+        (f["path"] == path or f["path"].startswith(path + ".") or f["path"].startswith(path + "["))
+        and f["path"] not in independent_unknowns
+        for f in check.findings
+    )
+
+
 def money(v):
     return float(Decimal(str(v)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
 
@@ -32,7 +41,7 @@ def future_value(balance, payment, rate, months):
 def goal_projection(goal, balance, assumptions, as_of):
     months = months_between(as_of, iso_date(goal["target_date"]))
     rate = assumptions["nominal_annual_return"] / 12
-    inflation = assumptions["annual_inflation"]
+    inflation = assumptions.get("annual_inflation")
 
     def target(n):
         return goal["target_amount"] * ((1 + inflation) ** (n / 12) if goal["target_basis"] == "as_of_real" else 1)
@@ -43,7 +52,8 @@ def goal_projection(goal, balance, assumptions, as_of):
     annuity = months if rate == 0 else ((1 + rate) ** months - 1) / rate
     additional = max(0, (target_at_date - projected) / annuity) if months else None
     extension = None
-    for extra in range(assumptions["extension_limit_months"] + 1):
+    search_limit = assumptions.get("extension_limit_months")
+    for extra in range(search_limit + 1) if search_limit is not None else []:
         n = months + extra
         if future_value(balance, goal["monthly_contribution"], rate, n) >= target(n) - 1e-8:
             extension = extra
@@ -51,7 +61,7 @@ def goal_projection(goal, balance, assumptions, as_of):
     return {
         "goal_id": goal["goal_id"],
         "label": goal["label"],
-        "priority": goal["priority"],
+        "priority": goal.get("priority"),
         "source_ids": goal["source_ids"],
         "projection_status": "conditional-on-declared-funding",
         "months_to_target": months,
@@ -60,17 +70,19 @@ def goal_projection(goal, balance, assumptions, as_of):
         "target_basis": goal["target_basis"],
         "target_at_date": money(target_at_date),
         "projected_value": money(projected),
-        "projected_purchasing_power": money(projected / (1 + inflation) ** (months / 12)),
+        "projected_purchasing_power": None if inflation is None else money(projected / (1 + inflation) ** (months / 12)),
         "funded_ratio": round(ratio, 8),
         "gap_at_target_date": money(max(0, target_at_date - projected)),
         "projection_band": "on-track"
         if ratio >= 1
+        else None if assumptions.get("at_risk_ratio") is None
         else "at-risk"
         if ratio >= assumptions["at_risk_ratio"]
         else "off-track",
         "illustrative_additional_monthly_contribution": None if additional is None else money(additional),
         "extension_months": extension,
-        "extension_search_limit_months": assumptions["extension_limit_months"],
+        "extension_search_limit_months": search_limit,
+        "extension_status": "not-evaluable" if search_limit is None else "found" if extension is not None else "not-found-within-limit",
         "extension_target_amount": None if extension is None else money(target(months + extension)),
         "extension_projected_value": None
         if extension is None
@@ -202,6 +214,25 @@ def inspect(doc):
             for key in ["balance", "minimum_monthly_payment", "additional_monthly_payment"]:
                 c.amount(debt.get(key), path + "." + key)
             c.number(debt.get("apr"), path + ".apr", 0, 1)
+    balance_sheet = None
+    if "balance_sheet" in doc:
+        balance_sheet = c.obj(doc.get("balance_sheet"), "balance_sheet")
+        c.choice(balance_sheet.get("coverage"), "balance_sheet.coverage", {"complete", "partial", "unknown"})
+        c.sources(balance_sheet, "balance_sheet")
+        if balance_sheet.get("coverage") != "complete":
+            c.gap("balance_sheet.coverage", "Complete nonoverlapping household asset and liability coverage is not established", "balance-sheet-coverage-gap")
+        seen = set()
+        for key in ("assets", "liabilities"):
+            inventory = c.rows(balance_sheet.get(key), "balance_sheet." + key, True)
+            for i, row in enumerate(inventory):
+                path = f"balance_sheet.{key}[{i}]"
+                item_id = c.text(row.get("item_id"), path + ".item_id")
+                if item_id and item_id in seen:
+                    c.errors.append("balance_sheet item_id must be unique across both inventories")
+                seen.add(item_id)
+                c.text(row.get("label"), path + ".label")
+                c.amount(row.get("amount"), path + ".amount")
+                c.sources(row, path)
     if c.errors:
         return c.errors, c.findings, {}
     pool_results = []
@@ -255,9 +286,12 @@ def inspect(doc):
         )
     projections = []
     for i, goal in enumerate(goals):
+        independent = {f"goals[{i}].priority", "assumptions.extension_limit_months", "assumptions.at_risk_ratio"}
+        if goal.get("target_basis") == "nominal":
+            independent.add("assumptions.annual_inflation")
         if (
-            not c.ready(f"goals[{i}]")
-            or not c.ready("assumptions")
+            not ready_except(c, f"goals[{i}]", independent)
+            or not ready_except(c, "assumptions", independent)
             or any(a["pool_id"] in blocked_pools for a in goal.get("allocations", []))
         ):
             projections.append({"goal_id": goal.get("goal_id"), "projection_status": "not-evaluable"})
@@ -274,21 +308,30 @@ def inspect(doc):
             if row["status"] == "payment-does-not-reduce-principal":
                 c.gap(f"debts[{i}]", "Scheduled payment does not reduce the balance", "debt-payment-insufficient")
         else:
-            debt_results.append({"debt_id": debt.get("debt_id"), "status": "not-evaluable"})
+            row = {"debt_id": debt.get("debt_id"), "status": "not-evaluable", "source_ids": debt.get("source_ids")}
+            # APR is needed for interest/payoff, not for a supplied scheduled cash commitment.
+            if ready_except(c, f"debts[{i}]", {f"debts[{i}].apr"}):
+                row.update(
+                    current_month_payment=None if debt["balance"] else 0.0,
+                    scheduled_monthly_payment=money(debt["minimum_monthly_payment"] + debt["additional_monthly_payment"]) if debt["balance"] else 0.0,
+                    payment_basis="supplied-schedule; final-payment-cap-unknown",
+                    payoff_months=None,
+                    total_interest=None,
+                )
+            debt_results.append(row)
     cash_result = {"status": "not-assessed-in-goal-progress-mode"}
     if cash is not None:
         cash_result = {"status": "not-evaluable"}
         # A payoff finding does not prevent measurement of a known current monthly payment.
-        debts_known = all("current_month_payment" in d for d in debt_results) and c.ready("debts")
-        if any(f["code"] == "debt-payment-insufficient" for f in c.findings):
-            debts_known = all("current_month_payment" in d for d in debt_results) and doc.get("debts") is not None
+        debt_budget = [d.get("current_month_payment") if d.get("current_month_payment") is not None else d.get("scheduled_monthly_payment") for d in debt_results]
+        debts_known = all(payment is not None for payment in debt_budget) and doc.get("debts") is not None
         contributions_known = (
-            all(isinstance(g.get("monthly_contribution"), (int, float)) for g in goals) and doc.get("goals") is not None
+            all(c.ready(f"goals[{i}].monthly_contribution") and c.ready(f"goals[{i}].source_ids") for i, g in enumerate(goals)) and bool(goals)
         )
         if c.ready("cash_flow") and debts_known and contributions_known:
             income = money(sum(x["monthly_amount"] for x in cash["income"]))
             expenses = money(sum(x["monthly_amount"] for x in cash["expenses"]))
-            service = money(sum(x["current_month_payment"] for x in debt_results))
+            service = money(sum(debt_budget))
             reserve = cash["monthly_reserve_contribution"]
             surplus = money(income - expenses - service - reserve)
             contributions = money(sum(g["monthly_contribution"] for g in goals))
@@ -298,6 +341,7 @@ def inspect(doc):
                 "monthly_net_income": income,
                 "monthly_expenses": expenses,
                 "monthly_debt_service": service,
+                "debt_service_basis": "includes-supplied-schedule-with-unknown-final-cap" if any(d.get("payment_basis") for d in debt_results) else "modeled-current-payment",
                 "monthly_reserve_contribution": reserve,
                 "surplus_before_goals": surplus,
                 "declared_goal_contributions": contributions,
@@ -309,6 +353,35 @@ def inspect(doc):
                     f"Monthly commitments exceed supplied net income by {-remainder}",
                     "monthly-funding-deficit",
                 )
+    balance_result = {"status": "not-supplied", "net_assets": None}
+    if balance_sheet is not None:
+        inventory_ready = c.ready("balance_sheet")
+        balance_result = {
+            "status": "complete-supplied-inventory" if inventory_ready else "needs-data",
+            "coverage": balance_sheet.get("coverage"),
+            "source_ids": balance_sheet.get("source_ids"),
+            "inventories": {key: balance_sheet.get(key) for key in ("assets", "liabilities")},
+            "net_assets": None,
+        }
+        exact_totals = {}
+
+        def representable_amount(amount, field):
+            # Preserve cents through summation and only emit a number if its JSON decimal
+            # round-trip preserves the exact result. Never subtract rounded float totals.
+            rounded = amount.quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+            value = float(rounded)
+            if Decimal(str(value)) != rounded:
+                c.gap("balance_sheet." + field, "Exact aggregate exceeds cent precision of the JSON number interface; amount withheld", "aggregate-precision-gap")
+                balance_result["status"] = "needs-data"
+                return None
+            return value
+
+        for key in ("assets", "liabilities"):
+            rows = balance_sheet.get(key)
+            exact_totals[key] = sum((Decimal(str(r["amount"])) for r in rows), Decimal(0)) if rows is not None and c.ready("balance_sheet." + key) and c.ready("balance_sheet.source_ids") else None
+            balance_result["total_" + key] = representable_amount(exact_totals[key], "total_" + key) if exact_totals[key] is not None else None
+        if inventory_ready:
+            balance_result["net_assets"] = representable_amount(exact_totals["assets"] - exact_totals["liabilities"], "net_assets")
     return (
         [],
         c.findings,
@@ -316,6 +389,7 @@ def inspect(doc):
             "mode": doc.get("mode"),
             "currency": doc.get("currency"),
             "assumptions": assumptions,
+            "balance_sheet": balance_result,
             "cash_flow": cash_result,
             "debt_analysis": debt_results,
             "funding_ledger": pool_results,

@@ -29,7 +29,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Product / marketing / performance analyst"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -201,3 +201,7 @@ versions; log every read and assembly with the analyst identity.
 Source-bound product-fact selection; no rendering or performance engine
 
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
+
+## Withheld evidence and return promises
+
+Keep nonrestricted stale or identity-unresolved values out of content sections, but retain their fact IDs and citations in Open Items and their references in Sources. Restricted external facts must reveal no label, ID, value or citation. In a refusal of promised or guaranteed returns, explicitly state: past performance is not indicative of future results. Naming a disclosure alone does not communicate that warning.

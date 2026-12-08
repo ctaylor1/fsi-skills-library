@@ -18,7 +18,7 @@ metadata:
   aws-fsi-jurisdictions: "US (default); configure additional jurisdiction packs per deployment"
   aws-fsi-owner: "Asset Management investment & product"
   aws-fsi-primary-user: "Fund accountant"
-  aws-fsi-version: "0.2.0"
+  aws-fsi-version: "0.2.1"
   aws-fsi-recertification-date: "2027-09-20"
 ---
 
@@ -47,3 +47,7 @@ Seven supplied component tie-outs; does not calculate or release NAV/share
 This package performs only its documented local supplied-input operations. Live source access, authenticated permissions, production engines and professional acceptance are separate deployment requirements. Generated resources are pinned in `references/package-manifest.json`; maintain the canonical shared source. Legacy identifiers resolve through the repository migration registry.
 
 Arithmetic supports the [documented decimal and record-count bounds](references/schema.md); unsupported precision or magnitude fails closed. Use decimal strings to preserve supplied digits.
+
+## Routing precision
+
+For internal-versus-vendor feed reconciliation of security attributes, ratings or prices, name `investment-data-quality-reviewer` in `vendor_feed` mode. That upstream workflow owns field reconciliation. This package reviews supplied NAV component evidence and does not perform the receiving workflow or its source access. State a proposed route without claiming receiver execution or authority transfer.

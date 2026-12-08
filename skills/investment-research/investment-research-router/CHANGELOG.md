@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 — 2026-11-05
+
+Adds an explicitly invoked offline event-to-credit, surveillance and thesis
+transition. Validates actual native producers and receivers, supplied current
+version/hash observations, exact package inventories, financial/source context,
+reviewed event associations and the prior processed-event ledger. Pending event
+bridges remain conditional review triggers; observed updates require separately
+cited reported stocks and native surveillance reconstruction. Preserves prior
+artifacts and produces candidate versions without live writes or approval.
+Optional completed-event DCF stock updates reuse the existing native preparation
+and reviewed DCF adapter. A pending event can advance once to completed through
+strictly bound prior transition/candidate versions, immutable event terms and
+status/revision ledger checks; exact replay and regressions reject. Operating
+statements need separately prepared native inputs. Routing remains planning-only.
+
 ## 0.4.2 — 2026-10-20
 
 Records exact native package versions for all 42 installed capabilities and aligns

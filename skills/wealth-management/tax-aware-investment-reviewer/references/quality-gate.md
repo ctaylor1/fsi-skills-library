@@ -1,6 +1,11 @@
 # Source and recipient quality gate
 
-These controls supplement the native calculator and output validator. They require
+These controls supplement the native calculator and output validator. For a P6
+handoff, also follow [workflow-gate.md](workflow-gate.md) to assign exact people to
+every working file and verify the complete folder. The earlier P5 combined result
+alone does not establish access assignments for its supporting artifacts.
+
+They require
 detached original evidence, a complete candidate field inventory, separate review
 decisions and a single exact recipient set. They never authorize delivery or advice.
 
